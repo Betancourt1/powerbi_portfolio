@@ -1,0 +1,29 @@
+expression 'Desplazamientos HANA' =
+		let
+		    Origen = PowerPlatform.Dataflows(null),
+		    Workspaces = Origen{[Id="Workspaces"]}[Data],
+		    #"7aad9496-21b9-4e69-bd6b-875923cd9139" = Workspaces{[workspaceId="7aad9496-21b9-4e69-bd6b-875923cd9139"]}[Data],
+		    #"30c77d39-51dd-43bf-961d-caa74ad2dce0" = #"7aad9496-21b9-4e69-bd6b-875923cd9139"{[dataflowId="30c77d39-51dd-43bf-961d-caa74ad2dce0"]}[Data],
+		    #"Desplazamientos HANA_" = #"30c77d39-51dd-43bf-961d-caa74ad2dce0"{[entity="Desplazamientos HANA",version=""]}[Data],
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Desplazamientos HANA_",{{"FechaDesplazamiento", type date}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 2757f11d-5494-4bef-8c6e-527617002ca0
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'Almacenes sql' =
+		let
+				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT ""U_Almacen_Relacionado"", ""U_WhsCode_F"" FROM raw.""SBO_VAMSA_@RELACION_ALMACENES"""]),
+
+		    #"Duplicados quitados" = Table.Distinct(Origen)
+		in
+		    #"Duplicados quitados"
+	lineageTag: cc264c4b-3391-412b-a978-76e17874bc89
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

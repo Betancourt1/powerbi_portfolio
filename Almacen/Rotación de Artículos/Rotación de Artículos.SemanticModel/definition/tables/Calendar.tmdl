@@ -1,0 +1,39 @@
+table Calendar
+	lineageTag: aba772f1-e203-49a0-a48a-1185c9833e4f
+
+	column Date
+		formatString: General Date
+		lineageTag: b5c01ecd-c04d-409c-a5f2-32a1e745ebe7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variación
+			isDefault
+			relationship: 3e4d3a8c-9f86-441f-9236-791f2d3cc875
+			defaultHierarchy: LocalDateTable_a5d29b51-c189-4ee8-9214-0a7536b656a2.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 77c74960-c54f-4ebc-9bda-0a1a443caeea
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source = ```
+				
+				    ADDCOLUMNS (
+				        CALENDAR (DATE(2018, 4, 1), TODAY()),
+				        "Year", YEAR([Date])
+				    )
+				
+				```
+
+	annotation PBI_Id = 127a540c4c0541688bd02a210322c0ae
+

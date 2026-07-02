@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.2.0/schema.json",
+  "displayName": "Almacenes",
+  "name": "03aa6de9730402a388b0",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSection08355a9f4dd4c63475ad",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "Filterd199c9b1873d5818ff12",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Artículos"
+                }
+              },
+              "Property": "ITEM_PE_VENTAS"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filterbea4b78efe3ea2db6c90",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Clientes"
+                }
+              },
+              "Property": "CLIENTE_PE_VENTAS"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "ReportSection08355a9f4dd4c63475ad": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "cff6736c4704d8e841b5": {
+            "isHidden": false,
+            "children": {
+              "53923f606243ec917533": {
+                "isHidden": true
+              },
+              "b18b6080014ed2b0a950": {
+                "isHidden": true
+              },
+              "12f2b038864d40050a5a": {
+                "isHidden": true
+              },
+              "df635dde8505d32e10e5": {
+                "isHidden": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

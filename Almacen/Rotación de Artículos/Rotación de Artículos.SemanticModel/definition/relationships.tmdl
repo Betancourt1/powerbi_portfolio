@@ -1,0 +1,68 @@
+relationship 8e3b934f-2759-4c7d-a1f2-245956ff68b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Existencias Hoy'.Fecha
+	toColumn: LocalDateTable_a55addcf-bcba-4842-bff7-c6860c859805.Date
+
+relationship 2a776ea6-0457-4ffa-98f8-876df77b1a01
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Existencias Hoy'.WhsCodePlusItemCode_ExistenciasToday
+	toColumn: Combinaciones.WhsCodePlusItemCode
+
+relationship 16dc83df-a19e-4396-a308-1c94793e7c17
+	fromColumn: 'Transferencias Recibidas H'.WhsCodePlusItemCode_TransferenciasRecibidas
+	toColumn: Combinaciones.WhsCodePlusItemCode
+
+relationship 37c1dabf-7cb0-472e-afc8-7d59be7525aa
+	fromColumn: HistorialExistencias.WhsCodePlusItemCode_Historial
+	toColumn: Combinaciones.WhsCodePlusItemCode
+
+relationship 8d480cfe-4729-4e07-b6c7-b55dcfea7633
+	fromColumn: Desplazamientos.WhsCodePlusItemCode_Ventas
+	toColumn: Combinaciones.WhsCodePlusItemCode
+
+relationship 2a5e6193-0579-41be-8455-8419ee97cb25
+	fromColumn: 'Compras H'.WhsCode_ItemCode
+	toColumn: Combinaciones.WhsCodePlusItemCode
+
+relationship 53ca3245-55fb-00e5-2cb2-2452eb95bdae
+	crossFilteringBehavior: bothDirections
+	fromColumn: Combinaciones.'Traducción.Whs_Hana'
+	toColumn: AlmacenesII.WhsCode
+
+relationship 1da079e0-532d-ce9b-53be-6f4ef87354aa
+	crossFilteringBehavior: bothDirections
+	fromColumn: StockIntralog.WhsCodePlusItemCode
+	toColumn: Combinaciones.WhsCodePlusItemCode
+
+relationship 75687761-f64b-4780-ae14-30fb93a5f428
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Artículos.'Fecha de Creacion'
+	toColumn: LocalDateTable_598e62e3-cad1-4474-9925-96fa03f529c4.Date
+
+relationship 3f879dd9-1709-5e70-7f9f-60615ab26855
+	crossFilteringBehavior: bothDirections
+	fromColumn: Combinaciones.'COD SAP'
+	toColumn: Artículos.ItemCode
+
+relationship 3e4d3a8c-9f86-441f-9236-791f2d3cc875
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_a5d29b51-c189-4ee8-9214-0a7536b656a2.Date
+
+relationship c1500ffb-db9c-42f8-9bfe-c5ecdf982754
+	fromColumn: Desplazamientos.MesDesplazamiento
+	toColumn: Calendar.Date
+
+relationship 9b00d23f-fcf8-4971-8d0b-4b66a3c02051
+	fromColumn: 'Transferencias Recibidas H'.MesDesplazamiento
+	toColumn: Calendar.Date
+
+relationship 4b6d0b04-b03f-482c-9614-b973d64776d9
+	fromColumn: 'Compras H'.CreateDate
+	toColumn: Calendar.Date
+
+relationship e628283d-b079-dd4a-8492-3dc1063b4410
+	fromColumn: HistorialExistencias.Fecha
+	toColumn: Calendar.Date
+

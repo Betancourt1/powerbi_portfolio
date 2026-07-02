@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "01dffc39d8826baa5281",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 1000,
+    "height": 128,
+    "width": 832,
+    "tabOrder": 35003
+  },
+  "visualGroup": {
+    "displayName": "Tablero de Control Superior",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "124b959855a9e7524e44"
+}

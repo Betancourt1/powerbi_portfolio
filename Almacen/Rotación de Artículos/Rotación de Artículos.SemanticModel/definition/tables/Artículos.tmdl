@@ -1,0 +1,612 @@
+table Artículos
+	lineageTag: 81c0a0b9-1408-4771-9c22-60b78b162273
+
+	measure 'Rotación Seleccionada Global' = ```
+			
+			VAR Periodo = SELECTEDVALUE ( 'Rotación Periodo Global'[Periodo], "Anual" )
+			RETURN
+			    SWITCH (
+			        Periodo,
+			        "Trimestral", SUM ( 'Artículos'[Rotación Trimestral] ),
+			        "Semestral", SUM ( 'Artículos'[Rotación Semestral] ),
+			        "Bianual", SUM ( 'Artículos'[Rotación Bianual] ),
+			        SUM ( 'Artículos'[Rotación Anual] )
+			    )
+			
+			```
+		formatString: 0.00
+		displayFolder: _Medidas
+		lineageTag: 247edf10-9f55-4e6b-a6f0-ad54199cbd16
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Clasificación Rotación Seleccionada Global' = ```
+			
+			VAR Periodo = SELECTEDVALUE ( 'Rotación Periodo Global'[Periodo], "Anual" )
+			RETURN
+			    SWITCH (
+			        Periodo,
+			        "Trimestral", SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Trimestral] ),
+			        "Semestral", SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Semestral] ),
+			        "Bianual", SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Bianual] ),
+			        SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Anual] )
+			    )
+			
+			```
+		displayFolder: _Medidas
+		lineageTag: cac5c214-1262-444b-aa7c-d9e64efaaec7
+
+	measure 'Filtro Rotación Global' = ```
+			
+			VAR CategoriaItem = [Clasificación Rotación Seleccionada Global]
+			VAR CategoriasSeleccionadas = VALUES ( 'Rotación Periodo Global'[Clasificación] )
+			RETURN
+			    IF (
+			        NOT ISFILTERED ( 'Rotación Periodo Global'[Clasificación] )
+			            || CONTAINS (
+			                CategoriasSeleccionadas,
+			                'Rotación Periodo Global'[Clasificación], CategoriaItem
+			            ),
+			        1,
+			        0
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: _Medidas
+		lineageTag: 26b2dc35-8b49-4c84-9044-862295bd383b
+
+	measure 'Piezas Rotación Global' = ```
+			
+			VAR Periodo = SELECTEDVALUE ( 'Rotación Periodo Global'[Periodo], "Anual" )
+			VAR CategoriasSeleccionadas = VALUES ( 'Rotación Periodo Global'[Clasificación] )
+			RETURN
+			    SUMX (
+			        FILTER (
+			            VALUES ( 'Artículos'[ItemCode] ),
+			            VAR CategoriaItem =
+			                SWITCH (
+			                    Periodo,
+			                    "Trimestral", CALCULATE ( SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Trimestral] ) ),
+			                    "Semestral", CALCULATE ( SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Semestral] ) ),
+			                    "Bianual", CALCULATE ( SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Bianual] ) ),
+			                    CALCULATE ( SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Anual] ) )
+			                )
+			            RETURN
+			                NOT ISFILTERED ( 'Rotación Periodo Global'[Clasificación] )
+			                    || CONTAINS (
+			                        CategoriasSeleccionadas,
+			                        'Rotación Periodo Global'[Clasificación], CategoriaItem
+			                    )
+			        ),
+			        CALCULATE ( 'Existencias Hoy'[Existencia] )
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: _Medidas
+		lineageTag: 2dd09558-1f84-49f8-b1c7-00a6af119ec4
+
+	measure 'SKU Rotación Global' = ```
+			
+			VAR Periodo = SELECTEDVALUE ( 'Rotación Periodo Global'[Periodo], "Anual" )
+			VAR CategoriasSeleccionadas = VALUES ( 'Rotación Periodo Global'[Clasificación] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( 'Artículos'[ItemCode] ),
+			            VAR CategoriaItem =
+			                SWITCH (
+			                    Periodo,
+			                    "Trimestral", CALCULATE ( SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Trimestral] ) ),
+			                    "Semestral", CALCULATE ( SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Semestral] ) ),
+			                    "Bianual", CALCULATE ( SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Bianual] ) ),
+			                    CALCULATE ( SELECTEDVALUE ( 'Artículos'[Clasificación Rotación Anual] ) )
+			                )
+			            RETURN
+			                NOT ISFILTERED ( 'Rotación Periodo Global'[Clasificación] )
+			                    || CONTAINS (
+			                        CategoriasSeleccionadas,
+			                        'Rotación Periodo Global'[Clasificación], CategoriaItem
+			                    )
+			        )
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: _Medidas
+		lineageTag: 14e1fc76-afcf-457b-a661-394f4a0e4846
+
+	column PurPackUn
+		dataType: string
+		lineageTag: a999a657-9325-43a7-a984-5ecf22b0b3a2
+		summarizeBy: none
+		sourceColumn: PurPackUn
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS = ```
+			IF(
+			  OR(
+			    SEARCH("#", SUBSTITUTE([ItemName], "*", "#"), 1, 0) > 0,
+			        OR(SEARCH("BAJA", [ItemName], 1, 0) > 0,
+			        'Artículos'[0L-CEDIS] = BLANK())
+			  ),
+			  "Sí",
+			  "No"
+			)
+			
+			```
+		displayFolder: _Columnas calculadas
+		lineageTag: 0d2a33ac-a364-4bea-a6d3-2c148d8e8b4c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rotacion_Item_ =
+			IF(
+			    ISBLANK('HistorialExistencias'[RotaciónVentas_]),
+			    0,
+			    'HistorialExistencias'[RotaciónVentas_]
+			)
+		displayFolder: _Columnas calculadas
+		lineageTag: 01a1f43a-f0ee-4269-9b0d-4364bd5a1b2c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Clasificación_Rotación = ```
+			
+			VAR TotalArticulos = COUNTROWS(FILTER(ALL('Artículos'), 'Artículos'[Rotacion_Item_] > 0))
+			VAR Ranking = RANKX(
+			    FILTER(ALL('Artículos'), 'Artículos'[Rotacion_Item_] > 0),
+			    'Artículos'[Rotacion_Item_],
+			    ,
+			    ASC,
+			    DENSE
+			)
+			
+			VAR TercilSize = TotalArticulos / 10
+			
+			RETURN
+			    IF(
+			        'Artículos'[Rotacion_Item_] = 0, "Sin Rotación",
+			        IF(
+			            Ranking <= TercilSize*5, "Baja",
+			            IF(
+			                Ranking <= 8 * TercilSize, "Media",
+			                "Alta"
+			            )
+			        )
+			    )
+			
+			```
+		displayFolder: _Columnas calculadas
+		lineageTag: 20b1b299-ca20-4a98-99be-d20d4a2c8829
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemCode
+		dataType: string
+		lineageTag: 27d411aa-7f2c-44fe-92d4-b610d29655fe
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		lineageTag: 886e2c0d-8b3d-4194-ab17-4676a617fe2a
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proveedor
+		dataType: string
+		lineageTag: 2102fb06-400f-4708-b064-5a6ca1d17d40
+		summarizeBy: none
+		sourceColumn: Proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItmsGrpNam
+		dataType: string
+		lineageTag: 10a4d836-2ba7-4785-9292-a67d0fc3edb1
+		summarizeBy: none
+		sourceColumn: ItmsGrpNam
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: 1ce7689d-0d62-4b19-8534-98082e208811
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Existencia = 'Existencias Hoy'[Existencia]
+		formatString: 0
+		displayFolder: _Columnas calculadas
+		lineageTag: ab6e946d-2726-4271-a676-0095757e0bb4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column CardCode
+		dataType: string
+		lineageTag: 0691fdff-635e-4d8b-b350-7c404c2f39ac
+		summarizeBy: none
+		sourceColumn: CardCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha de Creacion'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a1b5330b-0839-4801-b89d-42a9c64e7298
+		summarizeBy: none
+		sourceColumn: Fecha de Creacion
+
+		variation Variación
+			isDefault
+			relationship: 75687761-f64b-4780-ae14-30fb93a5f428
+			defaultHierarchy: LocalDateTable_598e62e3-cad1-4474-9925-96fa03f529c4.'Jerarquía de fechas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 0L-CEDIS
+		dataType: double
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: 9855e755-2e23-4f29-b84d-0b39ce3292e6
+		summarizeBy: sum
+		sourceColumn: 0L-CEDIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LISTA TIENDAS'
+		dataType: double
+		lineageTag: 61a5474b-4ab8-405f-9dcd-ceb10ed57833
+		summarizeBy: sum
+		sourceColumn: LISTA TIENDAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'LISTA TIENDAS 2'
+		dataType: double
+		lineageTag: 026eba67-c938-407b-8857-07fa1bd909ec
+		summarizeBy: sum
+		sourceColumn: LISTA TIENDAS 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'ETIQUETAS TIENDAS'
+		dataType: double
+		lineageTag: d1680ed4-f8e8-466d-b9bd-739fb575505c
+		summarizeBy: sum
+		sourceColumn: ETIQUETAS TIENDAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'ETIQUETAS TIENDAS 2'
+		dataType: double
+		lineageTag: d9c762d0-fea9-4215-9aae-f44946c1e739
+		summarizeBy: sum
+		sourceColumn: ETIQUETAS TIENDAS 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Desplazamientos = IF(ISBLANK([Ventas_Comerciales_Año_Atras_Medida]), 0, [Ventas_Comerciales_Año_Atras_Medida])
+		formatString: 0
+		displayFolder: _Columnas calculadas
+		lineageTag: 2e2e0e3b-f2a5-4a85-9d4e-22b0fe8ddaf3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clasificación venta' = ```
+			
+			VAR TotalArticulos = DISTINCTCOUNTNOBLANK('Artículos'[Desplazamientos])
+			VAR Ranking = RANKX(
+			    FILTER(ALL('Artículos'), 'Artículos'[Desplazamientos] <> 0),
+			    'Artículos'[Desplazamientos],
+			    ,
+			    ASC,
+			    DENSE
+			)
+			
+			VAR decilsize = TotalArticulos / 10
+			
+			RETURN
+			    IF(
+			        'Artículos'[Desplazamientos] = 0, "Sin Venta",
+			        IF(
+			            Ranking <= decilsize*3, "Baja",
+			            IF(
+			                Ranking <= 6 * decilsize, "Media",
+			                "Alta"
+			            )
+			        )
+			    )
+			
+			```
+		displayFolder: _Columnas calculadas
+		lineageTag: 69e46f5b-0979-4651-845a-2116ced5ee79
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Promo = ```
+			IF(
+			    OR(
+			        OR(
+			            SEARCH("PROMO", [ItemName], 1, 0) > 0,
+			            SEARCH("C/P", [ItemName], 1, 0) > 0
+			        ),
+			        SEARCH("+", [ItemName], 1, 0) > 0
+			    ),
+			    "Sí",
+			    "No"
+			)
+			
+			```
+		displayFolder: _Columnas calculadas
+		lineageTag: ba5ac6e5-e1fe-4297-9780-b84701f31b0f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tier = ```
+			
+			 SWITCH(
+			    TRUE(),
+			    'Artículos'[0L-CEDIS] <= 200, "Nivel de entrada (hasta $200)",
+			    'Artículos'[0L-CEDIS] > 200 && 'Artículos'[0L-CEDIS] <= 600, "Nivel medio (de $200 a $600)",
+			    'Artículos'[0L-CEDIS] > 600 && 'Artículos'[0L-CEDIS] <= 1500, "Nivel media-alto (de $600 a $1500)",
+			    'Artículos'[0L-CEDIS] > 1500 && 'Artículos'[0L-CEDIS] <= 4000, "Nivel premium (de $1500 a $4000)",
+			    'Artículos'[0L-CEDIS] > 4000, "Nivel ultra premium (más de $4000)",
+			    "¿Eh? ¿Este artículo cuesta raíz cuadrada de menos uno o qué?"
+			 )
+			
+			```
+		displayFolder: _Columnas calculadas
+		lineageTag: 1e9bba8b-9f82-46b7-ace7-f74776acb6bf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rotación Trimestral' = ```
+			
+			VAR RotacionPeriodo =
+			    CALCULATE (
+			        IF (
+			            ISBLANK ( 'HistorialExistencias'[RotaciónVentas_] ),
+			            0,
+			            'HistorialExistencias'[RotaciónVentas_]
+			        ),
+			        DATESINPERIOD (
+			            'Calendar'[Date],
+			            LASTDATE ( 'Calendar'[Date] ),
+			            -3,
+			            MONTH
+			        )
+			    )
+			RETURN
+			    IF ( RotacionPeriodo > 0, RotacionPeriodo, 0 )
+			
+			```
+		formatString: 0.00
+		displayFolder: _Columnas calculadas
+		lineageTag: eacb9519-26f3-4e89-a779-24b1e7da2855
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Rotación Semestral' = ```
+			
+			VAR RotacionPeriodo =
+			    CALCULATE (
+			        IF (
+			            ISBLANK ( 'HistorialExistencias'[RotaciónVentas_] ),
+			            0,
+			            'HistorialExistencias'[RotaciónVentas_]
+			        ),
+			        DATESINPERIOD (
+			            'Calendar'[Date],
+			            LASTDATE ( 'Calendar'[Date] ),
+			            -6,
+			            MONTH
+			        )
+			    )
+			RETURN
+			    IF ( RotacionPeriodo > 0, RotacionPeriodo, 0 )
+			
+			```
+		formatString: 0.00
+		displayFolder: _Columnas calculadas
+		lineageTag: f1080d5b-8fa7-4cdb-86bf-245a40eea115
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Rotación Anual' = 'Artículos'[Rotacion_Item_]
+		formatString: 0.00
+		displayFolder: _Columnas calculadas
+		lineageTag: 0ed45621-891f-4b3d-8e5c-3268d602c208
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Rotación Bianual' = ```
+			
+			VAR RotacionPeriodo =
+			    CALCULATE (
+			        IF (
+			            ISBLANK ( 'HistorialExistencias'[RotaciónVentas_] ),
+			            0,
+			            'HistorialExistencias'[RotaciónVentas_]
+			        ),
+			        DATESINPERIOD (
+			            'Calendar'[Date],
+			            LASTDATE ( 'Calendar'[Date] ),
+			            -24,
+			            MONTH
+			        )
+			    )
+			RETURN
+			    IF ( RotacionPeriodo > 0, RotacionPeriodo, 0 )
+			
+			```
+		formatString: 0.00
+		displayFolder: _Columnas calculadas
+		lineageTag: 8a226b83-1379-4820-bfe1-89abcfad6480
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Clasificación Rotación Trimestral' = ```
+			
+			VAR TotalArticulos =
+			    COUNTROWS (
+			        FILTER ( ALL ( 'Artículos' ), 'Artículos'[Rotación Trimestral] > 0 )
+			    )
+			VAR Ranking =
+			    RANKX (
+			        FILTER ( ALL ( 'Artículos' ), 'Artículos'[Rotación Trimestral] > 0 ),
+			        'Artículos'[Rotación Trimestral],
+			        ,
+			        ASC,
+			        DENSE
+			    )
+			VAR TercilSize = TotalArticulos / 10
+			RETURN
+			    IF (
+			        'Artículos'[Rotación Trimestral] = 0,
+			        "Sin Rotación",
+			        IF (
+			            Ranking <= TercilSize * 5,
+			            "Baja",
+			            IF ( Ranking <= 8 * TercilSize, "Media", "Alta" )
+			        )
+			    )
+			
+			```
+		displayFolder: _Columnas calculadas
+		lineageTag: f8775df3-9069-4fd5-be02-58a463c1a9f6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clasificación Rotación Semestral' = ```
+			
+			VAR TotalArticulos =
+			    COUNTROWS (
+			        FILTER ( ALL ( 'Artículos' ), 'Artículos'[Rotación Semestral] > 0 )
+			    )
+			VAR Ranking =
+			    RANKX (
+			        FILTER ( ALL ( 'Artículos' ), 'Artículos'[Rotación Semestral] > 0 ),
+			        'Artículos'[Rotación Semestral],
+			        ,
+			        ASC,
+			        DENSE
+			    )
+			VAR TercilSize = TotalArticulos / 10
+			RETURN
+			    IF (
+			        'Artículos'[Rotación Semestral] = 0,
+			        "Sin Rotación",
+			        IF (
+			            Ranking <= TercilSize * 5,
+			            "Baja",
+			            IF ( Ranking <= 8 * TercilSize, "Media", "Alta" )
+			        )
+			    )
+			
+			```
+		displayFolder: _Columnas calculadas
+		lineageTag: 07b213ae-2a60-4c8b-9dc1-eb43b75826c3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clasificación Rotación Anual' = 'Artículos'[Clasificación_Rotación]
+		displayFolder: _Columnas calculadas
+		lineageTag: 96091cdc-652a-4c7a-91dc-dbc322509549
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clasificación Rotación Bianual' = ```
+			
+			VAR TotalArticulos =
+			    COUNTROWS (
+			        FILTER ( ALL ( 'Artículos' ), 'Artículos'[Rotación Bianual] > 0 )
+			    )
+			VAR Ranking =
+			    RANKX (
+			        FILTER ( ALL ( 'Artículos' ), 'Artículos'[Rotación Bianual] > 0 ),
+			        'Artículos'[Rotación Bianual],
+			        ,
+			        ASC,
+			        DENSE
+			    )
+			VAR TercilSize = TotalArticulos / 10
+			RETURN
+			    IF (
+			        'Artículos'[Rotación Bianual] = 0,
+			        "Sin Rotación",
+			        IF (
+			            Ranking <= TercilSize * 5,
+			            "Baja",
+			            IF ( Ranking <= 8 * TercilSize, "Media", "Alta" )
+			        )
+			    )
+			
+			```
+		displayFolder: _Columnas calculadas
+		lineageTag: 855727ee-0fd0-4aa8-ab5b-fb07fa5ed79d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Artículos-4d9e21a5-ff12-46bd-a503-b71cfd329fff = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT  T0.""CreateDate"" AS ""Fecha de Creacion"",#(lf)				    T0.""ItemCode"" AS ""Número de artículo"",#(lf)				    T0.""ItemName"" AS ""Descripción del artículo"",#(lf)				    COALESCE(T0.""BuyUnitMsr"", '') AS ""Unidad de medida de compras"",#(lf)				    COALESCE(T1.""CardName"", '') AS ""Proveedor"",#(lf)				    T0.""CardCode"",#(lf)				    T0.""PurPackUn"",#(lf)				    T2.""ItmsGrpNam"",#(lf)				    T3.""Name"" AS ""PAÍS"",#(lf)				    T5.""Name"" AS ""SUBCATEGORÍA"",#(lf)				    T6.""Name"" AS ""TIPO"",#(lf)				    T8.""Name"" AS ""CATEGORIA""#(lf)				FROM#(lf)				    raw.""SBO_VAMSA_OITM"" T0#(lf)				LEFT JOIN raw.""SBO_VAMSA_OCRD"" T1 ON T0.""CardCode"" = T1.""CardCode""#(lf)				LEFT JOIN raw.""SBO_VAMSA_OITB"" T2 ON T0.""ItmsGrpCod"" = T2.""ItmsGrpCod""#(lf)				LEFT JOIN raw.""SBO_VAMSA_@PAIS"" T3 ON T0.""U_PAIS"" = T3.""Code""#(lf)				LEFT JOIN raw.""SBO_VAMSA_@REGIÓN"" T4 ON T0.""U_REGION"" = T4.""Code""#(lf)				LEFT JOIN raw.""SBO_VAMSA_@SUBCATEGORIA"" T5 ON T0.""U_SUBCATEGORIA"" = T5.""Code""#(lf)				LEFT JOIN raw.""SBO_VAMSA_@TIPO"" T6 ON T0.""U_TIPO"" = T6.""Code""#(lf)				LEFT JOIN raw.""SBO_VAMSA_@CATEGORIA"" T8 ON T0.""U_CATEGORIA"" = T8.""Code""#(lf)				INNER JOIN raw.""SBO_VAMSA_@CODIMPTOS"" T9 ON T0.""TaxCodeAP"" = T9.""Code""#(lf)				WHERE#(lf)				    T0.""ItmsGrpCod"" IN ('102', '103', '104', '105', '119', '131')#(lf)				"]),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"Número de artículo", "ItemCode"}, {"Descripción del artículo", "ItemName"}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Fecha de Creacion", type date}}),
+				    #"Consulta anexada" = Table.Combine({#"Tipo cambiado", ArtículosHANA}),
+				    #"Filas ordenadas" = Table.Sort(#"Consulta anexada",{{"Fecha de Creacion", Order.Descending}}),
+				    #"Duplicados quitados" = Table.Distinct(#"Filas ordenadas", {"ItemCode"}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Duplicados quitados",{"UVAS", "UVA", "Impuesto Compras", "Grupo de Descto", "IEPS", "Código de barras", "Unidad de medida de compras", "PAÍS", "SUBCATEGORÍA", "TIPO", "GRADUACION", "REGIÓN", "Sujeto a Impuesto", "Impuesto Ventas", "IVA", "Lista Proveedores", "DISTRIBUCION", "E-COMMERCE", "LISTA - A", "LISTA - B", "LISTA - C", "LISTA PREMIUM", "MEDIO MAYOREO", "MAYOREO", "UBER/DIDI"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

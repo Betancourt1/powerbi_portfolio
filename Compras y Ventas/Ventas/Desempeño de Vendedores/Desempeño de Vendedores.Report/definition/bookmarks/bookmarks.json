@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "2e27c894b425114d36bc"
+    },
+    {
+      "name": "24991fb02676fd364e00"
+    },
+    {
+      "name": "0deb5da7151ccb613b27",
+      "displayName": "Menu_Izq",
+      "children": [
+        "da2a38519dff8ad6c256",
+        "f06ff4886b57fc2f3eb4"
+      ]
+    },
+    {
+      "name": "a579f6a297507413642d",
+      "displayName": "Tabla",
+      "children": [
+        "83c3cddf0cc9e01a409d",
+        "ae8c1716a4362eedcd9c"
+      ]
+    }
+  ]
+}

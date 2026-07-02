@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.2.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY23SU11",
+      "reportVersionAtImport": {
+        "visual": "1.8.86",
+        "report": "2.0.86",
+        "page": "1.3.86"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Gartner5289986437787464.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.86",
+        "report": "2.0.86",
+        "page": "1.3.86"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b5d812f0a8dedab86a64",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Artículos"
+              }
+            },
+            "Property": "Estatus de máquina"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "htmlContent443BE3AD55E043BF878BED274D3A6855"
+  ],
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "clasificacion7990457077953381.png",
+          "path": "clasificacion7990457077953381.png",
+          "type": "Image"
+        },
+        {
+          "name": "eliminar510790521946203.png",
+          "path": "eliminar510790521946203.png",
+          "type": "Image"
+        },
+        {
+          "name": "filtros9122640582455175.png",
+          "path": "filtros9122640582455175.png",
+          "type": "Image"
+        },
+        {
+          "name": "Gartner5289986437787464.json",
+          "path": "Gartner5289986437787464.json",
+          "type": "Image"
+        },
+        {
+          "name": "LOGO.01.blanco578818289004009.png",
+          "path": "LOGO.01.blanco578818289004009.png",
+          "type": "Image"
+        },
+        {
+          "name": "pngwing.com9573851262505955.png",
+          "path": "pngwing.com9573851262505955.png",
+          "type": "Image"
+        },
+        {
+          "name": "reanudar09532108696076591.png",
+          "path": "reanudar09532108696076591.png",
+          "type": "Image"
+        },
+        {
+          "name": "sobresalir3627465103670162.png",
+          "path": "sobresalir3627465103670162.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY23SU11",
+          "path": "BaseThemes/CY23SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "isPersistentUserStateDisabled": true,
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "allowInlineExploration": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

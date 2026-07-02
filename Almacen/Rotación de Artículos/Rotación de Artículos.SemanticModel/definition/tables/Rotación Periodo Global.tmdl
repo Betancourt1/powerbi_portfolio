@@ -1,0 +1,70 @@
+table 'Rotación Periodo Global'
+	lineageTag: 64318381-ea91-4ebd-bae8-0c8fa7103dd9
+
+	column ItemCode
+		lineageTag: 5011d7b7-0845-4777-bdc8-f54ebef25a4f
+		summarizeBy: none
+		sourceColumn: [ItemCode]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodo
+		lineageTag: 88150404-52af-4884-ada0-068e8d6d7602
+		summarizeBy: none
+		sourceColumn: [Periodo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clasificación
+		lineageTag: e1783ce3-c730-40ef-a6e1-b154b5b74ec8
+		summarizeBy: none
+		sourceColumn: [Clasificación]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rotación
+		formatString: 0.00
+		lineageTag: e5894214-9bcc-4e53-94f5-41c80e5408bf
+		summarizeBy: sum
+		sourceColumn: [Rotación]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Rotación Periodo Global' = calculated
+		mode: import
+		source =
+				UNION (
+				    SELECTCOLUMNS (
+				        'Artículos',
+				        "ItemCode", 'Artículos'[ItemCode],
+				        "Periodo", "Trimestral",
+				        "Clasificación", 'Artículos'[Clasificación Rotación Trimestral],
+				        "Rotación", 'Artículos'[Rotación Trimestral]
+				    ),
+				    SELECTCOLUMNS (
+				        'Artículos',
+				        "ItemCode", 'Artículos'[ItemCode],
+				        "Periodo", "Semestral",
+				        "Clasificación", 'Artículos'[Clasificación Rotación Semestral],
+				        "Rotación", 'Artículos'[Rotación Semestral]
+				    ),
+				    SELECTCOLUMNS (
+				        'Artículos',
+				        "ItemCode", 'Artículos'[ItemCode],
+				        "Periodo", "Anual",
+				        "Clasificación", 'Artículos'[Clasificación Rotación Anual],
+				        "Rotación", 'Artículos'[Rotación Anual]
+				    ),
+				    SELECTCOLUMNS (
+				        'Artículos',
+				        "ItemCode", 'Artículos'[ItemCode],
+				        "Periodo", "Bianual",
+				        "Clasificación", 'Artículos'[Clasificación Rotación Bianual],
+				        "Rotación", 'Artículos'[Rotación Bianual]
+				    )
+				)
+
+	annotation PBI_Id = b2f115194dfc7b9b0ae69f5de2de7ff3
+

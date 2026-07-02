@@ -1,0 +1,26 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-MX
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Ajustes","Tareas","_medidas","_medidas_"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Ajustes
+ref table Tareas
+ref table DateTableTemplate_8e99e59e-84f2-4b00-9090-4ae7e37e97fd
+ref table LocalDateTable_9a4f651a-d602-49f6-a504-bd5cea3ca0e3
+ref table LocalDateTable_5e03b952-d2f0-41da-af7d-fbdee38decfb
+ref table LocalDateTable_15afe9e1-297f-4bd8-903f-9ecdca23bd18
+ref table LocalDateTable_5ce05976-58ea-430c-b6ea-68c478f2e352
+ref table _medidas_
+ref table Parámetro
+
+ref cultureInfo es-ES
+

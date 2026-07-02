@@ -1,0 +1,42 @@
+table Consecutivo
+	lineageTag: 86d29924-0f9c-421a-a042-745624e49e51
+
+	column #
+		dataType: int64
+		formatString: 0
+		lineageTag: 58fe02c0-431b-4ba7-84ff-ac35dd92ab91
+		summarizeBy: none
+		sourceColumn: #
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre Cuenta'
+		dataType: string
+		lineageTag: e234edf5-b681-4586-ba47-ae6bb108be88
+		summarizeBy: none
+		sourceColumn: Nombre Cuenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sucursales
+		dataType: string
+		lineageTag: bd86bd9b-6e38-4983-8e8c-961462ad2bd0
+		summarizeBy: none
+		sourceColumn: Sucursales
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Consecutivo = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bVPBTsJAEP2VDWcOgopw1JqgCRgihJgQD0M7Ysmy02y7Rv16d8bS3ZZemnlv307fvE53u8FoMBwkmOWlmjvIQMMRLHguRu/D3WDsuU2OJgN1aAlrcp5p0V0H6uWpVfPpjWceKMMDqFVFalvBJcG6W0+vFyv1ih9kT9BBrJhwbzAHOPGjDfj8Lrw7vKlDsG5a977fQ1lR2UGsmHnu/pgf8zQUzI+uGPt+FsuokiNOdYPWgqEvaNVyzGEuwfyCybWmNhDBde1jnfNFtUAy0Ka0UCLmUBdU4K9aQoUyQz1oixUtB7sFrdGHCTooI050HG9COpfs60IO7pp9WdKRDFoowycMlGinkRNvt4NEwt3ApM70rRwH/OBStDlEQzWMaKQDOVPZnyA5E6IYN443vjmdnE4pWI44UXPyK3+b1NrZaGUaSlQcefIJhdMVFph2UDNZ9F+5AvtGnDQ7pRL0nukCiyza5heHXyTfC2y81B1erk0bE8/fFRTQhWejCypVAntZna5FGeRx+dbnftYTrRr/h6vGrWzf/wA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"#" = _t, #"Nombre Cuenta" = _t, Sucursales = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"#", Int64.Type}, {"Nombre Cuenta", type text}}),
+				    #"Filas ordenadas" = Table.Sort(#"Tipo cambiado",{{"#", Order.Ascending}})
+				in
+				    #"Filas ordenadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

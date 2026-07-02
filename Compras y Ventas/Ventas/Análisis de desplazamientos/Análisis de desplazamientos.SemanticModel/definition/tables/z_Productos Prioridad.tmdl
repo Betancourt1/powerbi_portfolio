@@ -1,0 +1,42 @@
+table 'z_Productos Prioridad'
+	isHidden
+	lineageTag: 61493386-9955-4569-ac29-234ad4b5b8f0
+
+	column CODSAP
+		dataType: string
+		isHidden
+		lineageTag: 7c9fd08d-795e-4967-b197-3b6f630771ba
+		summarizeBy: none
+		sourceColumn: CODSAP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FAMILIA
+		dataType: string
+		isHidden
+		lineageTag: 963a4175-a1e9-40b1-b89b-0378ba44ccd1
+		summarizeBy: none
+		sourceColumn: FAMILIA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'z_Productos Prioridad' = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("\\192.168.1.40\business_inteligence\ArchivosVentas\LISTA DE PRODUCTOS.xlsx"), null, true),
+				    Source_Sheet = Origen{[Item="Source",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Source_Sheet, [PromoteAllScalars=true]),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Encabezados promovidos",{"CODSAP", "FAMILIA"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Otras columnas quitadas", each [CODSAP] <> null and [CODSAP] <> "")
+				in
+				    #"Filas filtradas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "2b9e157d7ae529d29ddf",
+  "position": {
+    "x": 16,
+    "y": 144,
+    "z": 5000,
+    "height": 912,
+    "width": 1888,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Resumen de ventas",
+    "groupMode": "ScaleMode"
+  }
+}

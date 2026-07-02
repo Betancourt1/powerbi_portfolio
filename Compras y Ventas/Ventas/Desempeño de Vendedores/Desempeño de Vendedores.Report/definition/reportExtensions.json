@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/reportExtension/1.0.0/schema.json",
+  "name": "extension",
+  "entities": [
+    {
+      "name": "_Measures",
+      "measures": [
+        {
+          "name": "SubtituloDinamico",
+          "dataType": "Text",
+          "expression": "\n// --- 1. ARTÍCULOS ---\nVAR FiltroCod = IF(ISFILTERED('Artículos'[ItemCode]), \"Código de artículo>> \" & CONCATENATEX(TOPN(3, VALUES('Artículos'[ItemCode])), [ItemCode], \", \") & IF(COUNTROWS(VALUES('Artículos'[ItemCode])) > 3, \"...\", \"\"))\nVAR FiltroDes = IF(ISFILTERED('Artículos'[ItemName]), \"Nombre de artículo>> \" & CONCATENATEX(TOPN(3, VALUES('Artículos'[ItemName])), [ItemName], \", \") & IF(COUNTROWS(VALUES('Artículos'[ItemName])) > 3, \"...\", \"\"))\nVAR FiltroProv = IF(ISFILTERED('Proveedor'[NombreProveedor]), \"Nombre de proveedor>> \" & CONCATENATEX(TOPN(3, VALUES('Proveedor'[NombreProveedor])), [NombreProveedor], \", \") & IF(COUNTROWS(VALUES('Proveedor'[NombreProveedor])) > 3, \"...\", \"\"))\n\n// --- 2. CLIENTES ---\nVAR FiltroNom = IF(ISFILTERED('Clientes'[ClienteNombre]), \"Nombre de cliente>> \" & CONCATENATEX(TOPN(3, VALUES('Clientes'[ClienteNombre])), [ClienteNombre], \", \") & IF(COUNTROWS(VALUES('Clientes'[ClienteNombre])) > 3, \"...\", \"\"))\nVAR FiltroVend = IF(ISFILTERED('Vendedor'[Vendedor]), \"Nombre de vendedor>> \" & CONCATENATEX(TOPN(3, VALUES('Vendedor'[Vendedor])), [Vendedor], \", \") & IF(COUNTROWS(VALUES('Vendedor'[Vendedor])) > 3, \"...\", \"\"))\n\n// --- 3. ALMACENES ---\nVAR FiltroAlm = IF(ISFILTERED('Almacenes'[Almacen_Relacionado_Codigo]), \"Código de Almacen>> \" & CONCATENATEX(TOPN(3, VALUES('Almacenes'[Almacen_Relacionado_Codigo])), [Almacen_Relacionado_Codigo], \", \") & IF(COUNTROWS(VALUES('Almacenes'[Almacen_Relacionado_Codigo])) > 3, \"...\", \"\"))\n\n// --- CONSTRUCCIÓN DEL TEXTO (Forma Segura) ---\n// Creamos una tabla de una sola columna con los valores que NO son BLANK\nVAR TablaFiltros = \n    FILTER(\n        {FiltroCod, FiltroDes, FiltroProv, FiltroNom, FiltroVend, FiltroAlm},\n        NOT ISBLANK([Value])\n    )\n\n// Concatenamos los valores de esa tabla\nVAR ListaFiltros = CONCATENATEX(TablaFiltros, [Value], \" | \")\nVAR PeriodoSel = SELECTEDVALUE('y_Tabla Calendario'[Trimestre-Año], \"Periodo Seleccionado\") \nVAR UnidadSel = [Título Gráfico de Líneas Total]\nRETURN \nIF(\n    ISBLANK(ListaFiltros), \n    \"Mostrando; Periodo>> \"&PeriodoSel& \" - \"&UnidadSel &\" - Todos los datos\", \n    \"Mostrando; Periodo>> \"&PeriodoSel& \" - \"&UnidadSel & \" - Detalle: \" & ListaFiltros\n)",
+          "references": {
+            "measures": [
+              {
+                "entity": "_Measures",
+                "name": "Título Gráfico de Líneas Total"
+              }
+            ]
+          }
+        },
+        {
+          "name": "TituloGraficoLineas",
+          "dataType": "Text",
+          "expression": "\nVAR Metrica = [Título Gráfico de Líneas Total]\nVAR Trimestre = SELECTEDVALUE('y_Tabla Calendario'[Trimestre-Año], \"el Trimestre\")\n\nRETURN \n\"Tendencia Temporal de \" & Metrica & \": \" & Trimestre",
+          "formatString": "General Number",
+          "references": {
+            "measures": [
+              {
+                "entity": "_Measures",
+                "name": "Título Gráfico de Líneas Total"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

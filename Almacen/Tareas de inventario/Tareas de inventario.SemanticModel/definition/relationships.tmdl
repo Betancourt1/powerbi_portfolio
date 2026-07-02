@@ -1,0 +1,26 @@
+relationship dfba121d-3047-4fd8-aafc-d4f907852508
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tareas.fecha
+	toColumn: LocalDateTable_9a4f651a-d602-49f6-a504-bd5cea3ca0e3.Date
+
+relationship 71992b9d-14b5-458f-b49d-b709879f8586
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tareas.'fin de tarea'
+	toColumn: LocalDateTable_5e03b952-d2f0-41da-af7d-fbdee38decfb.Date
+
+relationship 99acecac-c4ce-4213-8ec2-dc8ab3b9c797
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tareas.'fecha de auditoría'
+	toColumn: LocalDateTable_15afe9e1-297f-4bd8-903f-9ecdca23bd18.Date
+
+relationship 031d6291-4757-4a88-a35c-53b7280c938b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tareas.'fecha de vencimiento'
+	toColumn: LocalDateTable_5ce05976-58ea-430c-b6ea-68c478f2e352.Date
+
+relationship 8cf20870-c2ff-a1c4-c37d-a5522e07c1b7
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Ajustes.'número de tarea'
+	toColumn: Tareas.tarea
+

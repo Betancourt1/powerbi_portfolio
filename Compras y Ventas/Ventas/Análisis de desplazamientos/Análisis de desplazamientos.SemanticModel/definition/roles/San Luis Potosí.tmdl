@@ -1,0 +1,7 @@
+role 'San Luis Potosí'
+	modelPermission: read
+
+	tablePermission Almacenes = LEFT([Almacen_Relacionado_Codigo],2) == "SL"
+
+	annotation PBI_Id = ff98149f3e9c4ef1bc11a329503dd8d9
+

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "5324d33b620737d37b82",
+  "position": {
+    "x": 473.63979830468594,
+    "y": 357.72984872851441,
+    "z": 5000,
+    "height": 360.63383415787337,
+    "width": 920,
+    "tabOrder": 9000
+  },
+  "visualGroup": {
+    "displayName": "Filtro de Documentos",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "1b96e47eec5b7de2a2b4",
+  "isHidden": true
+}

@@ -1,0 +1,1709 @@
+table _Measures
+	lineageTag: 2b959315-ec13-4407-815e-8b3262be6dd1
+
+	measure 'Ranking Almacén Subtotal' = ```
+			
+			RANKX(
+			    ALL('Almacenes'), 
+			    [SwitchTdT],
+			    , 
+			    DESC, 
+			    Dense
+			)
+			```
+		formatString: 0
+		displayFolder: Rankings\Almacenes
+		lineageTag: ceaab9c9-38aa-40ae-ae40-f41587c8cc57
+
+	measure 'Ranking Almacén Subtotal PA' = ```
+			
+			RANKX(
+			    ALL('Almacenes'), 
+			    [SwitchTdT],
+			    , 
+			    DESC, 
+			    Dense
+			)
+			```
+		formatString: 0
+		displayFolder: Rankings\Almacenes
+		lineageTag: 9b249287-a3ad-4004-94c0-367aa1d668c6
+
+	measure 'Progreso en Ranking Artículos' = [Ranking Artículos] - [Ranking Artículos PA]
+		formatString: 0
+		displayFolder: Rankings\Artículos
+		lineageTag: 4795c25d-0de1-4c9f-a345-b6342a0546d6
+
+	measure 'Ranking Artículos' = ```
+			
+			RANKX(
+			    ALL('Artículos'), 
+			    [SwitchTdT],
+			    , 
+			    DESC,
+			    Dense
+			)
+			```
+		formatString: 0
+		displayFolder: Rankings\Artículos
+		lineageTag: b31a72ff-e394-411f-ac2d-4d64fcc9d1ec
+
+	measure 'Ranking Artículos PA' = ```
+			
+			RANKX(
+			    ALL('Artículos'), 
+			    [SwitchTdT Periodo Anterior],
+			    , 
+			    DESC, 
+			    Dense
+			)
+			```
+		formatString: 0
+		displayFolder: Rankings\Artículos
+		lineageTag: c69f8bbf-86f1-4df4-97d3-c8a6b1de424a
+
+	measure 'Ranking Categoría' = ```
+			
+			RANKX(
+			    ALL('Categoría'), 
+			    [SwitchTdT],
+			    , 
+			    DESC, 
+			    Dense
+			)
+			```
+		formatString: 0
+		displayFolder: Rankings\Categorías
+		lineageTag: 4e199418-6dde-4d0f-a46d-22b64df0fc4a
+
+	measure 'ranking categoria periodo anterior' = ```
+			
+			RANKX(
+			    ALL('Categoría'), 
+			    [SwitchTdT Periodo Anterior],
+			    , 
+			    DESC, 
+			    Dense
+			)
+			```
+		formatString: 0
+		displayFolder: Rankings\Categorías
+		lineageTag: 93cdfbe7-0287-49d5-bd77-a46b4992f23a
+
+	measure 'Progreso Ranking Clientes' = [Ranking Clientes Subtotal] - [Ranking Clientes Subtotal PA]
+		formatString: 0
+		displayFolder: Rankings\Clientes
+		lineageTag: 9e1ffe21-32eb-44a8-a5f4-75bf66031079
+
+	measure 'Ranking Clientes Subtotal' = ```
+			
+			RANKX(
+			    ALL(Clientes[ClienteNombre]), 
+			    [SwitchTdT],
+			    , 
+			    DESC, 
+			    Dense
+			)
+			```
+		formatString: 0
+		displayFolder: Rankings\Clientes
+		lineageTag: a0f6e63f-7b45-49a7-a1df-0fd44eda34b9
+
+	measure 'Ranking Clientes Subtotal PA' = ```
+			
+			RANKX(
+			    ALL(Clientes[ClienteNombre]), 
+			    [SwitchTdT Periodo Anterior],
+			    , 
+			    DESC, 
+			    Dense
+			)
+			```
+		formatString: 0
+		displayFolder: Rankings\Clientes
+		lineageTag: ba294ace-ce19-4fe5-9d83-7fefd8153cf5
+
+	measure 'Progreso en Ranking' = [Ranking Proveedor Subtotal] - [Ranking Proveedor Subtotal PA]
+		formatString: 0
+		displayFolder: Rankings\Proveedores
+		lineageTag: 5e93c6b2-7931-4f5b-9636-e8fb6de772c1
+
+	measure 'Ranking Proveedor Subtotal' = ```
+			
+			RANKX(
+			    ALL('Proveedor'), 
+			    [SwitchTdT],
+			    , 
+			    DESC, 
+			    Dense
+			)
+			```
+		formatString: 0
+		displayFolder: Rankings\Proveedores
+		lineageTag: 31d936fb-addc-482d-a85d-a574ca28312a
+
+	measure 'Ranking Proveedor Subtotal PA' = ```
+			
+			RANKX(
+			    ALL('Proveedor'), 
+			    [SwitchTdT Periodo Anterior],
+			    , 
+			    DESC, 
+			    Dense
+			)
+			```
+		formatString: 0
+		displayFolder: Rankings\Proveedores
+		lineageTag: ce385ac8-2661-4779-9b0e-bde99a915b9a
+
+	measure 'Switch Crecimiento Semanal' = ```
+			
+			VAR PeriodoActual = [SwitchTdT]
+			VAR PeriodoAnterior = CALCULATE([SwitchTdT], DATEADD('y_Tabla Calendario'[Date], -7, DAY))
+			VAR CrecimientoPorcentual = (IF(PeriodoAnterior <> 0, (PeriodoActual - PeriodoAnterior) / PeriodoAnterior, BLANK()))
+			VAR TipoDeCrecimiento = SELECTEDVALUE('y_Tipo de Crecimiento'[Tipo de Crecimiento])
+			VAR DiferenciaSemanal = PeriodoActual - PeriodoAnterior
+			
+			RETURN 
+			IF(TipoDeCrecimiento = "Diferencia", 
+			    DiferenciaSemanal, 
+			    CrecimientoPorcentual
+			)
+			```
+		displayFolder: Desplazamientos\Switches
+		lineageTag: d8ed6aa4-fe5e-43d0-8c32-af9f3f3012fb
+
+		formatStringDefinition = ```
+				IF(SELECTEDVALUE('y_Tipo de Crecimiento'[Tipo de Crecimiento]) = "Diferencia",
+				    IF(
+				        SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Total con Impuestos", 
+				        "\$#,0.0;-\$#,0.0;\$#,0.0", 
+				        IF(
+				            SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cantidad de Cajas",
+				            "#,0.0;-#,0.0;#,0.0",
+				            IF(
+				                SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cantidad de Piezas",
+				                "#,0.0;-#,0.0;#,0.0",
+				                "\$#,0.0;-\$#,0.0;\$#,0.0"
+				            )
+				        )
+				    ),
+				    "#,0.0%;-#,0.0%;#,0.0%"
+				)
+				```
+
+	measure 'Total Periodo Anterior' = CALCULATE(sum(Desplazamientos[Total]), SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Desplazamientos\Rendimiento\Periodo anterior
+		lineageTag: 22a23e53-9faa-4fb5-89b4-dc9c1490de31
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Cajas Periodo Anterior' = CALCULATE([Total Cajas], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+		displayFolder: Desplazamientos\Rendimiento\Periodo anterior
+		lineageTag: 01a2b7f6-9aba-46cc-a76d-c18aa19c5cdf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CapsDesplazadas = SUM(Desplazamientos[Caps Desplazadas])
+		formatString: 0
+		displayFolder: Desplazamientos\Rendimiento\Nespresso
+		lineageTag: ea2699e2-754b-4947-aaed-2ead2923ddb3
+
+	measure CapsDesplazadasPA = CALCULATE([CapsDesplazadas], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+		formatString: 0
+		displayFolder: Desplazamientos\Rendimiento\Nespresso
+		lineageTag: 8ef56c7b-4266-4f75-b2d1-935081f51709
+
+	measure 'Crecimiento Cajas' =
+			
+			VAR PeriodoActual = [Total Cajas]
+			VAR PeriodoAnterior = CALCULATE([Total Cajas], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+			RETURN
+			(IF(PeriodoAnterior <> 0, (PeriodoActual - PeriodoAnterior) / PeriodoAnterior, BLANK()))
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Desplazamientos\Crecimiento
+		lineageTag: 62cf23f9-f32d-4d0a-afcd-9a370e9a9c6a
+
+	measure 'Crecimiento Caps' =
+			
+			VAR PeriodoActual = [CapsDesplazadas]
+			VAR PeriodoAnterior = CALCULATE([CapsDesplazadas], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+			RETURN
+			(IF(PeriodoAnterior <> 0, (PeriodoActual - PeriodoAnterior) / PeriodoAnterior, BLANK()))
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Desplazamientos\Crecimiento
+		lineageTag: 43312df1-933e-44a2-b4be-9ea838f91ccb
+
+	measure 'Crecimiento Nueve Lts' =
+			
+			VAR PeriodoActual = [Total 9 lts]
+			VAR PeriodoAnterior = CALCULATE([Total 9 lts], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+			RETURN
+			(IF(PeriodoAnterior <> 0, (PeriodoActual - PeriodoAnterior) / PeriodoAnterior, BLANK()))
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Desplazamientos\Crecimiento
+		lineageTag: cac605ff-218c-4b0a-93dd-20878c5a118e
+
+	measure 'Crecimiento Piezas' =
+			
+			VAR PeriodoActual = [Total Piezas]
+			VAR PeriodoAnterior = CALCULATE([Total Piezas], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+			RETURN
+			(IF(PeriodoAnterior <> 0, (PeriodoActual - PeriodoAnterior) / PeriodoAnterior, BLANK()))
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Desplazamientos\Crecimiento
+		lineageTag: 0213a5bc-02da-4f4f-89c3-e47b63b7afcd
+
+	measure 'Crecimiento Subtotal' =
+			
+			VAR PeriodoActual = [Subtotal Actual]
+			VAR PeriodoAnterior = CALCULATE([Subtotal Actual], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+			RETURN
+			(IF(PeriodoAnterior <> 0, (PeriodoActual - PeriodoAnterior) / PeriodoAnterior, BLANK()))
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		displayFolder: Desplazamientos\Crecimiento
+		lineageTag: 5a06e1b2-9514-4bb9-ae85-192fe1089b55
+
+	measure 'Crecimiento SwitchTdT' =
+			
+			VAR PeriodoActual = [SwitchTdT]
+			VAR PeriodoAnterior = CALCULATE([SwitchTdT], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+			RETURN
+			(IF(PeriodoAnterior <> 0, (PeriodoActual - PeriodoAnterior) / PeriodoAnterior, BLANK()))
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Desplazamientos\Crecimiento
+		lineageTag: 57ad7c0e-e18b-4f8b-bedc-290de6620acb
+
+	measure 'Diferencia HTML CAPS B2B' = ```
+			
+			VAR CurrentPeriodValue = [SwitchTdT] // Reemplaza esto con tu cálculo real del periodo actual
+			VAR PreviousPeriodValue = [SwitchTdT Periodo Anterior] // Reemplaza esto con tu cálculo real del periodo anterior
+			VAR Growth = [Crecimiento SwitchTdT]
+			
+			VAR Capsulas = IF('y_Tipo de Total'[Filtrado] = "Cantidad de Piezas", [CapsDesplazadas], [SwitchTdT]) // Esto es porque la cantidad de piezas mide las cajas, pero nos interesan las CAPS
+			VAR Capsulas_PA = IF('y_Tipo de Total'[Filtrado] = "Cantidad de Piezas", [CapsDesplazadasPA], [SwitchTdT Periodo Anterior]) // Esto es porque la cantidad de piezas mide las cajas, pero nos interesan las CAPS
+			
+			VAR Icon = 
+			IF(
+			    Growth >= 0,
+			    [Icon_Green_Up],
+			    [Icon_Red_Down]
+			)
+			
+			RETURN
+			"<html>
+			<head>
+			    <style>
+			        body {
+			            font-family: Arial, sans-serif;
+			            color: #F5F5F5;
+			            margin: 0;
+			            padding: 10px;
+			        }
+			        .card {
+			            background: #F5F5F5;
+			            border-radius: 10px;
+			            padding: 20px;
+			            text-align: center;
+			            max-width: 400px;
+			            margin: auto;
+			        }
+			        .card .title {
+			            font-size: 20px;
+			            margin-bottom: 10px;
+			            display: flex;
+			            align-items: center;
+			            justify-content: center;
+			        }
+			        .card .main {
+			            font-size: 48px;
+			            margin-bottom: 5px;
+			        }
+			        .card .main span {
+			            font-size: 24px;
+			            vertical-align: middle;
+			        }
+			        .card .details {
+			            font-size: 18px;
+			            color: #777;
+			        }
+			        .card .details .item {
+			            display: flex;
+			            justify-content: space-between;
+			            margin-top: 5px;
+			        }
+			        .card .details .item .value {
+			            font-weight: bold;
+			        }
+			        .card .details .item .trend {
+			            display: flex;
+			            align-items: center;
+			        }
+			        .card .details .item .trend span {
+			            margin-left: 5px;
+			            font-size: 18px;
+			        }
+			    </style>
+			</head>
+			<body>
+			    <div class='card'>
+			        <div class='title'>
+			            <i class='fa-solid fa-chart-line'></i>&nbsp; Cápsulas B2B " &
+			        "</div>
+			        <div class='main'>
+			            " & FORMAT(
+			                IF(ABS(Capsulas) >= 1000 && ABS(Capsulas) <= 999999, 
+			                Capsulas/1000, 
+			                    IF(ABS(Capsulas) >= 1000000 && ABS(Capsulas) <= 999999999, 
+			                    Capsulas/1000000, 
+			                        IF(ABS(Capsulas)>1000000000, 
+			                        Capsulas/1000000000, Capsulas))), 
+			                        [Formato Caps]) 
+			                &
+			        "</div>
+			        <div class='details'>
+			            <div class='item'>
+			                <div>Último periodo:</div>
+			                <div class='value'>" & 
+			                FORMAT(IF(Capsulas_PA >= 1000 && Capsulas_PA <= 999999, 
+			                Capsulas_PA/1000, 
+			                    IF(Capsulas_PA >= 1000000 && Capsulas_PA <= 999999999, 
+			                    Capsulas_PA/1000000, 
+			                        IF(Capsulas_PA > 1000000000, 
+			                        Capsulas_PA/1000000000, Capsulas_PA))), 
+			                        [Formato Caps PA]) 
+			                & "</div>
+			                <div class='trend'>
+			                    " & Icon & "<span>" & FORMAT(Growth*100, "0.00") & "%</span>
+			                </div>
+			            </div>
+			        </div>
+			    </div>
+			</body>
+			</html>"
+			
+			```
+		displayFolder: Desplazamientos\Rendimiento\Nespresso
+		lineageTag: 1a786029-4f92-4525-b19e-7394dc67216f
+
+	measure 'Diferencia HTML CAPS B2C' = ```
+			
+			VAR CurrentPeriodValue = [SwitchTdT] // Reemplaza esto con tu cálculo real del periodo actual
+			VAR PreviousPeriodValue = [SwitchTdT Periodo Anterior] // Reemplaza esto con tu cálculo real del periodo anterior
+			VAR Growth = [Crecimiento SwitchTdT]
+			VAR Capsulas = IF('y_Tipo de Total'[Filtrado] = "Cantidad de Piezas", [CapsDesplazadas], [SwitchTdT]) // Esto es porque la cantidad de piezas mide las cajas, pero nos interesan las CAPS
+			VAR Capsulas_PA = IF('y_Tipo de Total'[Filtrado] = "Cantidad de Piezas", [CapsDesplazadasPA], [SwitchTdT Periodo Anterior]) // Esto es porque la cantidad de piezas mide las cajas, pero nos interesan las CAPS
+			VAR Icon = 
+			IF(
+			    Growth >= 0,
+			    [Icon_Green_Up],
+			    [Icon_Red_Down]
+			)
+			
+			RETURN
+			"<html>
+			<head>
+			    <style>
+			        body {
+			            font-family: Arial, sans-serif;
+			            color: #333;
+			            margin: 0;
+			            padding: 10px;
+			        }
+			        .card {
+			            background: #f0f0f0;
+			            border-radius: 10px;
+			            padding: 20px;
+			            text-align: center;
+			            max-width: 400px;
+			            margin: auto;
+			        }
+			        .card .title {
+			            font-size: 20px;
+			            margin-bottom: 10px;
+			            display: flex;
+			            align-items: center;
+			            justify-content: center;
+			        }
+			        .card .main {
+			            font-size: 48px;
+			            margin-bottom: 5px;
+			        }
+			        .card .main span {
+			            font-size: 24px;
+			            vertical-align: middle;
+			        }
+			        .card .details {
+			            font-size: 18px;
+			            color: #777;
+			        }
+			        .card .details .item {
+			            display: flex;
+			            justify-content: space-between;
+			            margin-top: 5px;
+			        }
+			        .card .details .item .value {
+			            font-weight: bold;
+			        }
+			        .card .details .item .trend {
+			            display: flex;
+			            align-items: center;
+			        }
+			        .card .details .item .trend span {
+			            margin-left: 5px;
+			            font-size: 18px;
+			        }
+			    </style>
+			</head>
+			<body>
+			    <div class='card'>
+			        <div class='title'>
+			            <i class='fa-solid fa-chart-line'></i>&nbsp; Cápsulas B2C " &
+			        "</div>
+			        <div class='main'>
+			            " & FORMAT(
+			                IF(Capsulas >= 1000 && ABS(Capsulas) <= 999999, 
+			                Capsulas/1000, 
+			                    IF(ABS(Capsulas) >= 1000000 && ABS(Capsulas) <= 999999999, 
+			                    Capsulas/1000000, 
+			                        IF(ABS(Capsulas)>1000000000, 
+			                        Capsulas/1000000000, Capsulas))), 
+			                        [Formato Caps]) 
+			                &
+			        "</div>
+			        <div class='details'>
+			            <div class='item'>
+			                <div>Último periodo:</div>
+			                <div class='value'>" & 
+			                FORMAT(IF(Capsulas_PA >= 1000 && Capsulas_PA <= 999999, 
+			                Capsulas_PA/1000, 
+			                    IF([SwitchTdT Periodo Anterior]*Capsulas >= 1000000 && Capsulas_PA <= 999999999, 
+			                    Capsulas_PA/1000000, 
+			                        IF(Capsulas_PA > 1000000000, 
+			                        Capsulas_PA/1000000000, Capsulas_PA))), 
+			                        [Formato Caps PA]) 
+			                & "</div>
+			                <div class='trend'>
+			                    " & Icon & "<span>" & FORMAT(Growth*100, "0.00") & "%</span>
+			                </div>
+			            </div>
+			        </div>
+			    </div>
+			</body>
+			</html>"
+			
+			```
+		displayFolder: Desplazamientos\Rendimiento\Nespresso
+		lineageTag: 2733c568-5caa-4657-a19e-9f07661d4538
+
+	measure 'Diferencia HTML CAPS MAQ' = ```
+			
+			VAR CurrentPeriodValue = [SwitchTdT] // Reemplaza esto con tu cálculo real del periodo actual
+			VAR PreviousPeriodValue = [SwitchTdT Periodo Anterior] // Reemplaza esto con tu cálculo real del periodo anterior
+			VAR Growth = [Crecimiento SwitchTdT]
+			
+			VAR Icon = 
+			IF(
+			    Growth >= 0,
+			    [Icon_Green_Up],
+			    [Icon_Red_Down]
+			)
+			
+			RETURN
+			"<html>
+			<head>
+			    <style>
+			        body {
+			            font-family: Arial, sans-serif;
+			            color: #333;
+			            margin: 0;
+			            padding: 10px;
+			        }
+			        .card {
+			            background: #f0f0f0;
+			            border-radius: 10px;
+			            padding: 20px;
+			            text-align: center;
+			            max-width: 400px;
+			            margin: auto;
+			        }
+			        .card .title {
+			            font-size: 20px;
+			            margin-bottom: 10px;
+			            display: flex;
+			            align-items: center;
+			            justify-content: center;
+			        }
+			        .card .main {
+			            font-size: 48px;
+			            margin-bottom: 5px;
+			        }
+			        .card .main span {
+			            font-size: 24px;
+			            vertical-align: middle;
+			        }
+			        .card .details {
+			            font-size: 18px;
+			            color: #777;
+			        }
+			        .card .details .item {
+			            display: flex;
+			            justify-content: space-between;
+			            margin-top: 5px;
+			        }
+			        .card .details .item .value {
+			            font-weight: bold;
+			        }
+			        .card .details .item .trend {
+			            display: flex;
+			            align-items: center;
+			        }
+			        .card .details .item .trend span {
+			            margin-left: 5px;
+			            font-size: 18px;
+			        }
+			    </style>
+			</head>
+			<body>
+			    <div class='card'>
+			        <div class='title'>
+			            <i class='fa-solid fa-chart-line'></i>&nbsp; Máquinas Nespresso " &
+			        "</div>
+			        <div class='main'>
+			            " & FORMAT(
+			                IF(ABS([Diferencia]) >= 1000 && ABS([Diferencia]) <= 999999, 
+			                [Diferencia]/1000, 
+			                    IF(ABS([Diferencia]) >= 1000000 && ABS([Diferencia]) <= 999999999, 
+			                    [Diferencia]/1000000, 
+			                        IF(ABS([Diferencia])>1000000000, 
+			                        [Diferencia]/1000000000, [Diferencia]))), 
+			                        [Formato Diferencia]) 
+			                &
+			        "</div>
+			        <div class='details'>
+			            <div class='item'>
+			                <div>Último periodo:</div>
+			                <div class='value'>" & 
+			                FORMAT(IF([SwitchTdT Periodo Anterior] >= 1000 && [SwitchTdT Periodo Anterior] <= 999999, 
+			                [SwitchTdT Periodo Anterior]/1000, 
+			                    IF([SwitchTdT Periodo Anterior] >= 1000000 && [SwitchTdT Periodo Anterior] <= 999999999, 
+			                    [SwitchTdT Periodo Anterior]/1000000, 
+			                        IF([SwitchTdT Periodo Anterior]>1000000000, 
+			                        [SwitchTdT Periodo Anterior]/1000000000, [SwitchTdT Periodo Anterior]))), 
+			                        [Formato SwitchTdT PA]) 
+			                & "</div>
+			                <div class='trend'>
+			                    " & Icon & "<span>" & FORMAT(Growth*100, "0.00") & "%</span>
+			                </div>
+			            </div>
+			        </div>
+			    </div>
+			</body>
+			</html>"
+			
+			```
+		displayFolder: Desplazamientos\Rendimiento\Nespresso
+		lineageTag: c4622fe3-2b96-4e39-bdd4-c119a70887af
+
+	measure 'Formato Caps' = ```
+			
+			VAR Segmentacion = SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT])
+			VAR FormatoImpuesto = "\$#,0.0;(\$#,0.0);\$#,0.0"
+			VAR FormatoCantidad = "#,0.0;(#,0.0);#,0.0"
+			VAR Valor = IF(Segmentacion="Cantidad de Piezas", [CapsDesplazadas], [SwitchTdT]) -- Reemplaza [TuMedida] con la medida o columna que contiene el valor a formatear
+			RETURN
+			IF(
+			    Valor < 1000,
+			    SWITCH(
+			        Segmentacion,
+			        "Total con Impuestos", FormatoImpuesto,
+			        "Cantidad de Cajas", FormatoCantidad,
+			        "Cantidad de Piezas", FormatoCantidad,
+			        FormatoImpuesto
+			    ),
+			    IF(
+			        Valor >= 1000 && Valor < 1000000,
+			        SWITCH(
+			            Segmentacion,
+			            "Total con Impuestos", "\$#,0.0, mil;(\$#,0.0,K);\$#,0.0, mil",
+			            "Cantidad de Cajas", "#,0.0, mil;(#,0.0,K);#,0.0, mil",
+			            "Cantidad de Piezas", "#,0.0, mil;(#,0.0,K);#,0.0, mil",
+			            "\$#,0.0, mil;(\$#,0.0, mil);\$#,0.0, mil"
+			        ),
+			        IF(
+			            Valor >= 1000000 && Valor < 1000000000,
+			            SWITCH(
+			                Segmentacion,
+			                "Total con Impuestos", "\$#,0.0,, mill;(\$#,0.0,,  mill);\$#,0.0,,  mill",
+			                "Cantidad de Cajas", "#,0.0,,  mill;(#,0.0,,  mill);#,0.0,,  mill",
+			                "Cantidad de Piezas", "#,0.0,,  mill;(#,0.0,,  mill);#,0.0,,  mill",
+			                "\$#,0.0,,  mill;(\$#,0.0,,  mill);\$#,0.0,,  mill"
+			            ),
+			            SWITCH(
+			                Segmentacion,
+			                "Total con Impuestos", "\$#,0.0,,, mil M;(\$#,0.0,,, mil M);\$#,0.0,,, mil M",
+			                "Cantidad de Cajas", "#,0.0,,, mil M;(#,0.0,,, mil M);#,0.0,,, mil M",
+			                "Cantidad de Piezas", "#,0.0,,, mil M;(#,0.0,,, mil M);#,0.0,,, mil M",
+			                "\$#,0.0,,, mil M;(\$#,0.0,,, mil M);\$#,0.0,,, mil M"
+			            )
+			        )
+			    )
+			)
+			
+			```
+		displayFolder: UI\Formatos
+		lineageTag: 398aadd1-c38a-42b9-91b4-7682eeae595f
+
+	measure 'Formato Caps PA' = ```
+			
+			VAR Segmentacion = SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT])
+			VAR FormatoImpuesto = "\$#,0.0;(\$#,0.0);\$#,0.0"
+			VAR FormatoCantidad = "#,0.0;(#,0.0);#,0.0"
+			VAR Valor = IF(Segmentacion="Cantidad de Piezas", [CapsDesplazadasPA], [SwitchTdT Periodo Anterior]) -- Reemplaza [TuMedida] con la medida o columna que contiene el valor a formatear
+			RETURN
+			IF(
+			    Valor < 1000,
+			    SWITCH(
+			        Segmentacion,
+			        "Total con Impuestos", FormatoImpuesto,
+			        "Cantidad de Cajas", FormatoCantidad,
+			        "Cantidad de Piezas", FormatoCantidad,
+			        FormatoImpuesto
+			    ),
+			    IF(
+			        Valor >= 1000 && Valor < 1000000,
+			        SWITCH(
+			            Segmentacion,
+			            "Total con Impuestos", "\$#,0.0, mil;(\$#,0.0,K);\$#,0.0, mil",
+			            "Cantidad de Cajas", "#,0.0, mil;(#,0.0,K);#,0.0, mil",
+			            "Cantidad de Piezas", "#,0.0, mil;(#,0.0,K);#,0.0, mil",
+			            "\$#,0.0, mil;(\$#,0.0, mil);\$#,0.0, mil"
+			        ),
+			        IF(
+			            Valor >= 1000000 && Valor < 1000000000,
+			            SWITCH(
+			                Segmentacion,
+			                "Total con Impuestos", "\$#,0.0,, mill;(\$#,0.0,,  mill);\$#,0.0,,  mill",
+			                "Cantidad de Cajas", "#,0.0,,  mill;(#,0.0,,  mill);#,0.0,,  mill",
+			                "Cantidad de Piezas", "#,0.0,,  mill;(#,0.0,,  mill);#,0.0,,  mill",
+			                "\$#,0.0,,  mill;(\$#,0.0,,  mill);\$#,0.0,,  mill"
+			            ),
+			            SWITCH(
+			                Segmentacion,
+			                "Total con Impuestos", "\$#,0.0,,, mil M;(\$#,0.0,,, mil M);\$#,0.0,,, mil M",
+			                "Cantidad de Cajas", "#,0.0,,, mil M;(#,0.0,,, mil M);#,0.0,,, mil M",
+			                "Cantidad de Piezas", "#,0.0,,, mil M;(#,0.0,,, mil M);#,0.0,,, mil M",
+			                "\$#,0.0,,, mil M;(\$#,0.0,,, mil M);\$#,0.0,,, mil M"
+			            )
+			        )
+			    )
+			)
+			
+			```
+		displayFolder: UI\Formatos
+		lineageTag: 655691be-452c-4580-a23c-db2f698c05da
+
+	measure Diferencia = [SwitchTdT] - [SwitchTdT Periodo Anterior]
+		displayFolder: Desplazamientos\Crecimiento
+		lineageTag: a9535b0d-a7e2-423f-b708-32fc448814eb
+
+		formatStringDefinition = ```
+				IF(
+				    SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Total con Impuestos", 
+				    "\$#,0.0;(\$#,0.0);\$#,0.0", 
+				    IF(
+				        SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cantidad de Cajas",
+				        "#,0.0;(#,0.0);#,0.0",
+				        IF(
+				            SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cantidad de Piezas",
+				            "#,0.0;(#,0.0);#,0.0",
+				            "\$#,0.0;(\$#,0.0);\$#,0.0"
+				        )
+				    )
+				)
+				```
+
+	measure 'Diferencia HTML' = ```
+			
+			VAR CurrentPeriodValue = [SwitchTdT] // Reemplaza esto con tu cálculo real del periodo actual
+			VAR PreviousPeriodValue = [SwitchTdT Periodo Anterior] // Reemplaza esto con tu cálculo real del periodo anterior
+			VAR Growth = [Crecimiento SwitchTdT]
+			
+			VAR Icon = 
+			IF(
+			    Growth >= 0,
+			    [Icon_Green_Up],
+			    [Icon_Red_Down]
+			)
+			
+			RETURN
+			"<html>
+			<head>
+			    <style>
+			        body {
+			            font-family: Arial, sans-serif;
+			            color: #333;
+			            margin: 0;
+			            padding: 10px;
+			        }
+			        .card {
+			            background: #f0f0f0;
+			            border-radius: 10px;
+			            padding: 20px;
+			            text-align: center;
+			            max-width: 400px;
+			            margin: auto;
+			        }
+			        .card .title {
+			            font-size: 20px;
+			            margin-bottom: 10px;
+			            display: flex;
+			            align-items: center;
+			            justify-content: center;
+			        }
+			        .card .main {
+			            font-size: 48px;
+			            margin-bottom: 5px;
+			        }
+			        .card .main span {
+			            font-size: 24px;
+			            vertical-align: middle;
+			        }
+			        .card .details {
+			            font-size: 18px;
+			            color: #777;
+			        }
+			        .card .details .item {
+			            display: flex;
+			            justify-content: space-between;
+			            margin-top: 5px;
+			        }
+			        .card .details .item .value {
+			            font-weight: bold;
+			        }
+			        .card .details .item .trend {
+			            display: flex;
+			            align-items: center;
+			        }
+			        .card .details .item .trend span {
+			            margin-left: 5px;
+			            font-size: 18px;
+			        }
+			    </style>
+			</head>
+			<body>
+			    <div class='card'>
+			        <div class='title'>
+			            <i class='fa-solid fa-chart-line'></i>&nbsp; Diferencia Con Periodo Anterior " &
+			        "</div>
+			        <div class='main'>
+			            " & FORMAT(
+			                IF(ABS([Diferencia]) >= 1000 && ABS([Diferencia]) <= 999999, 
+			                [Diferencia]/1000, 
+			                    IF(ABS([Diferencia]) >= 1000000 && ABS([Diferencia]) <= 999999999, 
+			                    [Diferencia]/1000000, 
+			                        IF(ABS([Diferencia])>1000000000, 
+			                        [Diferencia]/1000000000, [Diferencia]))), 
+			                        [Formato Diferencia]) 
+			                &
+			        "</div>
+			        <div class='details'>
+			            <div class='item'>
+			                <div>Último periodo:</div>
+			                <div class='value'>" & 
+			                FORMAT(IF([SwitchTdT Periodo Anterior] >= 1000 && [SwitchTdT Periodo Anterior] <= 999999, 
+			                [SwitchTdT Periodo Anterior]/1000, 
+			                    IF([SwitchTdT Periodo Anterior] >= 1000000 && [SwitchTdT Periodo Anterior] <= 999999999, 
+			                    [SwitchTdT Periodo Anterior]/1000000, 
+			                        IF([SwitchTdT Periodo Anterior]>1000000000, 
+			                        [SwitchTdT Periodo Anterior]/1000000000, [SwitchTdT Periodo Anterior]))), 
+			                        [Formato SwitchTdT PA]) 
+			                & "</div>
+			                <div class='trend'>
+			                    " & Icon & "<span>" & FORMAT(Growth*100, "0.00") & "%</span>
+			                </div>
+			            </div>
+			        </div>
+			    </div>
+			</body>
+			</html>"
+			
+			```
+		displayFolder: UI\HTML
+		lineageTag: 5bfdc801-892b-4fd4-9f94-cf418b3ca2c5
+
+	measure 'Formato Diferencia' = ```
+			
+			VAR Segmentacion = SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT])
+			VAR FormatoImpuesto = "\$#,0.0;(\$#,0.0);\$#,0.0"
+			VAR FormatoCantidad = "#,0.0;(#,0.0);#,0.0"
+			VAR Valor = ABS([Diferencia]) -- Reemplaza [TuMedida] con la medida o columna que contiene el valor a formatear
+			RETURN
+			IF(
+			    Valor < 1000,
+			    SWITCH(
+			        Segmentacion,
+			        "Total con Impuestos", FormatoImpuesto,
+			        "Cantidad de Cajas", FormatoCantidad,
+			        "Cantidad de Piezas", FormatoCantidad,
+			        FormatoImpuesto
+			    ),
+			    IF(
+			        Valor >= 1000 && Valor < 1000000,
+			        SWITCH(
+			            Segmentacion,
+			            "Total con Impuestos", "\$#,0.0, mil;-\$#,0.0,K;\$#,0.0, mil",
+			            "Cantidad de Cajas", "#,0.0, mil;-#,0.0,K;#,0.0, mil",
+			            "Cantidad de Piezas", "#,0.0, mil;-#,0.0,K;#,0.0, mil",
+			            "\$#,0.0, mil;-\$#,0.0, mil;\$#,0.0, mil"
+			        ),
+			        IF(
+			            Valor >= 1000000 && Valor < 1000000000,
+			            SWITCH(
+			                Segmentacion,
+			                "Total con Impuestos", "\$#,0.0,, mill;-\$#,0.0,,  mill;\$#,0.0,,  mill",
+			                "Cantidad de Cajas", "#,0.0,,  mill;-#,0.0,,  mill;#,0.0,,  mill",
+			                "Cantidad de Piezas", "#,0.0,,  mill;-#,0.0,,  mill;#,0.0,,  mill",
+			                "\$#,0.0,,  mill;-\$#,0.0,,  mill;\$#,0.0,,  mill"
+			            ),
+			            SWITCH(
+			                Segmentacion,
+			                "Total con Impuestos", "\$#,0.0,,, mil M;-\$#,0.0,,, mil M-;\$#,0.0,,, mil M",
+			                "Cantidad de Cajas", "#,0.0,,, mil M;-#,0.0,,, mil M;#,0.0,,, mil M",
+			                "Cantidad de Piezas", "#,0.0,,, mil M;-#,0.0,,, mil M;#,0.0,,, mil M",
+			                "\$#,0.0,,, mil M;-\$#,0.0,,, mil M;\$#,0.0,,, mil M"
+			            )
+			        )
+			    )
+			)
+			
+			```
+		displayFolder: UI\Formatos
+		lineageTag: e79b63c4-948a-422b-ba35-be0bc15d71e6
+
+	measure 'Formato SwitchTdT' = ```
+			
+			VAR Segmentacion = SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT])
+			VAR FormatoImpuesto = "\$#,0.0;(\$#,0.0);\$#,0.0"
+			VAR FormatoCantidad = "#,0.0;(#,0.0);#,0.0"
+			VAR Valor = [SwitchTdT] -- Reemplaza [TuMedida] con la medida o columna que contiene el valor a formatear
+			RETURN
+			IF(
+			    Valor < 1000,
+			    SWITCH(
+			        Segmentacion,
+			        "Total con Impuestos", FormatoImpuesto,
+			        "Cajas nueve litros", FormatoCantidad,
+			        "Cantidad de Piezas", FormatoCantidad,
+			        FormatoImpuesto
+			    ),
+			    IF(
+			        Valor >= 1000 && Valor < 1000000,
+			        SWITCH(
+			            Segmentacion,
+			            "Total con Impuestos", "\$#,0.0, mil;(\$#,0.0,K);\$#,0.0, mil",
+			            "Cajas nueve litros", "#,0.0, mil;(#,0.0,K);#,0.0, mil",
+			            "Cantidad de Piezas", "#,0.0, mil;(#,0.0,K);#,0.0, mil",
+			            "\$#,0.0, mil;(\$#,0.0, mil);\$#,0.0, mil"
+			        ),
+			        IF(
+			            Valor >= 1000000 && Valor < 1000000000,
+			            SWITCH(
+			                Segmentacion,
+			                "Total con Impuestos", "\$#,0.0,, mill;(\$#,0.0,,  mill);\$#,0.0,,  mill",
+			                "Cajas nueve litros", "#,0.0,,  mill;(#,0.0,,  mill);#,0.0,,  mill",
+			                "Cantidad de Piezas", "#,0.0,,  mill;(#,0.0,,  mill);#,0.0,,  mill",
+			                "\$#,0.0,,  mill;(\$#,0.0,,  mill);\$#,0.0,,  mill"
+			            ),
+			            SWITCH(
+			                Segmentacion,
+			                "Total con Impuestos", "\$#,0.0,,, mil M;(\$#,0.0,,, mil M);\$#,0.0,,, mil M",
+			                "Cajas nueve litros", "#,0.0,,, mil M;(#,0.0,,, mil M);#,0.0,,, mil M",
+			                "Cantidad de Piezas", "#,0.0,,, mil M;(#,0.0,,, mil M);#,0.0,,, mil M",
+			                "\$#,0.0,,, mil M;(\$#,0.0,,, mil M);\$#,0.0,,, mil M"
+			            )
+			        )
+			    )
+			)
+			
+			```
+		displayFolder: UI\Formatos
+		lineageTag: c7e39a32-138e-4377-886e-4eb660f3f900
+
+	measure 'Formato SwitchTdT PA' = ```
+			
+			VAR Segmentacion = SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT])
+			VAR FormatoImpuesto = "\$#,0.0;(\$#,0.0);\$#,0.0"
+			VAR FormatoCantidad = "#,0.0;(#,0.0);#,0.0"
+			VAR Valor = [SwitchTdT Periodo Anterior] -- Reemplaza [TuMedida] con la medida o columna que contiene el valor a formatear
+			RETURN
+			IF(
+			    Valor < 1000,
+			    SWITCH(
+			        Segmentacion,
+			        "Total con Impuestos", FormatoImpuesto,
+			        "Cajas nueve litros", FormatoCantidad,
+			        "Cantidad de Piezas", FormatoCantidad,
+			        FormatoImpuesto
+			    ),
+			    IF(
+			        Valor >= 1000 && Valor < 1000000,
+			        SWITCH(
+			            Segmentacion,
+			            "Total con Impuestos", "\$#,0.0, mil;(\$#,0.0,K);\$#,0.0, mil",
+			            "Cajas nueve litros", "#,0.0, mil;(#,0.0,K);#,0.0, mil",
+			            "Cantidad de Piezas", "#,0.0, mil;(#,0.0,K);#,0.0, mil",
+			            "\$#,0.0, mil;(\$#,0.0, mil);\$#,0.0, mil"
+			        ),
+			        IF(
+			            Valor >= 1000000 && Valor < 1000000000,
+			            SWITCH(
+			                Segmentacion,
+			                "Total con Impuestos", "\$#,0.0,, mill;(\$#,0.0,,  mill);\$#,0.0,,  mill",
+			                "Cajas nueve litros", "#,0.0,,  mill;(#,0.0,,  mill);#,0.0,,  mill",
+			                "Cantidad de Piezas", "#,0.0,,  mill;(#,0.0,,  mill);#,0.0,,  mill",
+			                "\$#,0.0,,  mill;(\$#,0.0,,  mill);\$#,0.0,,  mill"
+			            ),
+			            SWITCH(
+			                Segmentacion,
+			                "Total con Impuestos", "\$#,0.0,,, mil M;(\$#,0.0,,, mil M);\$#,0.0,,, mil M",
+			                "Cajas nueve litros", "#,0.0,,, mil M;(#,0.0,,, mil M);#,0.0,,, mil M",
+			                "Cantidad de Piezas", "#,0.0,,, mil M;(#,0.0,,, mil M);#,0.0,,, mil M",
+			                "\$#,0.0,,, mil M;(\$#,0.0,,, mil M);\$#,0.0,,, mil M"
+			            )
+			        )
+			    )
+			)
+			
+			```
+		displayFolder: UI\Formatos
+		lineageTag: b8626716-2171-4d91-9b07-b155f75544d2
+
+	measure Icon_Green_Up = ```
+			
+			SUBSTITUTE(
+			    SUBSTITUTE(
+			        SUBSTITUTE(
+			            [Icon_Setup], 
+			            "{ICON_CODE}", 
+			            "fa-solid fa-arrow-trend-up"
+			        ), 
+			        "{SIZE}", 
+			        "fa-lg"
+			    ), 
+			    "{COLOR}", 
+			    "#28a745"
+			)
+			```
+		displayFolder: UI\Artefactos
+		lineageTag: 8bd3776c-dea2-42a7-8798-81255dcf258c
+
+	measure Icon_Red_Down = ```
+			
+			SUBSTITUTE(
+			    SUBSTITUTE(
+			        SUBSTITUTE(
+			            [Icon_Setup], 
+			            "{ICON_CODE}", 
+			            "fa-solid fa-arrow-trend-down"
+			        ), 
+			        "{SIZE}", 
+			        "fa-lg"
+			    ), 
+			    "{COLOR}", 
+			    "#dc3545"
+			)
+			```
+		displayFolder: UI\Artefactos
+		lineageTag: 4a6d0963-6d25-492f-9b12-be471fa18475
+
+	measure Icon_Setup =
+			
+			"<head>
+			    <meta name=""viewport"" content=""width=device-width, initial-scale=1"">
+			    <link rel=""stylesheet"" href=""https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css""/>
+			</head>
+			<i style=""color:{COLOR}"" class=""{ICON_CODE} {SIZE}"">
+			</i>
+			&nbsp;"
+		displayFolder: UI\Artefactos
+		lineageTag: 2365f1e9-235f-486d-9cb3-d2b5d80eb573
+
+	measure 'Periodo anterior HTML' = ```
+			
+			VAR CurrentPeriodValue = [SwitchTdT] // Reemplaza esto con tu cálculo real del periodo actual
+			VAR PreviousPeriodValue = [SwitchTdT Periodo Anterior] // Reemplaza esto con tu cálculo real del periodo anterior
+			VAR Growth = [Crecimiento SwitchTdT]
+			
+			VAR Icon = 
+			IF(
+			    Growth >= 0,
+			    [Icon_Green_Up],
+			    [Icon_Red_Down]
+			)
+			
+			RETURN
+			"<html>
+			<head>
+			    <style>
+			        body {
+			            font-family: Arial, sans-serif;
+			            color: #333;
+			            margin: 0;
+			            padding: 10px;
+			            -webkit-font-smoothing: antialiased; /* Mejora la claridad del texto */
+			        }
+			        .card {
+			            background: #f0f0f0;
+			            border-radius: 10px;
+			            padding: 20px;
+			            text-align: center;
+			            max-width: 100%;
+			            width: 400px; /* Cambia a una unidad relativa si es necesario */
+			            margin: auto;
+			        }
+			        .card .title {
+			            font-size: 20px;
+			            margin-bottom: 10px;
+			            display: flex;
+			            align-items: center;
+			            justify-content: center;
+			        }
+			        .card .main {
+			            font-size: 48px;
+			            margin-bottom: 5px;
+			        }
+			        .card .main span {
+			            font-size: 24px;
+			            vertical-align: middle;
+			        }
+			        .card .details {
+			            font-size: 18px;
+			            color: #777;
+			        }
+			        .card .details .item {
+			            display: flex;
+			            justify-content: space-between;
+			            margin-top: 5px;
+			        }
+			        .card .details .item .value {
+			            font-weight: bold;
+			        }
+			        .card .details .item .trend {
+			            display: flex;
+			            align-items: center;
+			        }
+			        .card .details .item .trend span {
+			            margin-left: 5px;
+			            font-size: 18px;
+			        }
+			    </style>
+			</head>
+			<body>
+			    <div class='card'>
+			        <div class='title'>
+			            <i class='fa-solid fa-chart-line'></i>&nbsp; " & '_Measures'[Título Gráfico de Líneas Total] &
+			        "</div>
+			        <div class='main'>
+			            " & FORMAT(
+			                IF([SwitchTdT] >= 1000 && [SwitchTdT] <= 999999, 
+			                [SwitchTdT]/1000, 
+			                    IF([SwitchTdT] >= 1000000 && [SwitchTdT] <= 999999999, 
+			                    [SwitchTdT]/1000000, 
+			                        IF([SwitchTdT]>1000000000, 
+			                        [SwitchTdT]/1000000000, [SwitchTdT]))), 
+			                        [Formato SwitchTdT]) 
+			                &
+			        "</div>
+			        <div class='details'>
+			            <div class='item'>
+			                <div>Último periodo:</div>
+			                <div class='value'>" & 
+			                FORMAT(IF([SwitchTdT Periodo Anterior] >= 1000 && [SwitchTdT Periodo Anterior] <= 999999, 
+			                [SwitchTdT Periodo Anterior]/1000, 
+			                    IF([SwitchTdT Periodo Anterior] >= 1000000 && [SwitchTdT] <= 999999999, 
+			                    [SwitchTdT Periodo Anterior]/1000000, 
+			                        IF([SwitchTdT Periodo Anterior]>1000000000, 
+			                        [SwitchTdT Periodo Anterior]/1000000000, [SwitchTdT Periodo Anterior]))), 
+			                        [Formato SwitchTdT PA]) 
+			                & "</div>
+			                <div class='trend'>
+			                    " & Icon & "<span>" & FORMAT(Growth*100, "0.00") & "%</span>
+			                </div>
+			            </div>
+			        </div>
+			    </div>
+			</body>
+			</html>"
+			```
+		displayFolder: UI\HTML
+		lineageTag: 20bc6b71-270c-4886-87aa-b58fe1ce679b
+
+	measure 'SwitchTdT para linechart' = ```
+			FORMAT(
+			                IF([SwitchTdT] >= 1000 && [SwitchTdT] <= 999999, 
+			                [SwitchTdT]/1000, 
+			                    IF([SwitchTdT] >= 1000000 && [SwitchTdT] <= 999999999, 
+			                    [SwitchTdT]/1000000, 
+			                        IF([SwitchTdT]>1000000000, 
+			                        [SwitchTdT]/1000000000, [SwitchTdT]))), 
+			                        [Formato SwitchTdT]) 
+			```
+		displayFolder: Desplazamientos\Rendimiento\Actual
+		lineageTag: d67e33c9-5c9e-426c-bec7-9db9c1c73ce7
+
+	measure 'Nueve lts Periodo Anterior' = CALCULATE([Total 9 lts], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+		displayFolder: Desplazamientos\Rendimiento\Periodo anterior
+		lineageTag: 946c4d28-9182-4068-8df5-1ae98e64f646
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Piezas Periodo Anterior' = CALCULATE([Total Piezas], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+		formatString: 0
+		displayFolder: Desplazamientos\Rendimiento\Periodo anterior
+		lineageTag: 33949b6c-ccd5-4652-b16d-38882c456410
+
+	measure SelectedSlicers = ```
+			
+			// ---------------------------------------------------------
+			// Medida DAX que muestra las columnas filtradas con límite
+			// de 3 valores (y ", ..." si hay más), usando los nombres
+			// y etiquetados tal como los necesitas.
+			// ---------------------------------------------------------
+			
+			//---------------------------------------------------------
+			// ARTÍCULOS
+			//---------------------------------------------------------
+			VAR Items =
+			    // 1) Código de Artículo -> 'Artículos'[ItemCode]
+			    IF(
+			        ISFILTERED('Artículos'[ItemCode]),
+			        "> Artículos (Código de Artículo): " & IF(
+			            COUNTROWS(VALUES('Artículos'[ItemCode])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Artículos'[ItemCode])),
+			                [ItemCode], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Artículos'[ItemCode]), [ItemCode], ", ")
+			        ) & " "
+			    ) &
+			    // 2) Descripción de Artículo -> 'Artículos'[ItemName]
+			    IF(
+			        ISFILTERED('Artículos'[ItemName]),
+			        "> Artículos (Descripción de Artículo): " & IF(
+			            COUNTROWS(VALUES('Artículos'[ItemName])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Artículos'[ItemName])),
+			                [ItemName], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Artículos'[ItemName]), [ItemName], ", ")
+			        ) & " "
+			    ) &
+			    // 3) Categoría -> 'Artículos'[Categoría Custom]
+			    IF(
+			        ISFILTERED('Artículos'[Categoría Custom]),
+			        "> Artículos (Categoría): " & IF(
+			            COUNTROWS(VALUES('Artículos'[Categoría Custom])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Artículos'[Categoría Custom])),
+			                [Categoría Custom], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Artículos'[Categoría Custom]), [Categoría Custom], ", ")
+			        ) & " "
+			    ) &
+			    // 4) Familia -> 'Artículos'[Familia]
+			    IF(
+			        ISFILTERED('Artículos'[Familia]),
+			        "> Artículos (Familia): " & IF(
+			            COUNTROWS(VALUES('Artículos'[Familia])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Artículos'[Familia])),
+			                [Familia], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Artículos'[Familia]), [Familia], ", ")
+			        ) & " "
+			    ) &
+			    // 5) Prioridad -> 'Artículos'[Prioridad]
+			    IF(
+			        ISFILTERED('Artículos'[Prioridad]),
+			        "> Artículos (Prioridad): " & IF(
+			            COUNTROWS(VALUES('Artículos'[Prioridad])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Artículos'[Prioridad])),
+			                [Prioridad], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Artículos'[Prioridad]), [Prioridad], ", ")
+			        ) & " "
+			    ) &
+			    // 6) Proveedor -> 'Artículos'[Proveedor] (relacionado con 'Proveedor'[Nombre Proveedor])
+			    IF(
+			        ISFILTERED('Proveedor'[NombreProveedor]),
+			        "> Artículos (Proveedor): " & IF(
+			            COUNTROWS(VALUES('Proveedor'[NombreProveedor])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Proveedor'[NombreProveedor])),
+			                [NombreProveedor], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Proveedor'[NombreProveedor]), [NombreProveedor], ", ")
+			        ) & " "
+			    ) &
+			    // 7) Prioridad Sucursales -> 'Artículos'[Prioridad Sucursales]
+			    IF(
+			        ISFILTERED('Artículos'[Prioridad Sucursales]),
+			        "> Artículos (Prioridad Sucursales): " & IF(
+			            COUNTROWS(VALUES('Artículos'[Prioridad Sucursales])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Artículos'[Prioridad Sucursales])),
+			                [Prioridad Sucursales], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Artículos'[Prioridad Sucursales]), [Prioridad Sucursales], ", ")
+			        ) & " "
+			    ) &
+			    // 8) Artículos Prioritarios -> 'Artículos'[Artículos Prioritario Nespresso]
+			    IF(
+			        ISFILTERED('Artículos'[Artículo Prioritario Nespresso]),
+			        "> Artículos (Artículos Prioritarios): " & IF(
+			            COUNTROWS(VALUES('Artículos'[Artículo Prioritario Nespresso])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Artículos'[Artículo Prioritario Nespresso])),
+			                [Artículo Prioritario Nespresso], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Artículos'[Artículo Prioritario Nespresso]), [Artículo Prioritario Nespresso], ", ")
+			        ) & " "
+			    )
+			
+			//---------------------------------------------------------
+			// CLIENTES
+			//---------------------------------------------------------
+			VAR Clientess =
+			    // 1) Código de Cliente -> 'Clientes'[CardCode]
+			    IF(
+			        ISFILTERED('Clientes'[CardCode]),
+			        "> Clientes (Código de Cliente): " & IF(
+			            COUNTROWS(VALUES('Clientes'[CardCode])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Clientes'[CardCode])),
+			                [CardCode], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Clientes'[CardCode]), [CardCode], ", ")
+			        ) & " "
+			    ) &
+			    // 2) Nombre Compuesto -> 'Clientes'[ClienteNombre]
+			    IF(
+			        ISFILTERED('Clientes'[ClienteNombre]),
+			        "> Clientes (Nombre Compuesto): " & IF(
+			            COUNTROWS(VALUES('Clientes'[ClienteNombre])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Clientes'[ClienteNombre])),
+			                [ClienteNombre], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Clientes'[ClienteNombre]), [ClienteNombre], ", ")
+			        ) & " "
+			    ) &
+			    // 3) Prioridad -> 'Clientes'[ClientesPrioridad]
+			    IF(
+			        ISFILTERED('Clientes'[ClientesPrioridad]),
+			        "> Clientes (Prioridad): " & IF(
+			            COUNTROWS(VALUES('Clientes'[ClientesPrioridad])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Clientes'[ClientesPrioridad])),
+			                [ClientesPrioridad], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Clientes'[ClientesPrioridad]), [ClientesPrioridad], ", ")
+			        ) & " "
+			    ) &
+			    // 4) RFC -> 'Clientes'[LicTradNum]
+			    IF(
+			        ISFILTERED('Clientes'[LicTradNum]),
+			        "> Clientes (RFC): " & IF(
+			            COUNTROWS(VALUES('Clientes'[LicTradNum])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Clientes'[LicTradNum])),
+			                [LicTradNum], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Clientes'[LicTradNum]), [LicTradNum], ", ")
+			        ) & " "
+			    ) &
+			    // 5) Vendedor Nespresso -> 'Vendedor Nespresso'[VendedorNespresso] => 'Clientes'[Vendedor Nespresso]
+			    IF(
+			        ISFILTERED('Vendedor Nespresso'[VendedorNespresso]),
+			        "> Clientes (Vendedor Nespresso): " & IF(
+			            COUNTROWS(VALUES('Vendedor Nespresso'[VendedorNespresso])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Vendedor Nespresso'[VendedorNespresso])),
+			                [VendedorNespresso], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Vendedor Nespresso'[VendedorNespresso]), [VendedorNespresso], ", ")
+			        ) & " "
+			    ) &
+			    // 6) Vendedor -> 'Vendedor'[Vendedor] => 'Clientes'[Vendedor]
+			    IF(
+			        ISFILTERED('Vendedor'[Vendedor]),
+			        "> Clientes (Vendedor): " & IF(
+			            COUNTROWS(VALUES('Vendedor'[Vendedor])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Vendedor'[Vendedor])),
+			                [Vendedor], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Vendedor'[Vendedor]), [Vendedor], ", ")
+			        ) & " "
+			    ) &
+			    // 7) Canal de Venta -> 'Clientes'[Canal modificado]
+			    IF(
+			        ISFILTERED('Clientes'[Canal modificado]),
+			        "> Clientes (Canal de Venta): " & IF(
+			            COUNTROWS(VALUES('Clientes'[Canal modificado])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Clientes'[Canal modificado])),
+			                [Canal modificado], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Clientes'[Canal modificado]), [Canal modificado], ", ")
+			        ) & " "
+			    )
+			
+			//---------------------------------------------------------
+			// DOCUMENTOS
+			//---------------------------------------------------------
+			VAR Documentos =
+			    // 1) Número de Documento -> 'Desplazamientos'[DocNum]
+			    IF(
+			        ISFILTERED('Desplazamientos'[DocNum]),
+			        "> Documentos (Número de Documento): " & IF(
+			            COUNTROWS(VALUES('Desplazamientos'[DocNum])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Desplazamientos'[DocNum])),
+			                FORMAT([DocNum], "#"), ", ") & ", ...",
+			            CONCATENATEX(VALUES('Desplazamientos'[DocNum]), FORMAT([DocNum], "#"), ", ")
+			        ) & " "
+			    ) &
+			    // 2) Tipo de Documento -> 'Desplazamientos'[Documento]
+			    IF(
+			        ISFILTERED('Desplazamientos'[Documento]),
+			        "> Documentos (Tipo de Documento): " & IF(
+			            COUNTROWS(VALUES('Desplazamientos'[Documento])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Desplazamientos'[Documento])),
+			                [Documento], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Desplazamientos'[Documento]), [Documento], ", ")
+			        ) & " "
+			    ) &
+			    // 3) Status de Cancelación -> 'Desplazamientos'[Cancelado]
+			    IF(
+			        ISFILTERED('Desplazamientos'[Cancelado]),
+			        "> Documentos (Status de Cancelación): " & IF(
+			            COUNTROWS(VALUES('Desplazamientos'[Cancelado])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Desplazamientos'[Cancelado])),
+			                [Cancelado], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Desplazamientos'[Cancelado]), [Cancelado], ", ")
+			        ) & " "
+			    ) &
+			    // 4) Series -> 'Series'[SeriesName] => 'Desplazamientos'[Series]
+			    IF(
+			        ISFILTERED('Series'[SeriesName]),
+			        "> Documentos (Series): " & IF(
+			            COUNTROWS(VALUES('Series'[SeriesName])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Series'[SeriesName])),
+			                [SeriesName], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Series'[SeriesName]), [SeriesName], ", ")
+			        ) & " "
+			    ) &
+			    // 5) Motivo de Cierre -> 'Desplazamientos'[Motivo de Cierre]
+			    IF(
+			        ISFILTERED('Desplazamientos'[Motivo de Cierre]),
+			        "> Documentos (Motivo de Cierre): " & IF(
+			            COUNTROWS(VALUES('Desplazamientos'[Motivo de Cierre])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Desplazamientos'[Motivo de Cierre])),
+			                [Motivo de Cierre], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Desplazamientos'[Motivo de Cierre]), [Motivo de Cierre], ", ")
+			        ) & " "
+			    ) &
+			    // 6) Concepto de Entrega -> 'Desplazamientos'[U_CONCEPTOENT]
+			    IF(
+			        ISFILTERED('Desplazamientos'[U_CONCEPTOENT]),
+			        "> Documentos (Concepto de Entrega): " & IF(
+			            COUNTROWS(VALUES('Desplazamientos'[U_CONCEPTOENT])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Desplazamientos'[U_CONCEPTOENT])),
+			                [U_CONCEPTOENT], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Desplazamientos'[U_CONCEPTOENT]), [U_CONCEPTOENT], ", ")
+			        ) & " "
+			    )
+			
+			//---------------------------------------------------------
+			// ALMACENES
+			//---------------------------------------------------------
+			VAR Almaceness =
+			    // 1) Código de Almacén -> 'Almacenes'[Almacen_Relacionado_Codigo]
+			    IF(
+			        ISFILTERED('Almacenes'[Almacen_Relacionado_Codigo]),
+			        "> Almacenes (Código de Almacén): " & IF(
+			            COUNTROWS(VALUES('Almacenes'[Almacen_Relacionado_Codigo])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Almacenes'[Almacen_Relacionado_Codigo])),
+			                [Almacen_Relacionado_Codigo], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Almacenes'[Almacen_Relacionado_Codigo]), [Almacen_Relacionado_Codigo], ", ")
+			        ) & " "
+			    ) &
+			    // 2) Descripción de Almacén -> 'Almacenes'[Almacen_Relacionado]
+			    IF(
+			        ISFILTERED('Almacenes'[Almacen_Relacionado]),
+			        "> Almacenes (Descripción de Almacén): " & IF(
+			            COUNTROWS(VALUES('Almacenes'[Almacen_Relacionado])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Almacenes'[Almacen_Relacionado])),
+			                [Almacen_Relacionado], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Almacenes'[Almacen_Relacionado]), [Almacen_Relacionado], ", ")
+			        ) & " "
+			    ) &
+			    // 3) Tipo de Almacén -> 'Almacenes'[Tipo_Almacen]
+			    IF(
+			        ISFILTERED('Almacenes'[Tipo_Almacen]),
+			        "> Almacenes (Tipo de Almacén): " & IF(
+			            COUNTROWS(VALUES('Almacenes'[Tipo_Almacen])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Almacenes'[Tipo_Almacen])),
+			                [Tipo_Almacen], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Almacenes'[Tipo_Almacen]), [Tipo_Almacen], ", ")
+			        ) & " "
+			    )&
+			    // 4) Almacén hijo -> 'Almacenes'[Almacén hijo]
+			    IF(
+			        ISFILTERED('Almacenes'[Almacén hijo]),
+			        "> Almacenes (Almacén hijo): " & IF(
+			            COUNTROWS(VALUES('Almacenes'[Almacén hijo])) > 3,
+			            CONCATENATEX(
+			                TOPN(3, VALUES('Almacenes'[Almacén hijo])),
+			                [Almacén hijo], ", ") & ", ...",
+			            CONCATENATEX(VALUES('Almacenes'[Almacén hijo]), [Almacén hijo], ", ")
+			        ) & " "
+			    )
+			
+			//---------------------------------------------------------
+			// RESULTADO FINAL
+			//---------------------------------------------------------
+			VAR Resultado =
+			    IF(
+			        Items = BLANK() &&
+			        Clientess = BLANK() &&
+			        Documentos = BLANK() &&
+			        Almaceness = BLANK(),
+			        "Sin Filtros Aplicados",
+			        "Campos Filtrados: " & Items & Clientess & Documentos & Almaceness
+			    )
+			
+			RETURN
+			    Resultado
+			
+			```
+		displayFolder: UI\Filtros
+		lineageTag: ababf51b-7426-437f-a32b-cc9a5340af2e
+
+	measure 'Subtotal Actual' = SUM(Desplazamientos[Subtotal])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Desplazamientos\Rendimiento\Actual
+		lineageTag: fa0a3025-e5ea-4ae3-a1b1-260f94199f04
+
+	measure 'Subtotal Periodo Anterior' = CALCULATE([Subtotal Actual], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Desplazamientos\Rendimiento\Periodo anterior
+		lineageTag: 4860ee4c-0daa-4871-8099-cbd901cb706d
+
+	measure 'Switch Tipo de Crecimiento' = ```
+			
+			VAR TipoDeCrecimiento = SELECTEDVALUE('y_Tipo de Crecimiento'[Tipo de Crecimiento])
+			RETURN 
+			IF(TipoDeCrecimiento = "Diferencia", 
+			    [Diferencia], 
+			    [Crecimiento SwitchTdT]
+			)
+			```
+		displayFolder: Desplazamientos\Switches
+		lineageTag: 1c5cdd3b-c813-45ef-8c5f-492581323815
+
+		formatStringDefinition = ```
+				IF(SELECTEDVALUE('y_Tipo de Crecimiento'[Tipo de Crecimiento]) = "Diferencia",
+				    IF(
+				        SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Total con Impuestos", 
+				        "\$#,0.0;-\$#,0.0;\$#,0.0", 
+				        IF(
+				            SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cantidad de Cajas",
+				            "#,0.0;-#,0.0;#,0.0",
+				            IF(
+				                SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cantidad de Piezas",
+				                "#,0.0;-#,0.0;#,0.0",
+				                "\$#,0.0;-\$#,0.0;\$#,0.0"
+				            )
+				        )
+				    ),
+				    "#,0.0%;-#,0.0%;#,0.0%"
+				)
+				```
+
+	measure SwitchTdT = ```
+			
+			VAR TipoDeTotal = SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT])
+			RETURN 
+			SWITCH(
+			    TipoDeTotal,
+			    "Total sin Impuestos", [Subtotal Actual],
+			    "Total con Impuestos", SUM(Desplazamientos[Total]),
+			    "Cantidad de Piezas", [Total Piezas],
+			    "Descuento", [Total Descuento],
+			    [Total 9 lts]
+			    )
+			```
+		displayFolder: Desplazamientos\Switches
+		lineageTag: 6e981205-6fb7-432f-90ed-bdfc3ca347d2
+
+		formatStringDefinition = ```
+				IF(
+				    SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Total con Impuestos", 
+				    "\$#,0.0;-\$#,0.0;\$#,0.0", 
+				    IF(
+				        SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cajas nueve litros",
+				        "#,0.0;-#,0.0;#,0.0",
+				        IF(
+				            SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cantidad de Piezas",
+				            "#,0;-#,0;#,0",
+				            "\$#,0.0;-\$#,0.0;\$#,0.0"
+				        )
+				    )
+				)
+				```
+
+	measure 'SwitchTdT Periodo Anterior' = CALCULATE([SwitchTdT], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+		displayFolder: Desplazamientos\Switches
+		lineageTag: 4ea86bb4-3c66-4a15-9af1-decc3c97e68a
+
+		formatStringDefinition = ```
+				IF(
+				    SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Total con Impuestos", 
+				    "\$#,0.0;-\$#,0.0;\$#,0.0", 
+				    IF(
+				        SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cajas nueve litros",
+				        "#,0.0;-#,0.0;#,0.0",
+				        IF(
+				            SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cantidad de Piezas",
+				            "#,0;-#,0;#,0",
+				            "\$#,0.0;-\$#,0.0;\$#,0.0"
+				        )
+				    )
+				)
+				```
+
+	measure 'Total 9 lts' = SUM(Desplazamientos[nueve lts])
+		displayFolder: Desplazamientos\Rendimiento\Actual
+		lineageTag: b2695f36-4be8-4b5b-82ab-42002b2454ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Cajas' = SUM(Desplazamientos[Cajas])
+		displayFolder: Desplazamientos\Rendimiento\Actual
+		lineageTag: bd211ea8-f5a5-4d7d-a2ca-a09bc60c6b87
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Piezas' = SUM(Desplazamientos[Cantidad])
+		displayFolder: Desplazamientos\Rendimiento\Actual
+		lineageTag: a17b90f7-8af0-4b05-b813-28d8016096dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Título Gráfico de Líneas Total' = ```
+			IF(
+			    SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Total con Impuestos", 
+			    "Total con Impuestos", 
+			    IF(
+			        SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cantidad de Cajas",
+			        "Cantidad de Cajas",
+			        IF(
+			            SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cantidad de Piezas",
+			            "Cantidad de Piezas",
+			            IF(
+			                SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Descuento",
+			                "Descuento",
+			                "Total sin Impuestos"
+			            )
+			        )
+			    )
+			)
+			```
+		displayFolder: UI\Títulos
+		lineageTag: b74b1762-2e70-4d93-b8fc-7eb41712d718
+
+	measure 'Detalle de Crecimiento' = ```
+			
+			VAR FechaInicio = MIN('y_Tabla Calendario'[Date])
+			VAR FechaFin = MAX('y_Tabla Calendario'[Date])
+			VAR Periodo = FORMAT(FechaInicio, "(dd/MM/yyyy") & " - " & FORMAT(FechaFin, "dd/MM/yyyy)")
+			RETURN "Detalle de Crecimiento Contra Periodo Anterior " & Periodo
+			
+			```
+		displayFolder: UI\Títulos
+		lineageTag: 62765f17-ef24-4982-beba-47e1c67da920
+
+	measure 'Día Máximo' = DAY(MAX('y_Tabla Calendario'[Date]))
+		formatString: 0
+		displayFolder: Calendario
+		lineageTag: aa4cff5d-51e8-426b-8b50-1d7e71b43c54
+
+	measure 'Día Mínima' = DAY(MIN('y_Tabla Calendario'[Date]))
+		formatString: 0
+		displayFolder: Calendario
+		lineageTag: c98998e7-b466-4b1d-929f-d212eeabd0c3
+
+	measure 'Mes Máximo' = MONTH(MAX('y_Tabla Calendario'[Date]))
+		formatString: 0
+		displayFolder: Calendario
+		lineageTag: dff42522-acf7-4694-911c-1a26288d61ff
+
+	measure 'Mes Mínimo' = MONTH(MIN('y_Tabla Calendario'[Date]))
+		formatString: 0
+		displayFolder: Calendario
+		lineageTag: 1da42361-91ae-4526-82eb-8a58f80d6266
+
+	measure Flecha =
+			
+			IF(
+			    [Crecimiento SwitchTdT] > 0,
+			    "▲",  // Flecha hacia arriba
+			    IF([Crecimiento SwitchTdT] < 0,
+			    "▼",
+			    "--"
+			    ) // Flecha hacia abajo
+			)
+		displayFolder: UI\Artefactos
+		lineageTag: 59349a98-9bf0-45c8-accd-9b7e95c924df
+
+	measure 'Switch de presencia' = [SwitchTdT] + [SwitchTdT Periodo Anterior]
+		displayFolder: UI\Formatos
+		lineageTag: 121c73a2-8116-484e-872a-ea68a271c17d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'progreso ranking categoria' = [Ranking Categoría] - [ranking categoria periodo anterior]
+		formatString: 0
+		displayFolder: Rankings\Categorías
+		lineageTag: bb231bd5-288b-4011-87b0-69b6348dd884
+
+	measure 'Total Descuento' = SUM(Desplazamientos[Descuento])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Desplazamientos\Rendimiento\Actual
+		lineageTag: b9d9c4c4-7728-4db7-ac7b-dbf3d2eb9e09
+
+	measure 'Descuento Periodo Anterior' = CALCULATE([Total Descuento], SAMEPERIODLASTYEAR('y_Tabla Calendario'[Date]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Desplazamientos\Rendimiento\Periodo anterior
+		lineageTag: de261d93-73c8-4175-85c5-423c31e288e2
+
+	measure 'Crecimiento Descuento' =
+			VAR PeriodoActual = [Total Descuento]
+			VAR PeriodoAnterior = [Descuento Periodo Anterior]
+			RETURN IF(PeriodoAnterior <> 0, (PeriodoActual - PeriodoAnterior) / PeriodoAnterior, BLANK())
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Desplazamientos\Crecimiento
+		lineageTag: 574866b6-8047-44a0-9c4d-89254a7076d0
+
+	column z
+		lineageTag: a1444f5f-93d9-4c43-ab31-5b15d197f867
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [z]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("z", " ")
+
+	annotation PBI_Id = 5058829b5e9549d7826bc2f996249523
+

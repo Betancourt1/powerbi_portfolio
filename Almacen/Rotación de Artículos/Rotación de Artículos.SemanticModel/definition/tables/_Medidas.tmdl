@@ -1,0 +1,18 @@
+table _Medidas
+	lineageTag: cb91c02b-da03-4aaf-a4c2-b65a79513c3b
+
+	column z
+		formatString: 0
+		lineageTag: a3526f86-09b3-4209-ab52-8b15f44a21b4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [z]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW("z", 0)
+
+	annotation PBI_Id = cc3f5ab50e204907a271b8e6ff70d697
+

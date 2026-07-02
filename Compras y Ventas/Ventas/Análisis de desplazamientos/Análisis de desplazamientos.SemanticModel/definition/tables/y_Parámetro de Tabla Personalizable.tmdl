@@ -1,0 +1,96 @@
+table 'y_Parámetro de Tabla Personalizable'
+	lineageTag: 27a966d1-c129-4833-b577-6b1fdb027399
+
+	column 'Parámetro de Tabla Personalizable'
+		lineageTag: afbbc333-df30-45b5-9d31-ecd504fe5320
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parámetro de Tabla Personalizable Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Parámetro de Tabla Personalizable Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro de Tabla Personalizable Campos'
+		isHidden
+		lineageTag: 64d9b01f-ad8b-4385-9c09-21ef5e52aa33
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parámetro de Tabla Personalizable Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro de Tabla Personalizable Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 36584b58-45ee-4287-810b-7311b7b424a6
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo de Parámetro'
+		lineageTag: 8751b7e6-836b-4b02-a2d0-d6fc3b09ccf5
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tier
+		lineageTag: 8876930a-289a-4587-865e-424476e1c656
+		summarizeBy: none
+		sourceColumn: [Value5]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'y_Parámetro de Tabla Personalizable' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Código de Almacén", NAMEOF(Almacenes[Almacen_Relacionado_Codigo]), 0, "Almacenes", "bronce"),
+				    ("Almacén", NAMEOF('Almacenes'[Almacen_Relacionado]), 1, "Almacenes", "bronce"),
+				    ("Código de Artículo", NAMEOF('Artículos'[ItemCode]), 2, "Artículos", "plata"),
+				    ("Descripción de Artículo", NAMEOF('Artículos'[ItemName]), 3, "Artículos", "plata"),
+				    ("Categoria", NAMEOF('Artículos'[Categoría Custom]), 4, "Artículos", "bronce"),
+				    ("Subcategoria", NAMEOF('Artículos'[U_SUBCATEGORIA]), 5, "Artículos", "bronce"),
+				    ("Código de Cliente", NAMEOF('Clientes'[CardCode]), 6, "Clientes", "oro"),
+				    ("Alias", NAMEOF('Clientes'[AliasName]), 7, "Clientes", "oro"),
+				    ("Nombre Comercial", NAMEOF('Clientes'[CardFName]), 8, "Clientes", "oro"),
+				    ("Razón Social", NAMEOF('Clientes'[CardName]), 9, "Clientes", "oro"),
+				    ("Nombre Compuesto", NAMEOF('Clientes'[ClienteNombre]), 10, "Clientes", "oro"),
+				    ("Canal de Venta", NAMEOF(Clientes[Canal modificado]), 11, "Clientes", "plata"),
+				    ("Cancelado", NAMEOF('Desplazamientos'[Cancelado]), 12, "Documentos", "oro"),
+				    ("Comentarios", NAMEOF('Desplazamientos'[Comentarios]), 13, "Documentos", "oro"),
+				    ("Número de Documento", NAMEOF('Desplazamientos'[DocNum]), 14, "Documentos", "oro"),
+				    ("Tipo de Documento", NAMEOF('Desplazamientos'[Documento]), 15, "Documentos", "plata"),
+				    ("Fecha de Desplazamiento", NAMEOF('Desplazamientos'[FechaDesplazamiento]), 16, "Documentos", "oro"),
+				    ("Mes", NAMEOF('y_Tabla Calendario'[Mes]), 17, "Documentos", "bronce"),
+				    ("Código de Proveedor", NAMEOF('Proveedor'[CodigoProveedor]), 18, "Proveedores", "plata"),
+				    ("Nombre de Proveedor", NAMEOF('Proveedor'[NombreProveedor]), 19, "Proveedores", "plata"),
+				    ("Series", NAMEOF('Series'[SeriesName]), 20, "Documentos", "nadie"),
+				    ("UUID", NAMEOF('Desplazamientos'[UUID]), 21, "Documentos", "oro"),
+				    ("Status de Documento", NAMEOF('Desplazamientos'[StatusDoc]), 22, "Documentos", "oro"),
+				    ("RFC", NAMEOF(Clientes[LicTradNum]), 23, "Clientes", "oro"),
+				    ("PLU", NAMEOF('Artículos'[CodeBars]), 24, "Artículos", "plata"),
+				    ("Motivo de Cierre", NAMEOF(Desplazamientos[Motivo de Cierre]), 25, "Documentos", "nadie"),
+				    ("Concepto de Entrega", NAMEOF(Desplazamientos[U_CONCEPTOENT]), 26, "Documentos", "nadie"),
+				    ("Vendedor Nespresso", NAMEOF('Vendedor Nespresso'[VendedorNespresso]), 27, "Documentos", "nadie"),
+				    ("Familia", NAMEOF('Artículos'[Familia]), 28, "Artículos", "nadie"),
+				    ("Prioridad", NAMEOF('Artículos'[Prioridad]), 29, "Artículos", "nadie"),
+				    ("Vendedor", NAMEOF(Vendedor[Vendedor]), 30, "Clientes", "oro"),
+				    ("Mes y Año", NAMEOF('y_Tabla Calendario'[Mes y Año]), 31, "Documentos", "bronce"),
+				    ("Almacén hijo", NAMEOF(Almacenes[Almacén hijo]), 32, "Almacenes", "nadie"),
+				    ("Código de almacén hijo", NAMEOF(Almacenes[Código de almacén hijo]), 33, "Almacenes", "nadie")
+				}
+				
+				```
+
+	annotation PBI_Id = f0f6ab66594b4ca18b65573c779b8f91
+

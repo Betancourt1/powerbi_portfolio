@@ -1,0 +1,321 @@
+table Desplazamientos_SQL
+	lineageTag: d676ad92-e540-417d-b230-15e99faa38f2
+
+	column Documento
+		dataType: string
+		lineageTag: daa4fd86-9931-451f-ab33-b2d4b23fc377
+		summarizeBy: none
+		sourceColumn: Documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column CardCode
+		dataType: string
+		lineageTag: 71681a60-597d-49b0-8e17-61282861723b
+		summarizeBy: none
+		sourceColumn: CardCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column SlpCode
+		dataType: string
+		lineageTag: c1f9a5a9-12a2-4750-b1d5-11e3a5045089
+		summarizeBy: none
+		sourceColumn: SlpCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocNum
+		dataType: string
+		lineageTag: 538809c8-96f5-4b73-a4f4-f6edc5f1c773
+		summarizeBy: none
+		sourceColumn: DocNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Series
+		dataType: string
+		lineageTag: 5d260c97-846b-4023-bc4a-aa2781a619fc
+		summarizeBy: none
+		sourceColumn: Series
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaContable
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 068e992b-f27c-4db0-9468-0fd932d7e2ed
+		summarizeBy: none
+		sourceColumn: FechaContable
+
+		variation Variación
+			isDefault
+			relationship: 6c633106-93f8-4189-8916-f6843a499719
+			defaultHierarchy: LocalDateTable_8c962df8-11cc-4ec3-93a5-71a2181d3739.'Jerarquía de fechas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FechaDesplazamiento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d2283a1f-8cd9-4861-a6a1-c0b035a04c7e
+		summarizeBy: none
+		sourceColumn: FechaDesplazamiento
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Cancelado
+		dataType: string
+		lineageTag: 466a52ac-1491-4366-9433-85bce5fdbbbc
+		summarizeBy: none
+		sourceColumn: Cancelado
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocBase
+		dataType: string
+		lineageTag: b275744c-cf96-42fe-acf7-bb5261e9830a
+		summarizeBy: none
+		sourceColumn: DocBase
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocDestino
+		dataType: string
+		lineageTag: e4765ad6-ded1-4104-a208-975a8468cf4c
+		summarizeBy: none
+		sourceColumn: DocDestino
+
+		annotation SummarizationSetBy = Automatic
+
+	column KIT
+		dataType: string
+		lineageTag: 7c20bd92-8a22-4a43-8917-6782908c2793
+		summarizeBy: none
+		sourceColumn: KIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column UUID
+		dataType: string
+		lineageTag: 90f34fe8-e866-43cb-9d7d-97fcd5802af5
+		summarizeBy: none
+		sourceColumn: UUID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusDoc
+		dataType: string
+		lineageTag: 3eec2e1b-c378-4705-bc52-be8aaf086925
+		summarizeBy: none
+		sourceColumn: StatusDoc
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransId
+		dataType: string
+		lineageTag: b42aa1a4-fec3-4ace-8398-ad7a975ce00e
+		summarizeBy: none
+		sourceColumn: TransId
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNum
+		dataType: string
+		lineageTag: 1354b45a-da37-488c-aec1-1d704be0a1f8
+		summarizeBy: none
+		sourceColumn: LineNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column BaseRef
+		dataType: string
+		lineageTag: 288302b1-b4d7-4e47-a02f-f969407a67cb
+		summarizeBy: none
+		sourceColumn: BaseRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsCode
+		dataType: string
+		lineageTag: 2b4ada6b-c8ce-4d09-914b-a9c7b7e24bf4
+		summarizeBy: none
+		sourceColumn: WhsCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column AlmacenRelacionado
+		dataType: string
+		lineageTag: 89eda3cf-6c86-4adc-9512-86b9ac9b6b4f
+		summarizeBy: none
+		sourceColumn: AlmacenRelacionado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemCode
+		dataType: string
+		lineageTag: a1100fb1-3c7e-4abe-a3f1-30982cb9954b
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: da050bbf-4db8-4702-8c50-0607d9e3d516
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Unitario'
+		dataType: double
+		lineageTag: 84b9a975-e630-44f6-b9d7-2ddeb2648d2f
+		summarizeBy: sum
+		sourceColumn: Valor Unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Importe
+		dataType: double
+		lineageTag: 14b704f4-a8c9-4250-ba7c-b3608e50d5c2
+		summarizeBy: sum
+		sourceColumn: Importe
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Porcentaje_Descto
+		dataType: double
+		lineageTag: dd4e7113-69d1-4688-9fb2-4625165aa107
+		summarizeBy: sum
+		sourceColumn: Porcentaje_Descto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Descuento
+		dataType: double
+		lineageTag: 89084e53-c267-4ff5-9f8e-038f79c0a2fa
+		summarizeBy: sum
+		sourceColumn: Descuento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Subtotal
+		dataType: double
+		lineageTag: 1b201578-8b51-4403-a683-4185fcbf40b6
+		summarizeBy: sum
+		sourceColumn: Subtotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IEPS
+		dataType: double
+		lineageTag: 828a20a7-ee05-4d14-ab55-c5cee1897ffe
+		summarizeBy: sum
+		sourceColumn: IEPS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IVA
+		dataType: double
+		lineageTag: 55912450-5c2f-45ed-9f1d-f51345b8a598
+		summarizeBy: sum
+		sourceColumn: IVA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total
+		dataType: double
+		lineageTag: 09522e84-189c-4082-a854-465953812e31
+		summarizeBy: sum
+		sourceColumn: Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Comentarios
+		dataType: string
+		lineageTag: e239fcc2-f94d-43a4-9443-1181869ea5c8
+		summarizeBy: none
+		sourceColumn: Comentarios
+
+		annotation SummarizationSetBy = Automatic
+
+	column U_CONCEPTOENT
+		dataType: string
+		lineageTag: 0db64945-36d0-4272-9bea-f2c9a5175814
+		summarizeBy: none
+		sourceColumn: U_CONCEPTOENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Motivo de Cierre'
+		dataType: string
+		lineageTag: 00c0759f-2e93-47ae-b201-b5740b2235f3
+		summarizeBy: none
+		sourceColumn: Motivo de Cierre
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipToCode
+		dataType: string
+		lineageTag: fd8b6332-8622-4310-b464-395e798eee08
+		summarizeBy: none
+		sourceColumn: ShipToCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combinación = ```
+			
+			IF(
+			    LEN(Desplazamientos_SQL[AlmacenRelacionado]) < 8, 
+			    Desplazamientos_SQL[ItemCode] & "-" & RELATED(AlmacenesSAPB1[U_Whs_Hana]),
+			    Desplazamientos_SQL[ItemCode] & "-" & Desplazamientos_SQL[AlmacenRelacionado]
+			)
+			```
+		lineageTag: 62c6fd20-ab56-458f-adcf-7e48b75c8232
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Desplazamientos_SQL = m
+		mode: import
+		source =
+				let
+				    Origen = PowerPlatform.Dataflows(null),
+				    Workspaces = Origen{[Id="Workspaces"]}[Data],
+				    #"7aad9496-21b9-4e69-bd6b-875923cd9139" = Workspaces{[workspaceId="7aad9496-21b9-4e69-bd6b-875923cd9139"]}[Data],
+				    #"14a3622e-da05-44de-9d83-47e522d93c94" = #"7aad9496-21b9-4e69-bd6b-875923cd9139"{[dataflowId="14a3622e-da05-44de-9d83-47e522d93c94"]}[Data],
+				    Desplazamientos_SQL_ = #"14a3622e-da05-44de-9d83-47e522d93c94"{[entity="Desplazamientos_SQL",version=""]}[Data],
+				    #"Consulta anexada" = Table.Combine({Desplazamientos_SQL_, #"Desplazamientos HANA"})
+				in
+				    #"Consulta anexada"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

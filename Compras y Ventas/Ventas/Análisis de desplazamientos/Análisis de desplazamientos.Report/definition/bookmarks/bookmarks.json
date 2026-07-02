@@ -1,0 +1,131 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "504ade430964be900679",
+      "displayName": "Gráfico de Líneas",
+      "children": [
+        "85fa5144c83365289d19",
+        "7b9409d003b69d310e57",
+        "1d9b364180d478d94ca3"
+      ]
+    },
+    {
+      "name": "cb1669443be60854002a",
+      "displayName": "Rankings Izquierda",
+      "children": [
+        "231588f4d88224918808",
+        "45539df8b2a8e5c5d6d7",
+        "b80507a0820454268ee4",
+        "25fed3fb07ad0db827b4",
+        "17cf9eea83257580cc4e"
+      ]
+    },
+    {
+      "name": "e4e1fd7e000000103d1e",
+      "displayName": "Rankings Derecha",
+      "children": [
+        "b4fc55b6b40b4d5900a9",
+        "e082b416cebac032d046",
+        "1faaad82360d660e011b",
+        "fd80b960ed1956d30245",
+        "55401041906426a61b48"
+      ]
+    },
+    {
+      "name": "3aaaeda0b6a0e4d890b6",
+      "displayName": "Nespresso",
+      "children": [
+        "3f3533a88a7daec6977e",
+        "6ac5bb6b3b58e9ac2e80",
+        "726f91813b0a178b7a41"
+      ]
+    },
+    {
+      "name": "4a6d9417c80d81ce3b68",
+      "displayName": "Filtros Tendencias",
+      "children": [
+        "b068056604d580534338",
+        "16aad4ec0e617380de66",
+        "d1ad2db41de0c20094ad",
+        "e937847c68884dd08470"
+      ]
+    },
+    {
+      "name": "46cc5c3a2d3a71e1609d",
+      "displayName": "Filtros Switch",
+      "children": [
+        "018ac7240e39541cd098",
+        "64171c0a51b7e82b3ab8",
+        "ac6ac53ebeb3cc9c341a",
+        "a844d5342393a5a25234",
+        "bd52e521b8d66dde886c",
+        "e372aa4a486ba4054cb2",
+        "4efe5c3c6dc7b44bc342",
+        "0eaf0efb22097bca95d8",
+        "cb229f5bed1d8309c300",
+        "bd2454e5ea0ecb326340"
+      ]
+    },
+    {
+      "name": "a438cdc200bc324bc75b",
+      "displayName": "Filtros Ranking",
+      "children": [
+        "c9683de68cca04b88074",
+        "c9c6b3f8477567ed86d9",
+        "0222de500eb9933160b2",
+        "6fdcf24257a788d4ea39"
+      ]
+    },
+    {
+      "name": "ec25c9f863d0ddabe866",
+      "displayName": "Filtros TP",
+      "children": [
+        "32ae687a07e04ede0960",
+        "77e2922f37302510013c",
+        "876008ffc0c790a84659",
+        "222f4270a1315c44c6ae"
+      ]
+    },
+    {
+      "name": "66070828bd50ee7c11ca",
+      "displayName": "Filtros DC",
+      "children": [
+        "8b4c6b60b058c2b7240a",
+        "de3c1cb47a6c3a08c0b3",
+        "bbed9dc7787e890c5600",
+        "03aa6de9730402a388b0"
+      ]
+    },
+    {
+      "name": "b9e00d485b58c01e4445",
+      "displayName": "Filtros Nespresso",
+      "children": [
+        "c9417d1e50024d61e6d8",
+        "c89e22038601ebea066a",
+        "d37822a6dc807eeec544",
+        "2e541784e998215065b6"
+      ]
+    },
+    {
+      "name": "9f4ac8772d7ae154ae28",
+      "displayName": "Matriz tabla",
+      "children": [
+        "206f123e6c35b02a1d80",
+        "33329ac9a5ce9e58e601"
+      ]
+    },
+    {
+      "name": "e6a5aaff2d8aa19c78a0"
+    },
+    {
+      "name": "b56559915f0d3227bcae"
+    },
+    {
+      "name": "e586c3903ff58c05668f"
+    },
+    {
+      "name": "6a5b4485afe014dce565"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+role 'Puerto Vallarta'
+	modelPermission: read
+
+	tablePermission Almacenes = LEFT([Almacen_Relacionado_Codigo],2) == "PV" || LEFT([Almacen_Relacionado_Codigo],2) == "NY"
+
+	annotation PBI_Id = df71502397464d2299cb39769e1836c8
+

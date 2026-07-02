@@ -1,0 +1,291 @@
+table _medidas
+	lineageTag: b2519d68-1629-43ac-ba11-b59678c696bd
+
+	measure 'Venta observada periodo anterior' = ```
+			
+			VAR MesesSeleccionados = SELECTEDVALUE('Meses de Proyeccion'[Value], 3)
+			VAR FechaHoy = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
+			VAR FechaLimite = DATE(YEAR(TODAY()), MONTH(TODAY()) - MesesSeleccionados, 1)
+			
+			RETURN
+			    CALCULATE(
+			        SUM(Desplazamientos_SQL[Cantidad]),
+			        FILTER(
+			            Calendario, 
+			            Calendario[Date]  >= FechaLimite &&
+			            Calendario[Date] < FechaHoy
+			        )
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 1237d02f-c3a7-4036-bda3-57ae72b40837
+
+	measure 'Venta estimada para el periodo' = ```
+			
+			VAR MesesSeleccionados = SELECTEDVALUE('Meses de Proyeccion'[Value], 3)
+			VAR FechaInicio = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
+			VAR FechaFin = DATE(YEAR(TODAY()), MONTH(TODAY()) + MesesSeleccionados, 1)
+			RETURN
+			    CALCULATE(
+			        SUM(Forecasts[y_hat]),
+			        FILTER(
+			            Calendario, 
+			            Calendario[Date]  >= FechaInicio &&
+			            Calendario[Date] < FechaFin
+			        )
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 591fcb47-aa0c-4042-8705-61aac21ac2a4
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Promedio de venta diaria periodo anterior' =
+			
+			VAR FechaHoy = DATE(YEAR(TODAY()), MONTH(TODAY()) - 1, 1)
+			VAR FechaHaceTresMeses = DATE(YEAR(TODAY()), MONTH(TODAY()) - 4, 1)
+			
+			RETURN
+			    DIVIDE(
+			        CALCULATE(
+			            SUM(Desplazamientos_SQL[Cantidad]),
+			            FILTER(Calendario, Calendario[Date] < FechaHoy && Calendario[Date] >= FechaHaceTresMeses)
+			        ),
+			        CALCULATE(
+			            DISTINCTCOUNT(Calendario[Date]),
+			            FILTER(Calendario, Calendario[Date] < FechaHoy && Calendario[Date] >= FechaHaceTresMeses)
+			        ),
+			        BLANK()
+			    )
+		lineageTag: 4424c918-ff4b-493c-a5c0-5af796d752d6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Promedio de venta diaria proyectada' = ```
+			
+			VAR FechaHoy = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
+			
+			RETURN
+			    IF(
+			        DIVIDE(
+			        CALCULATE(
+			            SUM(Forecasts[y_hat]),
+			            FILTER(Calendario, Calendario[Date] >= FechaHoy)
+			        ),
+			        CALCULATE(
+			            DISTINCTCOUNT(Calendario[Date]),
+			            FILTER(Calendario, Calendario[Date] >= FechaHoy)
+			        ),
+			        BLANK()
+			    ) > 0,
+			    DIVIDE(
+			        CALCULATE(
+			            SUM(Forecasts[y_hat]),
+			            FILTER(Calendario, Calendario[Date] >= FechaHoy)
+			        ),
+			        CALCULATE(
+			            DISTINCTCOUNT(Calendario[Date]),
+			            FILTER(Calendario, Calendario[Date] >= FechaHoy)
+			        ),
+			        BLANK()
+			    ),
+			    0
+			    )
+			
+			```
+		lineageTag: 0a330fb4-8530-4441-af95-7441edd40e70
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Porcentaje de stock' = ```
+			
+			VAR Selecciones = VALUES(Condiciones[Condiciones])
+			VAR CountSelecciones = COUNTROWS(Selecciones)
+			VAR Suplemento = SWITCH(
+			                        TRUE(),
+			                        CountSelecciones = 0, 
+			                            0,
+			                        CountSelecciones = 1 && MAX(Condiciones[Condiciones]) = "Incluir comprometido", 
+			                            [Comprometido medida] * -1,
+			                        CountSelecciones = 1 && MAX(Condiciones[Condiciones]) = "Incluir pendiente por recibir", 
+			                            [Pendiente por recibir],
+			                        CountSelecciones = 1 && MAX(Condiciones[Condiciones]) = "Ninguno", 
+			                            0,
+			                        CountSelecciones = 2, 
+			                            [Pendiente por recibir] - [Comprometido medida],
+			                        0
+			                    )
+			RETURN
+			IF(
+			    DIVIDE(
+			    SUM(_Combinaciones[Existencia en piezas]) + Suplemento,
+			    ([Valor de Días de inventario]*[Promedio de venta diaria proyectada])
+			    ) > 0,
+			    DIVIDE(
+			        SUM(_Combinaciones[Existencia en piezas]) + Suplemento,
+			        ([Valor de Días de inventario]*[Promedio de venta diaria proyectada])
+			    ),
+			0
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a3c75300-b669-4ea1-8ac2-f16b50beb118
+
+	measure 'Porcentaje de intermitencia' = ```
+			
+			VAR TotalFilas = COUNT(_Combinaciones[Intermitencia por combinación])
+			VAR FilasIntermitentes = 
+			    CALCULATE(
+			        COUNT(_Combinaciones[Intermitencia por combinación]),
+			        _Combinaciones[Intermitencia por combinación] = "Intermitente"
+			    )
+			
+			RETURN 
+			    IF(ISBLANK(DIVIDE(FilasIntermitentes, TotalFilas, 0)), 0, DIVIDE(FilasIntermitentes, TotalFilas, 0))
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: ee149d45-d240-4f70-aaa8-604aac6926b0
+
+	measure 'Pendiente por recibir' = COALESCE(SUM(Pendiente[Pendiente]), 0)
+		formatString: 0
+		lineageTag: 45eb440c-be90-4c16-b212-b2c736e4b24b
+
+	measure Intermitencia =
+			
+			VAR Modelo = MAX(Forecasts[best_model])
+			RETURN IF(Modelo = "holtwinters" || Modelo = "auto_arima", "No intermitente", IF(Modelo = BLANK(), "En blanco",  "Intermitente"))
+		lineageTag: 72960fe0-0c03-4ca6-91a6-164778d6cdaa
+
+	measure 'Días de inventario estimados' = ```
+			
+			VAR Selecciones = VALUES(Condiciones[Condiciones])
+			VAR CountSelecciones = COUNTROWS(Selecciones)
+			VAR Suplemento = SWITCH(
+			                        TRUE(),
+			                        CountSelecciones = 0, 
+			                            0,
+			                        CountSelecciones = 1 && MAX(Condiciones[Condiciones]) = "Incluir comprometido", 
+			                            [Comprometido medida] * -1,
+			                        CountSelecciones = 1 && MAX(Condiciones[Condiciones]) = "Incluir pendiente por recibir", 
+			                            [Pendiente por recibir],
+			                        CountSelecciones = 1 && MAX(Condiciones[Condiciones]) = "Ninguno", 
+			                            0,
+			                        CountSelecciones = 2, 
+			                            [Pendiente por recibir] - [Comprometido medida],
+			                        0
+			                    )
+			RETURN IF(DIVIDE(SUM(_Combinaciones[Existencia en piezas]) + Suplemento, [Promedio de venta diaria proyectada]) > 0, DIVIDE(SUM(_Combinaciones[Existencia en piezas]) + Suplemento, [Promedio de venta diaria proyectada]), 0)
+			```
+		formatString: 0
+		lineageTag: 3171eb00-5431-4f4a-93d5-3c31ad55aa7c
+
+	measure 'Comprometido medida' = COALESCE(SUM(Comprometido[Comprometido]), 0)
+		formatString: 0
+		lineageTag: 07956f82-9558-4b54-8e24-ee54138a7243
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Valor de Días de inventario' = SELECTEDVALUE('Días de inventario'[Días de inventario], 20)
+		formatString: 0
+		lineageTag: 78763d7d-60b1-4d6f-a0ee-73ffd65ce9e6
+
+	measure Proyectado =
+			
+			VAR Modelo = MAX(Forecasts[best_model])
+			RETURN IF(Modelo = BLANK(), "En blanco",  "Proyectado")
+		lineageTag: 91a02246-84cd-4105-86a6-c6aa315d0aed
+
+	measure 'Porcentaje de proyectado' = ```
+			
+			VAR TotalFilas = COUNT(_Combinaciones[Serie proyectada])
+			VAR FilasProyectadas = 
+			    CALCULATE(
+			        COUNT(_Combinaciones[Serie proyectada]),
+			        _Combinaciones[Intermitencia por combinación] = "En blanco"
+			    )
+			
+			RETURN 
+			    IF(ISBLANK(DIVIDE(FilasProyectadas, TotalFilas, 0)), 0, DIVIDE(FilasProyectadas, TotalFilas, 0))
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9c9b18a5-15be-4b1f-bc02-3539beeba093
+
+	measure 'Venta proyectada por periodo' = ```
+			
+			VAR MesesSeleccionados = SELECTEDVALUE('Meses de Proyeccion'[Value], 3)
+			VAR FechaInicio = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
+			VAR FechaFin = DATE(YEAR(TODAY()), MONTH(TODAY()) + MesesSeleccionados, 1)
+			RETURN
+			    CALCULATE(
+			        SUM(Forecasts[y_hat]),
+			        FILTER(
+			            Calendario, 
+			            Calendario[Date]  >= FechaInicio &&
+			            Calendario[Date] < FechaFin
+			        )
+			    )
+			```
+		formatString: 0
+		lineageTag: f829f8bf-8c5d-4bf4-867a-fef82a38a97c
+
+	measure 'Faltante por comprar' = ```
+			
+			VAR Selecciones = VALUES(Condiciones[Condiciones])
+			VAR CountSelecciones = COUNTROWS(Selecciones)
+			VAR Suplemento = SWITCH(
+			    TRUE(),
+			    CountSelecciones = 0, 
+			        0,
+			    CountSelecciones = 1 && MAX(Condiciones[Condiciones]) = "Incluir comprometido", 
+			        [Comprometido medida] * -1,
+			    CountSelecciones = 1 && MAX(Condiciones[Condiciones]) = "Incluir pendiente por recibir", 
+			        [Pendiente por recibir],
+			    CountSelecciones = 1 && MAX(Condiciones[Condiciones]) = "Ninguno", 
+			        0,
+			    CountSelecciones = 2, 
+			        [Pendiente por recibir] - [Comprometido medida],
+			    0
+			)
+			VAR StockAjustado = SUM(_Combinaciones[Existencia en piezas]) + Suplemento
+			VAR Faltante = [Venta estimada para el periodo] - StockAjustado
+			RETURN
+			    IF(Faltante > 0, Faltante, 0)
+			```
+		formatString: 0
+		lineageTag: 64f4d94e-f787-43b8-af20-9ac7e63c9e27
+
+	measure Desplazamientos =
+			
+			VAR Result = SUM(Desplazamientos_SQL[Cantidad])
+			RETURN
+			    IF(ISBLANK(Result), BLANK(), Result)
+		formatString: #,0
+		lineageTag: new-measure-desplazamientos-001
+
+	measure Proyecciones =
+			
+			VAR Result = SUM(Forecasts[y_hat])
+			RETURN
+			    IF(ISBLANK(Result), BLANK(), Result)
+		formatString: #,0.00
+		lineageTag: new-measure-proyecciones-001
+
+	column placeholder
+		formatString: 0
+		lineageTag: df0e6bd9-c1ec-42e6-9160-bd70765a7ffc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _medidas = calculated
+		mode: import
+		source = ROW("placeholder",0)
+
+	annotation PBI_Id = 6a1a23ee84ea47b68cfa58a1ddf4fb23
+

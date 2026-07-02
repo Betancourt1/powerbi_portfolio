@@ -1,0 +1,30 @@
+table 'Meses de Proyeccion'
+	lineageTag: e3278ca4-e45e-434e-a591-2f42aa95bb69
+
+	column Value
+		lineageTag: 18455b28-27aa-4970-b122-1b6a3f3a1766
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Meses de Proyeccion' = calculated
+		mode: import
+		source = ```
+				
+				 {
+				    "1",
+				    "2",
+				    "3",
+				    "4",
+				    "5",
+				    "6",
+				    "7",
+				    "8",
+				    "9"
+				 }   
+				```
+
+	annotation PBI_Id = f48770925c4e47f6907f10d717c7c51c
+

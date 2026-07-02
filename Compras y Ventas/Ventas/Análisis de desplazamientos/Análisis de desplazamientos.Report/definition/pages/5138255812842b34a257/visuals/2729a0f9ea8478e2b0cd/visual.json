@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "2729a0f9ea8478e2b0cd",
+  "position": {
+    "x": 400,
+    "y": 224,
+    "z": 4000,
+    "height": 832,
+    "width": 1504,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "Tablas Avance",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

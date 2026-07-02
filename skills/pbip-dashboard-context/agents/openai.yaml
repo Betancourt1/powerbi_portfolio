@@ -1,0 +1,4 @@
+interface:
+  display_name: "PBIP Dashboard Context"
+  short_description: "Navigate Power BI PBIP dashboards as YAML trees"
+  default_prompt: "Use $pbip-dashboard-context to map this PBIP dashboard and inspect the relevant nodes."

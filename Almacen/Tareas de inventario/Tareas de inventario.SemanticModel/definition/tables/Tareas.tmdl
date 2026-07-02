@@ -1,0 +1,362 @@
+table Tareas
+	lineageTag: 7551669c-7275-4441-90dc-8b071b4696bb
+
+	column 'inventario general'
+		dataType: string
+		lineageTag: e4ac255c-5e32-41fa-b317-500e9b9f610d
+		summarizeBy: none
+		sourceColumn: inventario general
+
+		annotation SummarizationSetBy = Automatic
+
+	column tarea
+		dataType: string
+		lineageTag: 05891e95-21c8-4ab1-926c-4a9c5516a4d3
+		summarizeBy: none
+		sourceColumn: tarea
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 857ab39e-3375-4d97-b172-c4774214d2e6
+		summarizeBy: none
+		sourceColumn: fecha
+
+		variation Variación
+			isDefault
+			relationship: dfba121d-3047-4fd8-aafc-d4f907852508
+			defaultHierarchy: LocalDateTable_9a4f651a-d602-49f6-a504-bd5cea3ca0e3.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fin de tarea'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f04246b3-569b-499d-baf9-7fd249318add
+		summarizeBy: none
+		sourceColumn: fin de tarea
+
+		variation Variación
+			isDefault
+			relationship: 71992b9d-14b5-458f-b49d-b709879f8586
+			defaultHierarchy: LocalDateTable_5e03b952-d2f0-41da-af7d-fbdee38decfb.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column creador
+		dataType: string
+		lineageTag: 4fe038a5-7d02-40e5-b488-a17473d1b30f
+		summarizeBy: none
+		sourceColumn: creador
+
+		annotation SummarizationSetBy = Automatic
+
+	column auditor
+		dataType: string
+		lineageTag: ff13c28e-2d6c-422c-8d71-ae58df916d7e
+		summarizeBy: none
+		sourceColumn: auditor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha de auditoría'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 717b6eff-3e4c-407f-9afd-cc761d800a75
+		summarizeBy: none
+		sourceColumn: fecha de auditoría
+
+		variation Variación
+			isDefault
+			relationship: 99acecac-c4ce-4213-8ec2-dc8ab3b9c797
+			defaultHierarchy: LocalDateTable_15afe9e1-297f-4bd8-903f-9ecdca23bd18.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'tipo de tarea'
+		dataType: string
+		lineageTag: 15272bf5-a442-4afd-9858-73a0f607b734
+		summarizeBy: none
+		sourceColumn: tipo de tarea
+
+		annotation SummarizationSetBy = Automatic
+
+	column contador
+		dataType: string
+		lineageTag: e0ca99f5-0f3f-48d7-9a82-0763b10214cd
+		summarizeBy: none
+		sourceColumn: contador
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: 19d78387-c85a-4a6a-a962-9f79c70efbeb
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column comentarios
+		dataType: string
+		lineageTag: e1194b8b-ec97-425a-afaa-829c64766abf
+		summarizeBy: none
+		sourceColumn: comentarios
+
+		annotation SummarizationSetBy = Automatic
+
+	column ubicación
+		dataType: string
+		lineageTag: 3d8903e5-2301-4681-b919-7cd75ea159f0
+		summarizeBy: none
+		sourceColumn: ubicación
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: e82f03a5-287c-4d13-8bae-4b61a5049713
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'código de barra'
+		dataType: string
+		lineageTag: 56869bd2-ef46-4f2c-9e67-e46795381f25
+		summarizeBy: none
+		sourceColumn: código de barra
+
+		annotation SummarizationSetBy = Automatic
+
+	column descripción
+		dataType: string
+		lineageTag: cc8120e1-0019-4b39-9f7a-bf2514c44b42
+		summarizeBy: none
+		sourceColumn: descripción
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'fecha de vencimiento'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e22fd4b9-f8ad-4199-b9fa-829dd29775b5
+		summarizeBy: none
+		sourceColumn: fecha de vencimiento
+
+		variation Variación
+			isDefault
+			relationship: 031d6291-4757-4a88-a35c-53b7280c938b
+			defaultHierarchy: LocalDateTable_5ce05976-58ea-430c-b6ea-68c478f2e352.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cantidad teórica'
+		dataType: int64
+		lineageTag: c623945f-3500-4cae-9ebf-599f33dcc748
+		summarizeBy: sum
+		sourceColumn: cantidad teórica
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'cantidad física'
+		dataType: int64
+		lineageTag: f78daa83-0c95-46e5-ac04-ae0e2439346d
+		summarizeBy: sum
+		sourceColumn: cantidad física
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column diferencia
+		dataType: double
+		lineageTag: 2e820512-883a-465b-a6c6-833b1fc0dee9
+		summarizeBy: sum
+		sourceColumn: diferencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exactitud
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7b53fcc8-868b-44ce-be74-3b0a8e2b3072
+		summarizeBy: sum
+		sourceColumn: exactitud
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'concepto de ajuste'
+		dataType: string
+		lineageTag: 770b23be-a190-46f1-9300-1308a9783a71
+		summarizeBy: none
+		sourceColumn: concepto de ajuste
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 6cbea69e-e189-4fbe-bd47-4de18fe2019b
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column zona
+		dataType: string
+		lineageTag: 5f00e893-6a00-40cc-873f-2da18ac5f518
+		summarizeBy: none
+		sourceColumn: zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column bodega
+		dataType: string
+		lineageTag: d38f0d52-70f7-4b86-96ef-9477bbbfb74c
+		summarizeBy: none
+		sourceColumn: bodega
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutos = ABS(DATEDIFF(Tareas[fecha], Tareas[fin de tarea], MINUTE))
+		formatString: 0
+		displayFolder: _columnas_calculadas
+		lineageTag: f1e9c6bd-bee8-4d5b-be3b-39af4e279a28
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: fd36106f-f08f-4ab5-bb1e-8bd1793f8efc
+		summarizeBy: sum
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'es inventario general' = LEN(Tareas[inventario general]) > 2   // Esto es porque los datos en esa columna nunca vienen del todo vacíos, la buena práctica sería poner "ISBLANK"
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: _columnas_calculadas
+		lineageTag: a7b59e01-ff8a-41ae-87b9-436a1f118fae
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'significado de status' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    Tareas[status] = 1 && NOT Tareas[es inventario general], "contado",
+			    Tareas[status] = 2 && NOT Tareas[es inventario general], "finalizado",
+			    Tareas[status] = 3 && NOT Tareas[es inventario general], "ajustado",
+			    Tareas[status] = 1 && Tareas[es inventario general], "contado",
+			    Tareas[status] = 2 && Tareas[es inventario general], "sin ajustar", 
+			    Tareas[status] = 3 && Tareas[es inventario general] && (Tareas[cantidad física] = Tareas[cantidad teórica]), "coincide",
+			    Tareas[status] = 3 && Tareas[es inventario general] && (Tareas[cantidad física] <> Tareas[cantidad teórica]), "coincide manual",
+			    Tareas[status] = 4 && Tareas[es inventario general], "no coincide",
+			    "AYUDAAAAAAAAAAAAAAAAAA ESTO NO DEBERÍA DE PASAR WTF!!!!! ¿QUÉ CHINGADOS? ¡LLAMEN A BETANCOURT!"
+			)
+			```
+		displayFolder: _columnas_calculadas
+		lineageTag: 5a2ee900-59ce-4dcd-9cdf-87a26500949c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ean por cantidad física' = ```
+			
+			    (MID(CONVERT(Tareas[cantidad física], STRING), 1, 6) = MID(Tareas[código de barra], 1, 6))
+			    ||
+			    (MID(CONVERT(Tareas[cantidad física], STRING), 2, 6) = MID(Tareas[código de barra], 1, 6))
+			    ||
+			    ((MID(CONVERT(Tareas[cantidad física], STRING), 1, 3) = MID(Tareas[código de barra], 1, 3)) && Tareas[cantidad física] > 1000000)
+			    || 
+			    Tareas[cantidad física] > 10000000000
+			    ||
+			    (MID(CONVERT(Tareas[cantidad física], STRING), 1, 2) = "12" && LEN(CONVERT(Tareas[cantidad física], STRING)) > 7)
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: _columnas_calculadas
+		lineageTag: 6033369f-b41f-4d26-bdcc-7acb43194a38
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column repetición
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dbf479d-270a-4829-a4c1-9032621dc3fb
+		summarizeBy: sum
+		sourceColumn: repetición
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'cantidad física negativa' = Tareas[cantidad física] < 0
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: _columnas_calculadas
+		lineageTag: 4517ffa2-44ca-422f-8e1c-0eda5e896152
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'más de cienmil de diferencia' = ABS(Tareas[diferencia]) > 100000
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: _columnas_calculadas
+		lineageTag: 62c3d0cf-ad9b-4e5c-9504-f29854ede1a8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'potencial error' = IF(Tareas[ean por cantidad física] || Tareas[cantidad física negativa] || Tareas[más de cienmil de diferencia], "error", "no error")
+		lineageTag: 32d263cf-bacc-4f26-8318-5164a148d0c6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'hay diferencia' =
+			
+			SWITCH(
+			    TRUE(),
+			    Tareas[cantidad física] = Tareas[cantidad teórica], "sin diferencias",
+			    Tareas[cantidad física] <> Tareas[cantidad teórica], "con diferencias",
+			    "WTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF ESTO NUNCA DEBERÍA DE PASAR PERO QUÉ CHINGADOS??????????"
+			)
+		lineageTag: 92aba6cf-3292-41af-abb8-6acd7e7c1e2f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status de ubicación'
+		dataType: string
+		lineageTag: ef9c16ad-f498-47fa-b032-d34c6bac7807
+		summarizeBy: none
+		sourceColumn: Status de ubicación
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tareas = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.7", "WMS", [Query="SELECT#(lf)    CASE#(lf)        WHEN GI.InventoryID IS NOT NULL THEN CONCAT(GI.InventoryID, ' - ', GI.Description)#(lf)        ELSE ''#(lf)        END AS 'ES INV. GENERAL?',#(lf)    ST.TaskID AS '# TAREA',#(lf)    STT.RepetitionID AS 'REPETICION',#(lf)    ST.CreationDate AS 'FECHA',#(lf)    STT.EndDate AS 'FIN DE TAREA',#(lf)    CAST(AU1.PropertyValuesString AS VARCHAR (30)) AS 'CREADOR',#(lf)    CAST(AU2.PropertyValuesString AS VARCHAR (30)) AS 'AUDITOR',#(lf)    ST.AuditedDate AS 'FECHA AUDITORIA',#(lf)    ST.Type AS 'TIPO',#(lf)    CASE#(lf)        WHEN ST.ProductID IS NOT NULL THEN 'POR PRODUCTO'#(lf)        WHEN ST.LocationID IS NOT NULL THEN 'POR UBICACION'#(lf)        WHEN ST.ZoneID IS NOT NULL THEN 'POR ZONA'#(lf)        WHEN ST.PxW_ProductID IS NOT NULL THEN 'PRODUCTO POR BODEGA'#(lf)        WHEN ST.PxZ_ZoneID IS NOT NULL THEN 'PRODUCTO POR ZONA'#(lf)        WHEN ST.UxP_LocationID IS NOT NULL THEN 'PRODUCTO POR UBICACION'#(lf)        END AS 'TIPO TAREA',#(lf)    CAST(AU.PropertyValuesString AS VARCHAR (30)) AS 'CONTADOR',#(lf)    CASE#(lf)        WHEN ST.Status = 1 THEN 'Proceso'#(lf)        WHEN ISNULL(ST.Audited, 0) = 1 THEN 'Auditada'#(lf)        WHEN ST.Status = 2 AND ISNULL(ST.Audited, 0) = 0 THEN 'Pendiente Auditoria'#(lf)        END AS 'ESTADO',#(lf)    ST.Comment AS 'COMENTARIO',#(lf)    LOC.Code AS 'UBICACION',#(lf)    Z.Code AS 'ZONA',#(lf)    W.Description AS 'BODEGA',#(lf)    P.ProductCode AS 'SKU',#(lf)    P.Code AS 'CODIGO DE BARRA',#(lf)    STT.Status AS 'Status',#(lf)    P.Description AS 'DESCRIPCIÓN',#(lf)    PM.ExpirationDate AS 'FECHA VENCIMIENTO',#(lf)    ISNULL(STT.QuantityATM, 0) AS 'CANTIDAD TEÓRICA',#(lf)    STT.Quantity AS 'CANTIDAD CONTADA',#(lf)    (ISNULL(STT.Quantity - STT.QuantityATM, 0)) AS 'DIFERENCIA (Teorico - Contado)',#(lf)    CASE#(lf)        WHEN ISNULL(STT.QuantityATM, 0) = 0 THEN 0#(lf)        ELSE CAST((STT.Quantity / ISNULL(STT.QuantityATM, 0)) AS DECIMAL(18, 2))#(lf)        END AS '%EXACTITUD',#(lf)    U_QUIN_Conp_Ajuste AS 'CONCEPTO DE AJUSTE',#(lf)    CASE#(lf)        WHEN LOC.Status = 1 THEN 'Activo'#(lf)        WHEN LOC.Status = 2 THEN 'Inhabilitado'#(lf)        ELSE 'Inactivo'#(lf)    END AS 'Status de ubicación'#(lf)FROM StockTakingTasks ST#(lf)         LEFT JOIN GeneralInventory GI ON ST.InventoryID = GI.InventoryID#(lf)         LEFT JOIN StockTakingRepetitions STT ON ST.TaskID = STT.TaskID#(lf)         LEFT JOIN Locations LOC ON LOC.LocationID = STT.LocationID#(lf)         INNER JOIN Zones Z ON Z.ZoneID = LOC.ZoneID#(lf)         INNER JOIN WareHouse W ON W.WhsID = Z.WhsID#(lf)         LEFT JOIN Products P ON P.ProductID = STT.ProductID#(lf)         LEFT JOIN ProductManagements PM ON PM.ProductManagementID = STT.ProductManagementID#(lf)         LEFT JOIN aspnet_Profile AU1 ON AU1.UserID = ST.CreationUserID#(lf)         LEFT JOIN aspnet_Profile AU2 ON AU2.UserID = ST.AuditedUserID#(lf)         LEFT JOIN aspnet_Profile AU ON AU.UserID = STT.UserID#(lf)ORDER BY ST.CreationDate DESC, ST.Audited, ST.TaskID, ST.ProductID;"]),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"# TAREA", "tarea"}, {"%EXACTITUD", "exactitud"}, {"AUDITOR", "auditor"}, {"BODEGA", "bodega"}, {"CANTIDAD CONTADA", "cantidad física"}, {"CANTIDAD TEÓRICA", "cantidad teórica"}, {"CODIGO DE BARRA", "código de barra"}, {"COMENTARIO", "comentarios"}, {"CONCEPTO DE AJUSTE", "concepto de ajuste"}, {"CONTADOR", "contador"}, {"CREADOR", "creador"}, {"DESCRIPCIÓN", "descripción"}, {"DIFERENCIA (Teorico - Contado)", "diferencia"}, {"ES INV. GENERAL?", "inventario general"}, {"ESTADO", "estado"}, {"FECHA", "fecha"}, {"FECHA AUDITORIA", "fecha de auditoría"}, {"FECHA VENCIMIENTO", "fecha de vencimiento"}, {"FIN DE TAREA", "fin de tarea"}, {"SKU", "sku"}, {"Status", "status"}, {"TIPO", "tipo"}, {"TIPO TAREA", "tipo de tarea"}, {"UBICACION", "ubicación"}, {"ZONA", "zona"}, {"REPETICION", "repetición"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navegación
+

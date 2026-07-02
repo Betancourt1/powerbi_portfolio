@@ -1,0 +1,24 @@
+table Condiciones
+	lineageTag: ea9baad0-47df-42c3-b10b-5acb16c08af7
+
+	column Condiciones
+		dataType: string
+		lineageTag: b1e17281-122d-434a-ba4c-d7a56e47e0c1
+		summarizeBy: none
+		sourceColumn: Condiciones
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Condiciones = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8sxLzinNLFJIzs8tKMrPTS3JTMlXitVBSBSk5qVkpuaVpCoU5BcpFKUmZyZlFoFV+GXmpZfmAVXHAgA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Condiciones = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Condiciones", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

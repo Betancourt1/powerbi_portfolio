@@ -1,0 +1,197 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "cc43bca0a19d1c1608b5",
+  "position": {
+    "x": 0,
+    "y": 160,
+    "z": 4000,
+    "height": 480,
+    "width": 720,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tareas"
+                        }
+                      },
+                      "Property": "sku"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "Min(Tareas.sku)",
+              "nativeQueryRef": "Recuento de sku"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tareas"
+                        }
+                      },
+                      "Property": "minutos"
+                    }
+                  },
+                  "Function": 6
+                }
+              },
+              "queryRef": "Sum(Tareas.minutos)",
+              "nativeQueryRef": "Mediana de minutos"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tareas"
+                        }
+                      },
+                      "Property": "ubicación"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "Min(Tareas.ubicación)",
+              "nativeQueryRef": "Recuento de ubicación1"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tareas"
+                        }
+                      },
+                      "Property": "zona"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "Min(Tareas.zona)",
+              "nativeQueryRef": "Recuento de zona"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Tareas"
+                      }
+                    },
+                    "Property": "sku"
+                  }
+                },
+                "Function": 2
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "maxTiles": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cards'"
+                }
+              }
+            },
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "rowCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(Tareas.sku)"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(Tareas.ubicación)"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "627f1628850e7b2143e6"
+}

@@ -1,0 +1,42 @@
+table Pendiente
+	lineageTag: cf56fc10-a2dd-42de-bbdb-2a635214ff72
+
+	column ItemCode
+		dataType: string
+		lineageTag: e6a1dc7a-0397-47de-8e80-91ef5bce6ade
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsCode
+		dataType: string
+		lineageTag: 770c33f1-c91e-4548-9eec-a6232a732f3c
+		summarizeBy: none
+		sourceColumn: WhsCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pendiente
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f45eb80-187a-45b2-a0b0-633b055523aa
+		summarizeBy: sum
+		sourceColumn: Pendiente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combinación = Pendiente[ItemCode] & "-" & Pendiente[WhsCode]
+		lineageTag: 8312b477-0d95-479b-bca1-09a61dfdb3ef
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pendiente = m
+		mode: import
+		source = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT #(lf)    ""ItemCode"", #(lf)    ""WhsCode"",#(lf)    SUM(CAST(""OpenQty"" AS INTEGER)) AS ""Pendiente"" #(lf)FROM ( #(lf)    SELECT ""DocNum"", ""DocEntry"", ""ObjType"", 'Orden de Compra Confirmada' AS ""Documento"" #(lf)    FROM ""VINOSA_PROD"".""OPOR"" #(lf)    WHERE ""Confirmed"" = 'Y' #(lf)    UNION ALL #(lf)    SELECT ""DocNum"", ""DocEntry"", ""ObjType"", 'Factura de Reserva' #(lf)    FROM ""VINOSA_PROD"".""OPCH"" #(lf)    WHERE ""isIns"" = 'Y' #(lf)) Pendiente #(lf)INNER JOIN ( #(lf)    SELECT ""OpenQty"", ""LineNum"", ""ObjType"", ""Quantity"", ""WhsCode"", ""DocEntry"", ""ItemCode"" #(lf)    FROM ""VINOSA_PROD"".""POR1"" #(lf)    WHERE ""OpenQty"" <> 0 #(lf)#(lf)    UNION ALL #(lf) #(lf)    SELECT ""OpenQty"", ""LineNum"", ""ObjType"", ""Quantity"", ""WhsCode"", ""DocEntry"", ""ItemCode"" #(lf)    FROM ""VINOSA_PROD"".""PCH1"" #(lf)    WHERE ""OpenQty"" <> 0 #(lf)) LineaPendiente#(lf)ON Pendiente.""DocEntry"" = LineaPendiente.""DocEntry"" #(lf)   AND Pendiente.""ObjType"" = LineaPendiente.""ObjType"" #(lf)GROUP BY ""WhsCode"", ""ItemCode""", null, [EnableFolding=true])
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

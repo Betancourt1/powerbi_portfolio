@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "2d66684f7f49f6d282ce",
+  "position": {
+    "x": 400,
+    "y": 180,
+    "z": 0,
+    "height": 880,
+    "width": 1500
+  },
+  "visualGroup": {
+    "displayName": "Tabla_Personalizabel",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

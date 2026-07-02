@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Proyecciones"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7fafa68b-3371-4b22-b5ef-1747d50be55a"
+  }
+}

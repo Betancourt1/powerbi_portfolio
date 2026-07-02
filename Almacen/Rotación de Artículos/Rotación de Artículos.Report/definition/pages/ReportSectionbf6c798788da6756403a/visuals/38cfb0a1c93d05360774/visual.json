@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "38cfb0a1c93d05360774",
+  "position": {
+    "x": 416,
+    "y": 32,
+    "z": 6000,
+    "height": 192,
+    "width": 1456,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Menú Superior",
+    "groupMode": "ScaleMode"
+  }
+}

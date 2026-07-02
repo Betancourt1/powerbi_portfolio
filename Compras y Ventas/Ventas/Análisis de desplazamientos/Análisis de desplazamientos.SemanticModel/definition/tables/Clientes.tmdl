@@ -1,0 +1,173 @@
+table Clientes
+	lineageTag: 48413024-5431-4249-b5d2-e1596d69689b
+
+	column CardCode
+		dataType: string
+		lineageTag: ea77ef12-a8ec-4f1c-b044-fd1e42264ca8
+		summarizeBy: none
+		sourceColumn: CardCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CardName
+		dataType: string
+		lineageTag: eb00795b-87c8-4c26-8803-9c81c6211c78
+		summarizeBy: none
+		sourceColumn: CardName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SlpCode
+		dataType: string
+		lineageTag: e1e60ca7-4794-4e94-9bf5-1532a7d756a1
+		summarizeBy: none
+		sourceColumn: SlpCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodVendNespresso
+		dataType: string
+		lineageTag: 40ba206c-05f2-4eb7-a297-7cd97bf54bbe
+		summarizeBy: none
+		sourceColumn: CodVendNespresso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre Comercial'
+		dataType: string
+		lineageTag: 2cf0caeb-65b5-45d0-8cfb-00e979added3
+		summarizeBy: none
+		sourceColumn: Nombre Comercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column AliasName
+		dataType: string
+		lineageTag: 97b487e2-f11d-4313-8a6f-d653287076b8
+		summarizeBy: none
+		sourceColumn: AliasName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CardFName
+		dataType: string
+		lineageTag: 8a535134-d0d6-4354-8e66-9643a1f27e65
+		summarizeBy: none
+		sourceColumn: CardFName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClienteNombre =
+			SWITCH(
+			    TRUE(),
+			    Clientes[AliasName] <> BLANK(), Clientes[AliasName],
+			    Clientes[CardFName] <> BLANK(), Clientes[CardFName],
+			    Clientes[CardName] <> BLANK(), Clientes[CardName],
+			    BLANK()
+			)
+		displayFolder: _ColumnasCalculadas
+		lineageTag: 1efc847d-6baa-44ce-bf41-c9d7f941afa7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Propiedad Especial Diageo'
+		dataType: string
+		lineageTag: f699b272-b729-407c-a393-caba3e402256
+		summarizeBy: none
+		sourceColumn: Propiedad Especial Diageo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Propiedad Especial Pernod'
+		dataType: string
+		lineageTag: 74509180-6463-4f14-a134-f7da2093738f
+		summarizeBy: none
+		sourceColumn: Propiedad Especial Pernod
+
+		annotation SummarizationSetBy = Automatic
+
+	column U_RFC
+		dataType: string
+		lineageTag: b246b4bb-4864-4cfd-a4ed-32f29f46f3c5
+		summarizeBy: none
+		sourceColumn: U_RFC
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientesPrioridad = IF(ISBLANK(RELATED(z_ClientesRodrigoRamos[CardCode])), "No Prioritario", "Prioritario")
+		displayFolder: _ColumnasCalculadas
+		lineageTag: 13c97687-8dd0-4703-a29e-089675331acd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE_PE_VENTAS = IF(ISBLANK(RELATED(z_ClientesPEOT[COD CLIENTE])), "No Tuvo Precio Especial", "Tuvo Precio Especial")
+		displayFolder: _ColumnasCalculadas
+		lineageTag: cfc2843e-87dc-4512-a6ce-f16b2a794594
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Propiedad Precios Especiales'
+		dataType: string
+		lineageTag: f6ed5651-e512-4e42-9f65-89c43577b04f
+		summarizeBy: none
+		sourceColumn: Propiedad Precios Especiales
+
+		annotation SummarizationSetBy = Automatic
+
+	column LicTradNum
+		dataType: string
+		lineageTag: a6433960-6d6d-49e2-9fa2-bc9aa1d8fb9b
+		summarizeBy: none
+		sourceColumn: LicTradNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Canal de Venta'
+		dataType: string
+		lineageTag: 2db6dec3-5d4b-4107-9924-9c8de7472d16
+		summarizeBy: none
+		sourceColumn: Canal de Venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre comercial con razon social' = IF(ISBLANK(Clientes[CardFName]), Clientes[CardName], Clientes[CardFName])
+		lineageTag: 45fad438-68df-477d-bfed-f2b4eee947d2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Canal modificado' =
+			
+			IF(
+			    Clientes[Canal de Venta] = "INTERNOS VA",
+			    "PARTICULAR",
+			        IF(Clientes[ClienteNombre] = "ENIGMATECH MEXICO",
+			        "E-COMMERCE",
+			        Clientes[Canal de Venta])
+			)
+		displayFolder: _ColumnasCalculadas
+		lineageTag: 3673aabe-9dbe-4d92-8e77-4659fbe8d2b4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clientes = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT#(lf)    ""CardCode"",#(lf)    ""CardName"",#(lf)    ""CardFName"",#(lf)    ""U_RFC"",#(lf)    ""AliasName"",#(lf)    ""QryGroup20"" AS ""Propiedad Especial Diageo"",#(lf)    ""QryGroup27"" AS ""Propiedad Especial Pernod"",#(lf)    ""QryGroup43"" AS ""Propiedad Precios Especiales"",#(lf)    ""SlpCode"",#(lf)    ""U_VENDEDORNESPRESSO"" AS ""CodVendNespresso"",#(lf)    ""CardFName"" AS ""Nombre Comercial"",#(lf)	CASE WHEN COALESCE(T0.""U_CANAL_VENTAS"", '-1') = '-1' THEN#(lf)		CASE WHEN LEFT(T0.""CardCode"", 1) = 'E' THEN 'E-COMMERCE'#(lf)		ELSE#(lf)			CASE WHEN T0.""CardCode"" IN ('C020001', 'C030001', 'C030011', 'C030149', 'C03030030', 'C03030388', 'C040001',#(lf)			'C050001', 'C060001', 'C070001', 'C090001', 'C120001', 'C130001', 'C140001', 'C150001', 'C160001', 'C170001',#(lf)			'C180001', 'C210001', 'C220001', 'C220003', 'C220004', 'C220006', 'C220008', 'C230001', 'C240001', 'C240002',#(lf)			'G07061', 'NH90018', 'NH90020', 'NH90021', 'NH90022', 'NH90023', 'NH90024',#(lf)			'C230011') OR LEFT(T0.""CardCode"", 1) = 'T' THEN 'PARTICULAR'#(lf)			ELSE#(lf)				CASE WHEN LEFT(T0.""CardCode"", 4) =  'PERS' THEN 'INTERNOS VA'#(lf)				ELSE#(lf)					'PARTICULAR'#(lf)				END#(lf)			END#(lf)		END#(lf)	ELSE T0.""U_CANAL_VENTAS""#(lf)	END AS ""Canal de Venta""#(lf)FROM raw.""SBO_VAMSA_OCRD"" T0#(lf)WHERE ""CardType"" = 'C'"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"SlpCode", type text}}),
+				    #"Consulta anexada" = Table.Combine({#"Tipo cambiado", z_ClientesHana}),
+				    #"Texto en mayúsculas" = Table.TransformColumns(#"Consulta anexada",{{"CardCode", Text.Upper, type text}}),
+				    #"Filas ordenadas" = Table.Sort(#"Texto en mayúsculas",{{"SlpCode", Order.Descending}}),
+				    #"Duplicados quitados" = Table.Distinct(#"Filas ordenadas", {"CardCode"})
+				in
+				    #"Duplicados quitados"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

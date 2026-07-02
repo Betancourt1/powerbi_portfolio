@@ -1,0 +1,32 @@
+cultureInfo es-ES
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "tareas.bodega": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tareas",
+			          "ConceptualProperty": "bodega"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "bodega": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,86 @@
+table 'Transferencias Recibidas H'
+	lineageTag: ebde77e0-c063-4abd-8f54-66aaf93f63cd
+
+	column WhsCode
+		dataType: string
+		lineageTag: c86a0cef-2b9f-42f6-abd9-5887f9401c03
+		summarizeBy: none
+		sourceColumn: WhsCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: int64
+		lineageTag: d080b314-653e-4fb9-b9b8-d8bcde4da7a3
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Documentos
+		dataType: double
+		formatString: 0
+		lineageTag: 64614c59-b745-42a7-9428-f5b4004d4c2d
+		summarizeBy: sum
+		sourceColumn: Documentos
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemCode
+		dataType: string
+		lineageTag: 60e9fcb1-16bb-444b-aaaa-57be7af81de9
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesDesplazamiento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6ff2d6cd-30a4-4d08-8087-3d4f74036219
+		summarizeBy: none
+		sourceColumn: MesDesplazamiento
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WhsCodePlusItemCode_TransferenciasRecibidas = CONCATENATE('Transferencias Recibidas H'[Traducción.Whs_Hana], CONCATENATE("-",'Transferencias Recibidas H'[ItemCode]))
+		isHidden
+		displayFolder: _Columnas calculadas
+		lineageTag: 2f9828b1-8859-47cc-9bd7-48732ba41075
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Traducción.Whs_Hana'
+		dataType: string
+		lineageTag: b1a00528-eec6-4179-b01e-5f52ba61c126
+		summarizeBy: none
+		sourceColumn: Traducción.Whs_Hana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Transferencias Recibidas H' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT#(lf)	T1.""WhsCode"",#(lf)	SUM(T1.""Quantity"") AS ""Cantidad"",#(lf)	COUNT(""DocNum"") AS ""Documentos"",#(lf)	T1.""ItemCode"",#(lf)	TO_CHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento""#(lf)FROM raw.""SBO_VAMSA_OWTR"" T0#(lf)LEFT JOIN raw.""SBO_VAMSA_WTR1"" T1#(lf)	ON T0.""DocEntry"" = T1.""DocEntry""#(lf)WHERE T0.""CreateDate"" >= '20210101' AND LEFT(T1.""WhsCode"", 1) NOT IN ('5', '9')#(lf)GROUP BY T1.""WhsCode"", T1.""ItemCode"", TO_CHAR(T0.""CreateDate"", 'YYYY-MM') || '-01';"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"MesDesplazamiento", type date}}),
+				    #"Consulta anexada" = Table.Combine({#"Tipo cambiado", TransferenciasRecibidasHANA}),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Consulta anexada", {"WhsCode"}, Traducción, {"Code"}, "Traducción", JoinKind.LeftOuter),
+				    #"Se expandió Traducción" = Table.ExpandTableColumn(#"Consultas combinadas", "Traducción", {"Whs_Hana"}, {"Traducción.Whs_Hana"}),
+				    #"Reemplazar valores nulos" = Table.ReplaceValue(#"Se expandió Traducción", each [Traducción.Whs_Hana], each if [Traducción.Whs_Hana] = null then [WhsCode] else [Traducción.Whs_Hana], Replacer.ReplaceValue, {"Traducción.Whs_Hana"})
+				in
+				    #"Reemplazar valores nulos"
+
+	annotation PBI_ResultType = Table
+

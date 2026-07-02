@@ -1,0 +1,78 @@
+table Artículos
+	lineageTag: 35b67f3c-b967-4e34-9ed7-a37457d0f7fa
+
+	column ItemCode
+		dataType: string
+		lineageTag: 942f13f1-1d38-414c-9eb9-b8c3701bd2e5
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		lineageTag: 9e775359-d732-452a-9404-c6e5c147fde7
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurPackUn
+		dataType: int64
+		lineageTag: fc7c724f-51dd-4bc8-9130-5ed15ed2d77c
+		summarizeBy: none
+		sourceColumn: PurPackUn
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Proveedor
+		dataType: string
+		lineageTag: 46ee0cb6-1df6-46bc-b5b7-86c9c26f0dab
+		summarizeBy: none
+		sourceColumn: Proveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: a5ddf523-3b83-4216-8af1-d107dd61d6c6
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItmsGrpCod
+		dataType: int64
+		formatString: 0
+		lineageTag: 5dfb16f4-a3f5-4d5a-b731-a133d41626be
+		summarizeBy: none
+		sourceColumn: ItmsGrpCod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prioritario
+		dataType: string
+		lineageTag: e8b20b27-64a8-45b7-a41f-1cde53070e7d
+		summarizeBy: none
+		sourceColumn: Prioritario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prioritario_nobool = IF('Artículos'[Prioritario] = "Y", "Prioritario", "No prioritario")
+		lineageTag: 8794890d-c1e9-4070-9859-d103f80e8d0c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Artículos = m
+		mode: import
+		source = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT O.""ItemCode"", O.""ItemName"", O.""PurPackUn"", O.""QryGroup9"" AS ""Prioritario"",#(lf)(SELECT P.""CardName"" FROM ""VINOSA_PROD"".""OCRD"" P WHERE O.""CardCode"" = P.""CardCode"") AS ""Proveedor"",#(lf)C.""Name"" AS ""Categoria"",#(lf)O.""ItmsGrpCod""#(lf)FROM ""VINOSA_PROD"".""OITM"" O #(lf)INNER JOIN ""VINOSA_PROD"".""@CATEGORIA"" C ON C.""Code"" = O.""U_CATEGORIA""#(lf)WHERE O.""InvntItem"" = 'Y'", null, [EnableFolding=true])
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

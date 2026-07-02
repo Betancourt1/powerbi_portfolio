@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 60.5
+          },
+          "nodeIndex": "Ajustes",
+          "nodeLineageTag": "9015fb91-1254-4092-a792-dc7f0602bc68",
+          "size": {
+            "height": 199,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 542.72284644194769,
+            "y": 0
+          },
+          "nodeIndex": "Tareas",
+          "nodeLineageTag": "7551669c-7275-4441-90dc-8b071b4696bb",
+          "size": {
+            "height": 662,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 896.67041198501886,
+            "y": 218.17602996254675
+          },
+          "nodeIndex": "_medidas_",
+          "nodeLineageTag": "47bb39b8-2603-4b03-80b0-ace0f863d787",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1180.6704119850187,
+            "y": 255
+          },
+          "nodeIndex": "Parámetro",
+          "nodeLineageTag": "1a7fde8a-0f49-4616-8326-ffeedd2ab495",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 82.266009852216754,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

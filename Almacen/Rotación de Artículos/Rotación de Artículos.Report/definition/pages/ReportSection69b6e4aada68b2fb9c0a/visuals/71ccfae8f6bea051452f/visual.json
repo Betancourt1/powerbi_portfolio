@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "71ccfae8f6bea051452f",
+  "position": {
+    "x": 15.023473221742279,
+    "y": 15.023473221742279,
+    "z": 11000,
+    "height": 1258.633201021519,
+    "width": 1886.2805267298627,
+    "tabOrder": 8000
+  },
+  "visualGroup": {
+    "displayName": "Segmentaciones",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

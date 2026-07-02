@@ -1,0 +1,2894 @@
+cultureInfo es-MX
+
+	linguisticMetadata =
+			{
+			  "Version": "3.5.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "poliza": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "poliza": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.ejercicio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Ejercicio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "ejercicio": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.periodo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Periodo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "periodo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.fecha": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Fecha"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fecha": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "poliza.fecha.jerarquía_de_fecha": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "VariationSource": "Fecha",
+			          "VariationSet": "Variación",
+			          "Hierarchy": "Jerarquía de fechas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "jerarquía de fecha": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.fecha.año": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "VariationSource": "Fecha",
+			          "VariationSet": "Variación",
+			          "Hierarchy": "Jerarquía de fechas",
+			          "HierarchyLevel": "Año"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "año": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "fecha año": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.fecha.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "VariationSource": "Fecha",
+			          "VariationSet": "Variación",
+			          "Hierarchy": "Jerarquía de fechas",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "fecha trimestre": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.fecha.me": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "VariationSource": "Fecha",
+			          "VariationSet": "Variación",
+			          "Hierarchy": "Jerarquía de fechas",
+			          "HierarchyLevel": "Mes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "me": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "fecha me": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.fecha.día": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "VariationSource": "Fecha",
+			          "VariationSet": "Variación",
+			          "Hierarchy": "Jerarquía de fechas",
+			          "HierarchyLevel": "Día"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "día": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "fecha día": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.id_seg_neg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "IdSegNeg"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "id seg neg": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "IdSegNeg": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification seg neg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identity seg neg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identifier seg neg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "credential seg neg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.nombre_cuenta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Nombre Cuenta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nombre cuenta": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.venta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Ventas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "venta": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.devolucione": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Devoluciones"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "devolucione": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.descuento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Descuentos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "descuento": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.ventas_neta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Ventas Netas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas neta": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "venta neta": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.costo_de_venta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Costo de Ventas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "costo de venta": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.ultilidad_bruta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Ultilidad Bruta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ultilidad bruta": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.id_cuenta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "IdCuenta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "id cuenta": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "IdCuenta": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification cuenta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity cuenta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier cuenta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential cuenta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.sucursale": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Sucursales"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "sucursale": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.gasto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Gastos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gasto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.utilidad_neta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Utilidad Neta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "utilidad neta": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.codigo_mas_nombre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "CodigoMasNombre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "codigo mas nombre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "codigo ma nombre": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "CodigoMasNombre": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "Cuenta de gastos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "consecutivo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Consecutivo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "consecutivo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "consecutivo.v_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Consecutivo",
+			          "ConceptualProperty": "#"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "#": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "consecutivo.nombre_cuenta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Consecutivo",
+			          "ConceptualProperty": "Nombre Cuenta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nombre cuenta": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "consecutivo.sucursale": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Consecutivo",
+			          "ConceptualProperty": "Sucursales"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sucursale": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "costo_venta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CostoVenta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "costo venta": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "CostoVenta": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "costo_venta.ejercicio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CostoVenta",
+			          "ConceptualProperty": "Ejercicio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ejercicio": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "costo_venta.costo_de_venta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CostoVenta",
+			          "ConceptualProperty": "Costo de Venta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "costo de venta": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "catalogo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Catalogo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "catalogo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "catalogo.id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Catalogo",
+			          "ConceptualProperty": "Id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "identification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "identity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "credential": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "NameType": "Identifier"
+			    },
+			    "catalogo.codigo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Catalogo",
+			          "ConceptualProperty": "Codigo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "codigo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "catalogo.tipo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Catalogo",
+			          "ConceptualProperty": "Tipo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "tipo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "catalogo.nombre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Catalogo",
+			          "ConceptualProperty": "Nombre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nombre": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.otros_ingreso": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Otros Ingresos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "otros ingreso": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "otro ingreso": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.ventas_sucursale": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Ventas Sucursales"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas sucursale": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "venta sucursale": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "segmento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Segmentos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "segmento": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "segmento.ID_segmento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Segmentos",
+			          "ConceptualProperty": "IDSegmento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ID segmento": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "IDSegmento": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification segmento": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity segmento": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier segmento": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential segmento": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "segmento.codigo_segmento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Segmentos",
+			          "ConceptualProperty": "CodigoSegmento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "codigo segmento": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "CodigoSegmento": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "segmento.nombre_segmento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Segmentos",
+			          "ConceptualProperty": "NombreSegmento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nombre segmento": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "NombreSegmento": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "Segmento": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.ventas_ecommerce": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "VentasEcommerce"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventas ecommerce": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "venta ecommerce": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "VentasEcommerce": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.devoluciones_ecommerce": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "DevolucionesEcommerce"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "devoluciones ecommerce": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "devolucione ecommerce": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "DevolucionesEcommerce": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.descuentos_ecommerce": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "DescuentosEcommerce"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "descuentos ecommerce": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "descuento ecommerce": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "DescuentosEcommerce": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.total_ventas_sucursal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Total Ventas Sucursal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "total ventas sucursal": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "total venta sucursal": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "aggregate venta sucursal": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "overall venta sucursal": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.tipo_venta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Tipo Venta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "tipo venta": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.título_ventas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Título Ventas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "título ventas": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.título_gastos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Título Gastos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "título gastos": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "poliza.título_ingresos_egresos_matriz": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Polizas",
+			          "ConceptualProperty": "Título Ingresos Egresos Matriz"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "título ingresos egresos matriz": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "catalogo.nombre_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Catalogo",
+			          "ConceptualProperty": "Nombre2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nombre 2": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Nombre2": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "Descripción": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "poliza_fecha_trimestre_has_poliza_fecha_me": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza.fecha.trimestre": {
+			          "Target": {
+			            "Entity": "poliza.fecha.trimestre"
+			          }
+			        },
+			        "poliza.fecha.me": {
+			          "Target": {
+			            "Entity": "poliza.fecha.me"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza.fecha.trimestre"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha.me"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_me"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza.fecha.me"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "me_have_trimestres"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "poliza.fecha.me"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "poliza.fecha.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "me_are_in_trimestres"
+			        }
+			      ]
+			    },
+			    "poliza_fecha_año_has_poliza_fecha_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza.fecha.año": {
+			          "Target": {
+			            "Entity": "poliza.fecha.año"
+			          }
+			        },
+			        "poliza.fecha.trimestre": {
+			          "Target": {
+			            "Entity": "poliza.fecha.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza.fecha.año"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "años_have_trimestres"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza.fecha.trimestre"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha.año"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_años"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "poliza.fecha.trimestre"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "poliza.fecha.año"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_are_in_años"
+			        }
+			      ]
+			    },
+			    "poliza_fecha_jerarquía_de_fecha_has_poliza_fecha_día": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza.fecha.jerarquía_de_fecha": {
+			          "Target": {
+			            "Entity": "poliza.fecha.jerarquía_de_fecha"
+			          }
+			        },
+			        "poliza.fecha.día": {
+			          "Target": {
+			            "Entity": "poliza.fecha.día"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza.fecha.jerarquía_de_fecha"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha.día"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jerarquía_de_fechas_have_días"
+			        }
+			      ]
+			    },
+			    "poliza_fecha_jerarquía_de_fecha_has_poliza_fecha_me": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza.fecha.jerarquía_de_fecha": {
+			          "Target": {
+			            "Entity": "poliza.fecha.jerarquía_de_fecha"
+			          }
+			        },
+			        "poliza.fecha.me": {
+			          "Target": {
+			            "Entity": "poliza.fecha.me"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza.fecha.jerarquía_de_fecha"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha.me"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jerarquía_de_fechas_have_me"
+			        }
+			      ]
+			    },
+			    "poliza_fecha_jerarquía_de_fecha_has_poliza_fecha_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza.fecha.jerarquía_de_fecha": {
+			          "Target": {
+			            "Entity": "poliza.fecha.jerarquía_de_fecha"
+			          }
+			        },
+			        "poliza.fecha.trimestre": {
+			          "Target": {
+			            "Entity": "poliza.fecha.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza.fecha.jerarquía_de_fecha"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jerarquía_de_fechas_have_trimestres"
+			        }
+			      ]
+			    },
+			    "poliza_fecha_jerarquía_de_fecha_has_poliza_fecha_año": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza.fecha.jerarquía_de_fecha": {
+			          "Target": {
+			            "Entity": "poliza.fecha.jerarquía_de_fecha"
+			          }
+			        },
+			        "poliza.fecha.año": {
+			          "Target": {
+			            "Entity": "poliza.fecha.año"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza.fecha.jerarquía_de_fecha"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha.año"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jerarquía_de_fechas_have_años"
+			        }
+			      ]
+			    },
+			    "poliza_fecha_has_jerarquía_de_fecha": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza.fecha": {
+			          "Target": {
+			            "Entity": "poliza.fecha"
+			          }
+			        },
+			        "poliza.fecha.jerarquía_de_fecha": {
+			          "Target": {
+			            "Entity": "poliza.fecha.jerarquía_de_fecha"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza.fecha"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha.jerarquía_de_fecha"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fechas_have_jerarquía_de_fechas"
+			        }
+			      ]
+			    },
+			    "poliza_has_segmento": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "segmento": {
+			          "Target": {
+			            "Entity": "segmento"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "segmento"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_segmentos"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "segmento"
+			            },
+			            "Object": {
+			              "Role": "poliza"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "segmentos_have_polizas"
+			        }
+			      ]
+			    },
+			    "poliza_has_catalogo": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "catalogo": {
+			          "Target": {
+			            "Entity": "catalogo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "catalogo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_catalogos"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "catalogo"
+			            },
+			            "Object": {
+			              "Role": "poliza"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "catalogos_have_polizas"
+			        }
+			      ]
+			    },
+			    "poliza_has_consecutivo": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "consecutivo": {
+			          "Target": {
+			            "Entity": "consecutivo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "consecutivo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_consecutivos"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "consecutivo"
+			            },
+			            "Object": {
+			              "Role": "poliza"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "consecutivos_have_polizas"
+			        }
+			      ]
+			    },
+			    "poliza_has_costo_venta": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "costo_venta": {
+			          "Target": {
+			            "Entity": "costo_venta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "costo_venta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_costo_ventas"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "costo_venta"
+			            },
+			            "Object": {
+			              "Role": "poliza"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "costo_ventas_have_polizas"
+			        }
+			      ]
+			    },
+			    "catalogo_has_nombre_2": {
+			      "Binding": {
+			        "ConceptualEntity": "Catalogo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "catalogo": {
+			          "Target": {
+			            "Entity": "catalogo"
+			          }
+			        },
+			        "catalogo.nombre_2": {
+			          "Target": {
+			            "Entity": "catalogo.nombre_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "catalogo"
+			            },
+			            "Object": {
+			              "Role": "catalogo.nombre_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "catalogos_have_nombre_2"
+			        }
+			      ]
+			    },
+			    "poliza_has_título_ingresos_egresos_matriz": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.título_ingresos_egresos_matriz": {
+			          "Target": {
+			            "Entity": "poliza.título_ingresos_egresos_matriz"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.título_ingresos_egresos_matriz"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_título_ingresos_egresos_matriz"
+			        }
+			      ]
+			    },
+			    "poliza_has_título_gastos": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.título_gastos": {
+			          "Target": {
+			            "Entity": "poliza.título_gastos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.título_gastos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_título_gastos"
+			        }
+			      ]
+			    },
+			    "poliza_has_título_ventas": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.título_ventas": {
+			          "Target": {
+			            "Entity": "poliza.título_ventas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.título_ventas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_título_ventas"
+			        }
+			      ]
+			    },
+			    "poliza_has_tipo_venta": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.tipo_venta": {
+			          "Target": {
+			            "Entity": "poliza.tipo_venta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.tipo_venta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_tipo_ventas"
+			        }
+			      ]
+			    },
+			    "poliza_has_total_ventas_sucursal": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.total_ventas_sucursal": {
+			          "Target": {
+			            "Entity": "poliza.total_ventas_sucursal"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.total_ventas_sucursal"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_total_ventas_sucursals"
+			        }
+			      ]
+			    },
+			    "poliza_has_descuentos_ecommerce": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.descuentos_ecommerce": {
+			          "Target": {
+			            "Entity": "poliza.descuentos_ecommerce"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.descuentos_ecommerce"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_descuentos_ecommerce"
+			        }
+			      ]
+			    },
+			    "poliza_has_devoluciones_ecommerce": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.devoluciones_ecommerce": {
+			          "Target": {
+			            "Entity": "poliza.devoluciones_ecommerce"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.devoluciones_ecommerce"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_devoluciones_ecommerce"
+			        }
+			      ]
+			    },
+			    "poliza_has_ventas_ecommerce": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.ventas_ecommerce": {
+			          "Target": {
+			            "Entity": "poliza.ventas_ecommerce"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.ventas_ecommerce"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_ventas_ecommerce"
+			        }
+			      ]
+			    },
+			    "segmento_has_nombre_segmento": {
+			      "Binding": {
+			        "ConceptualEntity": "Segmentos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "segmento": {
+			          "Target": {
+			            "Entity": "segmento"
+			          }
+			        },
+			        "segmento.nombre_segmento": {
+			          "Target": {
+			            "Entity": "segmento.nombre_segmento"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "segmento"
+			            },
+			            "Object": {
+			              "Role": "segmento.nombre_segmento"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "segmentos_have_nombre_segmentos"
+			        }
+			      ]
+			    },
+			    "segmento_has_codigo_segmento": {
+			      "Binding": {
+			        "ConceptualEntity": "Segmentos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "segmento": {
+			          "Target": {
+			            "Entity": "segmento"
+			          }
+			        },
+			        "segmento.codigo_segmento": {
+			          "Target": {
+			            "Entity": "segmento.codigo_segmento"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "segmento"
+			            },
+			            "Object": {
+			              "Role": "segmento.codigo_segmento"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "segmentos_have_codigo_segmentos"
+			        }
+			      ]
+			    },
+			    "segmento_has_ID_segmento": {
+			      "Binding": {
+			        "ConceptualEntity": "Segmentos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "segmento": {
+			          "Target": {
+			            "Entity": "segmento"
+			          }
+			        },
+			        "segmento.ID_segmento": {
+			          "Target": {
+			            "Entity": "segmento.ID_segmento"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "segmento"
+			            },
+			            "Object": {
+			              "Role": "segmento.ID_segmento"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "segmentos_have_ID_segmentos"
+			        }
+			      ]
+			    },
+			    "poliza_has_ventas_sucursale": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.ventas_sucursale": {
+			          "Target": {
+			            "Entity": "poliza.ventas_sucursale"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.ventas_sucursale"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_ventas_sucursales"
+			        }
+			      ]
+			    },
+			    "poliza_has_otros_ingreso": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.otros_ingreso": {
+			          "Target": {
+			            "Entity": "poliza.otros_ingreso"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.otros_ingreso"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_otros_ingresos"
+			        }
+			      ]
+			    },
+			    "catalogo_has_nombre": {
+			      "Binding": {
+			        "ConceptualEntity": "Catalogo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "catalogo": {
+			          "Target": {
+			            "Entity": "catalogo"
+			          }
+			        },
+			        "catalogo.nombre": {
+			          "Target": {
+			            "Entity": "catalogo.nombre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "catalogo"
+			            },
+			            "Object": {
+			              "Role": "catalogo.nombre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "catalogos_have_nombres"
+			        }
+			      ]
+			    },
+			    "catalogo_has_tipo": {
+			      "Binding": {
+			        "ConceptualEntity": "Catalogo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "catalogo": {
+			          "Target": {
+			            "Entity": "catalogo"
+			          }
+			        },
+			        "catalogo.tipo": {
+			          "Target": {
+			            "Entity": "catalogo.tipo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "catalogo"
+			            },
+			            "Object": {
+			              "Role": "catalogo.tipo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "catalogos_have_tipos"
+			        }
+			      ]
+			    },
+			    "catalogo_has_codigo": {
+			      "Binding": {
+			        "ConceptualEntity": "Catalogo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "catalogo": {
+			          "Target": {
+			            "Entity": "catalogo"
+			          }
+			        },
+			        "catalogo.codigo": {
+			          "Target": {
+			            "Entity": "catalogo.codigo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "catalogo"
+			            },
+			            "Object": {
+			              "Role": "catalogo.codigo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "catalogos_have_codigos"
+			        }
+			      ]
+			    },
+			    "catalogo_has_id": {
+			      "Binding": {
+			        "ConceptualEntity": "Catalogo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "catalogo": {
+			          "Target": {
+			            "Entity": "catalogo"
+			          }
+			        },
+			        "catalogo.id": {
+			          "Target": {
+			            "Entity": "catalogo.id"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "catalogo"
+			            },
+			            "Object": {
+			              "Role": "catalogo.id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "catalogos_have_ids"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "catalogo"
+			            },
+			            "Name": {
+			              "Role": "catalogo.id"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ids_are_names_IDs_of_catalogos"
+			        }
+			      ]
+			    },
+			    "costo_venta_has_costo_de_venta": {
+			      "Binding": {
+			        "ConceptualEntity": "CostoVenta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "costo_venta": {
+			          "Target": {
+			            "Entity": "costo_venta"
+			          }
+			        },
+			        "costo_venta.costo_de_venta": {
+			          "Target": {
+			            "Entity": "costo_venta.costo_de_venta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "costo_venta"
+			            },
+			            "Object": {
+			              "Role": "costo_venta.costo_de_venta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "costo_ventas_have_costo_de_ventas"
+			        }
+			      ]
+			    },
+			    "costo_venta_has_ejercicio": {
+			      "Binding": {
+			        "ConceptualEntity": "CostoVenta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "costo_venta": {
+			          "Target": {
+			            "Entity": "costo_venta"
+			          }
+			        },
+			        "costo_venta.ejercicio": {
+			          "Target": {
+			            "Entity": "costo_venta.ejercicio"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "costo_venta"
+			            },
+			            "Object": {
+			              "Role": "costo_venta.ejercicio"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "costo_ventas_have_ejercicios"
+			        }
+			      ]
+			    },
+			    "consecutivo_has_sucursale": {
+			      "Binding": {
+			        "ConceptualEntity": "Consecutivo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "consecutivo": {
+			          "Target": {
+			            "Entity": "consecutivo"
+			          }
+			        },
+			        "consecutivo.sucursale": {
+			          "Target": {
+			            "Entity": "consecutivo.sucursale"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "consecutivo"
+			            },
+			            "Object": {
+			              "Role": "consecutivo.sucursale"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "consecutivos_have_sucursales"
+			        }
+			      ]
+			    },
+			    "consecutivo_has_nombre_cuenta": {
+			      "Binding": {
+			        "ConceptualEntity": "Consecutivo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "consecutivo": {
+			          "Target": {
+			            "Entity": "consecutivo"
+			          }
+			        },
+			        "consecutivo.nombre_cuenta": {
+			          "Target": {
+			            "Entity": "consecutivo.nombre_cuenta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "consecutivo"
+			            },
+			            "Object": {
+			              "Role": "consecutivo.nombre_cuenta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "consecutivos_have_nombre_cuentas"
+			        }
+			      ]
+			    },
+			    "consecutivo_has_v_": {
+			      "Binding": {
+			        "ConceptualEntity": "Consecutivo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "consecutivo": {
+			          "Target": {
+			            "Entity": "consecutivo"
+			          }
+			        },
+			        "consecutivo.v_": {
+			          "Target": {
+			            "Entity": "consecutivo.v_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "consecutivo"
+			            },
+			            "Object": {
+			              "Role": "consecutivo.v_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "consecutivos_have_"
+			        }
+			      ]
+			    },
+			    "poliza_has_codigo_mas_nombre": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.codigo_mas_nombre": {
+			          "Target": {
+			            "Entity": "poliza.codigo_mas_nombre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.codigo_mas_nombre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_codigo_mas_nombres"
+			        }
+			      ]
+			    },
+			    "poliza_has_utilidad_neta": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.utilidad_neta": {
+			          "Target": {
+			            "Entity": "poliza.utilidad_neta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.utilidad_neta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_utilidad_netas"
+			        }
+			      ]
+			    },
+			    "poliza_has_gasto": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.gasto": {
+			          "Target": {
+			            "Entity": "poliza.gasto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.gasto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_gastos"
+			        }
+			      ]
+			    },
+			    "poliza_has_ultilidad_bruta": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.ultilidad_bruta": {
+			          "Target": {
+			            "Entity": "poliza.ultilidad_bruta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.ultilidad_bruta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_ultilidad_brutas"
+			        }
+			      ]
+			    },
+			    "poliza_has_costo_de_venta": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.costo_de_venta": {
+			          "Target": {
+			            "Entity": "poliza.costo_de_venta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.costo_de_venta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_costo_de_ventas"
+			        }
+			      ]
+			    },
+			    "poliza_has_ventas_neta": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.ventas_neta": {
+			          "Target": {
+			            "Entity": "poliza.ventas_neta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.ventas_neta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_ventas_netas"
+			        }
+			      ]
+			    },
+			    "poliza_has_descuento": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.descuento": {
+			          "Target": {
+			            "Entity": "poliza.descuento"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.descuento"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_descuentos"
+			        }
+			      ]
+			    },
+			    "poliza_has_devolucione": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.devolucione": {
+			          "Target": {
+			            "Entity": "poliza.devolucione"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.devolucione"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_devoluciones"
+			        }
+			      ]
+			    },
+			    "poliza_has_venta": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.venta": {
+			          "Target": {
+			            "Entity": "poliza.venta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.venta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_ventas"
+			        }
+			      ]
+			    },
+			    "poliza_has_nombre_cuenta": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.nombre_cuenta": {
+			          "Target": {
+			            "Entity": "poliza.nombre_cuenta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.nombre_cuenta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_nombre_cuentas"
+			        }
+			      ]
+			    },
+			    "poliza_has_fecha": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.fecha": {
+			          "Target": {
+			            "Entity": "poliza.fecha"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_fechas"
+			        }
+			      ]
+			    },
+			    "poliza_has_periodo": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza": {
+			          "Target": {
+			            "Entity": "poliza"
+			          }
+			        },
+			        "poliza.periodo": {
+			          "Target": {
+			            "Entity": "poliza.periodo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza"
+			            },
+			            "Object": {
+			              "Role": "poliza.periodo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "polizas_have_periodos"
+			        }
+			      ]
+			    },
+			    "poliza_fecha_me_has_poliza_fecha_día": {
+			      "Binding": {
+			        "ConceptualEntity": "Polizas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "poliza.fecha.me": {
+			          "Target": {
+			            "Entity": "poliza.fecha.me"
+			          }
+			        },
+			        "poliza.fecha.día": {
+			          "Target": {
+			            "Entity": "poliza.fecha.día"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza.fecha.me"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha.día"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "me_have_días"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "poliza.fecha.día"
+			            },
+			            "Object": {
+			              "Role": "poliza.fecha.me"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "días_have_me"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "poliza.fecha.día"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "poliza.fecha.me"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "días_are_in_me"
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Desempeño de Vendedores"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1f23ca55-596b-4ad5-b0ce-006f62c7f83a"
+  }
+}

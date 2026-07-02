@@ -1,0 +1,152 @@
+table HistorialExistencias
+	lineageTag: 6d313503-9b69-4d1d-916f-d2ffdfce0010
+
+	measure Rotación_ = ```
+			
+			IF(
+			        SUM('HistorialExistencias'[Existencias]) <> 0,
+			        SUM('HistorialExistencias'[Desplazamiento]) / SUM('HistorialExistencias'[Existencias]),
+			        BLANK()
+			    )
+			
+			```
+		displayFolder: _Medidas
+		lineageTag: 34517092-d720-4814-8a17-1922c4109a35
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure RotaciónVentas_ =
+			
+			IF(
+			        SUM('HistorialExistencias'[Existencias]) <> 0,
+			        SUM('HistorialExistencias'[DesplazamientoVentas]) / SUM('HistorialExistencias'[Existencias]),
+			        BLANK()
+			    )
+		displayFolder: _Medidas
+		lineageTag: 76d4e968-d448-4b51-9596-1bc8a38aa611
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WhsCode
+		dataType: string
+		lineageTag: fa4b5c2f-cbc3-4291-8722-e81d76830655
+		summarizeBy: none
+		sourceColumn: WhsCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desplazamiento = ```
+			
+			SUMX(
+			    FILTER(
+			        ALL('Desplazamientos'),
+			        'Desplazamientos'[ItemCode] = 'HistorialExistencias'[COD SAP] && 
+			        IF(HistorialExistencias[Traducción.Whs_Hana] = BLANK(), HistorialExistencias[WhsCode], HistorialExistencias[Traducción.Whs_Hana]) = 'Desplazamientos'[Traducción.Whs_Hana] && 
+			        'Desplazamientos'[MesDesplazamiento] = 'HistorialExistencias'[Fecha]
+			    ),
+			    'Desplazamientos'[Cantidad]
+			)
+			
+			```
+		displayFolder: Columnas Calculadas
+		lineageTag: 5cdb690e-79d1-4ef5-8dfc-7ce070284aae
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DesplazamientoVentas = ```
+			
+			SUMX(
+			    FILTER(
+			        ALL('Desplazamientos'),
+			        'Desplazamientos'[ItemCode] = 'HistorialExistencias'[COD SAP] && 
+			        IF(HistorialExistencias[Traducción.Whs_Hana] = BLANK(), HistorialExistencias[WhsCode], HistorialExistencias[Traducción.Whs_Hana]) = 'Desplazamientos'[Traducción.Whs_Hana] && 
+			        'Desplazamientos'[MesDesplazamiento] = 'HistorialExistencias'[Fecha]
+			    ),
+			    'Desplazamientos'[Ventas]
+			)
+			```
+		displayFolder: Columnas Calculadas
+		lineageTag: 2b4b48fd-d3a0-438d-8fa4-998c7674262b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WhsCodePlusItemCode_Historial = CONCATENATE(IF(HistorialExistencias[Traducción.Whs_Hana] = BLANK(), HistorialExistencias[WhsCode], HistorialExistencias[Traducción.Whs_Hana]), CONCATENATE("-", HistorialExistencias[COD SAP]))
+		isHidden
+		displayFolder: Columnas Calculadas
+		lineageTag: 950d0524-1b19-4f90-9683-70aaf1a28339
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Traducción.Whs_Hana'
+		dataType: string
+		lineageTag: abfa394e-9308-442c-88b4-98028d876770
+		summarizeBy: none
+		sourceColumn: Traducción.Whs_Hana
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COD SAP'
+		dataType: string
+		lineageTag: d842281e-4a20-476b-b0b3-4380db90c98e
+		summarizeBy: none
+		sourceColumn: COD SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 474f5789-fadc-4a23-ab3a-56e240efb51e
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Existencias
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: 03fbb15f-4e43-48a5-aa8d-b1c44c32283d
+		summarizeBy: sum
+		sourceColumn: Existencias
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition HistorialExistencias-f58eb027-6b93-47b6-8e81-0371f758b72a = m
+		mode: import
+		source =
+				let
+				    Origen = PowerPlatform.Dataflows(null),
+				    Workspaces = Origen{[Id="Workspaces"]}[Data],
+				    #"32012848-5b73-444b-960e-f7d0d22e02e2" = Workspaces{[workspaceId="32012848-5b73-444b-960e-f7d0d22e02e2"]}[Data],
+				    #"7a35e648-af63-4a3c-ad0c-cef5ccbc3df7" = #"32012848-5b73-444b-960e-f7d0d22e02e2"{[dataflowId="7a35e648-af63-4a3c-ad0c-cef5ccbc3df7"]}[Data],
+				    StockPromedioB1BodegasGuadalajara_ = #"7a35e648-af63-4a3c-ad0c-cef5ccbc3df7"{[entity="StockPromedioB1BodegasGuadalajara",version=""]}[Data],
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(StockPromedioB1BodegasGuadalajara_,{{"_", "Existencias"}, {"Mes", "Fecha"}, {"ItemCode", "COD SAP"}}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Fecha", type date}}),
+				
+				    #"Consulta anexada"  = Table.Combine({#"Tipo cambiado1", StockPromedioHana}),
+				    #"Consulta anexada1" = Table.Combine({#"Consulta anexada", #"Existencias Hoy"}),
+				    #"Consulta anexada2" = Table.Combine({#"Consulta anexada1", StockPromedioB1TiendasGuadalajara}),
+				    #"Consulta anexada3" = Table.Combine({#"Consulta anexada2", #"Stock  Promedio Bodegas Externas"}),
+				    #"Consulta anexada4" = Table.Combine({#"Consulta anexada3", #"Stock Promedio Tiendas Foráneas"}),
+				    #"Consulta anexada5" = Table.Combine({#"Consulta anexada4", BodegasForaneasExistencia}),
+				    #"Personalizada agregada" = Table.AddColumn(#"Consulta anexada5", "Traducción.Whs_Hana", each [WhsCode]),
+				    #"Filas filtradas" = Table.SelectRows(#"Personalizada agregada", each not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,2), "DC") and not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,2), "TR") and not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,2), "VI") and not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,2), "XC") and not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,2), "LN") and not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,2), "DP") and not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,2), "MM") and not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,2), "MR") and not Text.StartsWith([Traducción.Whs_Hana], "IAC") and not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,2), "DI") and not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,2), "EV") and not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,2), "RF") and not Text.StartsWith(Text.Middle([Traducción.Whs_Hana], 2,5), "SIN U")),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas",{{"Fecha", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

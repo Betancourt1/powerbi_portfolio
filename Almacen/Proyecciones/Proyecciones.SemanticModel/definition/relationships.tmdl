@@ -1,0 +1,58 @@
+relationship 6627bb8d-4baa-c4b8-3776-7ae587069af7
+	fromColumn: Desplazamientos_SQL.FechaDesplazamiento
+	toColumn: Calendario.Date
+
+relationship AutoDetected_6aabca0f-1032-48f4-b52c-fb080bc33d6c
+	crossFilteringBehavior: bothDirections
+	fromColumn: _Combinaciones.ItemCode
+	toColumn: Artículos.ItemCode
+
+relationship 5cc90d38-6910-2f8e-0ab4-a66f3873d0e5
+	crossFilteringBehavior: bothDirections
+	fromColumn: _Combinaciones.WhsCode
+	toColumn: Almacenes.U_WhsCode_F
+
+relationship 6b035a97-2bee-d2b8-e5a1-c14fb56e69af
+	fromColumn: Desplazamientos_SQL.Combinación
+	toColumn: _Combinaciones.Combinación
+
+relationship fc08e3a5-3224-bd66-9d0c-351f35e49367
+	crossFilteringBehavior: bothDirections
+	fromColumn: Desplazamientos_SQL.AlmacenRelacionado
+	toColumn: AlmacenesSAPB1.Code
+
+relationship 74166df9-0572-da8b-3ced-0ff4014488b5
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Pendiente.Combinación
+	toColumn: _Combinaciones.Combinación
+
+relationship 3adc7882-faf9-6200-5a0d-1fdf5b56a2b4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Comprometido.Combinación
+	toColumn: _Combinaciones.Combinación
+
+relationship 8b359d55-8803-471a-b058-8dde1a2c58da
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Forecasts.generated_at
+	toColumn: LocalDateTable_cd8dbcb1-1334-4e27-baf0-ceb0e24d3bba.Date
+
+relationship 36c2e1d7-3155-701b-e9b7-2595b77af46b
+	fromColumn: Forecasts.serie_id
+	toColumn: _Combinaciones.Combinación
+
+relationship 8ab89177-5009-4247-8ee1-ca3d37f9c02b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.Date
+	toColumn: LocalDateTable_72d51c6d-de5a-4df0-bc9c-72d17445b15f.Date
+
+relationship a9930818-08c6-a938-0777-082d80b95fb6
+	fromColumn: Forecasts.fecha
+	toColumn: Calendario.Date
+
+relationship 6c633106-93f8-4189-8916-f6843a499719
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Desplazamientos_SQL.FechaContable
+	toColumn: LocalDateTable_8c962df8-11cc-4ec3-93a5-71a2181d3739.Date
+

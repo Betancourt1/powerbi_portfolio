@@ -1,0 +1,39 @@
+table CostoVenta
+	lineageTag: 2c489d7c-84b9-49b0-961e-e78dfeab7943
+
+	column Ejercicio
+		lineageTag: 364fef91-89ac-4ee9-a3df-384bf53be9f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ejercicio]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Costo de Venta'
+		lineageTag: 8850cbdf-01b2-4b2c-bfcf-5fe48576a733
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Costo de Venta]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition CostoVenta = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "Ejercicio", STRING, 
+				    "Costo de Venta", DOUBLE,
+				    {
+				        {"2022", 0.834925},
+				        {"2023", 0.8249},
+				        {"2024", 0.8197},
+				        {"2025", 0.819672}
+				    }
+				)
+				```
+
+	annotation PBI_Id = f83867d306104efc867595bcc0bd5327
+

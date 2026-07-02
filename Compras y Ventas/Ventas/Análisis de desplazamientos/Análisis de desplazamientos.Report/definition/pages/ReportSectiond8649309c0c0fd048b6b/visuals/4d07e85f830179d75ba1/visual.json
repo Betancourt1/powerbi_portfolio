@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "4d07e85f830179d75ba1",
+  "position": {
+    "x": 473.63979830468594,
+    "y": 357.72984872851441,
+    "z": 2000,
+    "height": 486.26483447845089,
+    "width": 920.31855090568376,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Filtro de Artículos",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "580fa8d8965b385cee65"
+}

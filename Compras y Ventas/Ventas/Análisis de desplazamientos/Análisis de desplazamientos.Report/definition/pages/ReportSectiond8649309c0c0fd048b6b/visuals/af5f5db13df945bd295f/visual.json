@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "af5f5db13df945bd295f",
+  "position": {
+    "x": 383.63979830468594,
+    "y": 211.72984872851444,
+    "z": 3000,
+    "height": 432,
+    "width": 1504,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Gráficos de Líneas",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "ce1cf62443a152dcad96"
+}

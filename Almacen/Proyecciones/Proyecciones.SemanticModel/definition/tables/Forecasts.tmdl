@@ -1,0 +1,125 @@
+table Forecasts
+	lineageTag: a17504a5-6637-45eb-b39a-e906b988fa77
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 556f81e9-4353-41ee-9cbb-7fe146753af3
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column serie_id
+		dataType: string
+		lineageTag: 3c0a00ad-395d-45d0-9f16-2e9a0a279822
+		summarizeBy: none
+		sourceColumn: serie_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ff3fa045-7e4b-4e20-bebc-a90e7b5eb83e
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column y_hat
+		dataType: double
+		formatString: 0.00
+		lineageTag: 918cbef8-9541-4993-8553-d109e8f6e7ea
+		summarizeBy: sum
+		sourceColumn: y_hat
+
+		annotation SummarizationSetBy = Automatic
+
+	column lower_bound
+		dataType: double
+		lineageTag: b5a1c91d-4772-47cc-815b-fc03e47ee535
+		summarizeBy: sum
+		sourceColumn: lower_bound
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column upper_bound
+		dataType: double
+		lineageTag: 4aed9ff1-77fe-4f34-9533-eb002833fe8d
+		summarizeBy: sum
+		sourceColumn: upper_bound
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column best_model
+		dataType: string
+		lineageTag: ece89f25-bcea-4798-8208-5dccd9ba02f7
+		summarizeBy: none
+		sourceColumn: best_model
+
+		annotation SummarizationSetBy = Automatic
+
+	column zeros_ratio
+		dataType: double
+		lineageTag: 75d38f09-a643-498e-a2d4-c0838a18050b
+		summarizeBy: sum
+		sourceColumn: zeros_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cv_interarrival
+		dataType: double
+		lineageTag: 45bbddbf-000b-4ec6-ad09-748437af72da
+		summarizeBy: sum
+		sourceColumn: cv_interarrival
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cv_demand
+		dataType: double
+		lineageTag: a9e04bdc-3602-4507-949c-48b381f0fb50
+		summarizeBy: sum
+		sourceColumn: cv_demand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column generated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6be01ee8-3381-41ff-bc70-ccf3e811b894
+		summarizeBy: none
+		sourceColumn: generated_at
+
+		variation Variación
+			isDefault
+			relationship: 8b359d55-8803-471a-b058-8dde1a2c58da
+			defaultHierarchy: LocalDateTable_cd8dbcb1-1334-4e27-baf0-ceb0e24d3bba.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Forecasts = m
+		mode: import
+		source =
+				let
+				    Origen = Value.NativeQuery(PostgreSQL.Database("aws-0-us-west-1.pooler.supabase.com", "postgres"), "SELECT f.*, t.best_model, t.zeros_ratio, t.cv_interarrival, t.cv_demand, t.generated_at FROM forecasts f INNER JOIN timeseries t ON f.serie_id = t.serie_id ", null, [EnableFolding=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"fecha", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

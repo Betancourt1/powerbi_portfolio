@@ -1,0 +1,33 @@
+table Proveedor
+	lineageTag: 95d8a535-bf8a-4e5a-a310-fa4329614596
+
+	column CodigoProveedor
+		dataType: string
+		lineageTag: 3987267c-0456-4b0e-8a91-d75b01f395e3
+		summarizeBy: none
+		sourceColumn: CodigoProveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreProveedor
+		dataType: string
+		lineageTag: dc298735-814c-4a2f-84b4-69cd7e26b624
+		summarizeBy: none
+		sourceColumn: NombreProveedor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Proveedor = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT	""CardCode"" AS ""CodigoProveedor"" , ""CardName"" AS ""NombreProveedor""#(lf)#(lf)FROM raw.""SBO_VAMSA_OCRD""#(lf)#(lf)WHERE ""CardType"" = 'S'#(lf);"]),
+				    #"Consulta anexada" = Table.Combine({Origen, z_ProveedorHANA}),
+				    #"Duplicados quitados" = Table.Distinct(#"Consulta anexada", {"CodigoProveedor"})
+				in
+				    #"Duplicados quitados"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

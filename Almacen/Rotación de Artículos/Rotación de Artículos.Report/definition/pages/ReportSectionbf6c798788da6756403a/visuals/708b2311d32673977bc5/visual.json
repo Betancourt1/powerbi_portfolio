@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "708b2311d32673977bc5",
+  "position": {
+    "x": 32,
+    "y": 464.00000000000006,
+    "z": 8500,
+    "height": 768.00000000000011,
+    "width": 352
+  },
+  "visualGroup": {
+    "displayName": "Segmentos de tipos",
+    "groupMode": "ScaleMode"
+  }
+}

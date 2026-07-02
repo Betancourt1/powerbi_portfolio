@@ -1,0 +1,39 @@
+table Series
+	lineageTag: 3e58c3ea-8fda-44be-83ec-50422fd565ec
+
+	column Series
+		dataType: string
+		lineageTag: 9d5e278b-da66-418d-be2a-3e02bb7cdda9
+		summarizeBy: none
+		sourceColumn: Series
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SeriesName
+		dataType: string
+		lineageTag: b2f05298-a999-42d5-adcb-74f52b97ac7d
+		summarizeBy: none
+		sourceColumn: SeriesName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Series = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT ""Series"", ""SeriesName"" FROM raw.""SBO_VAMSA_NNM1"""]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Series", type text}}),
+				    #"Consulta anexada" = Table.Combine({#"Tipo cambiado", z_SeriesHana})
+				in
+				    #"Consulta anexada"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

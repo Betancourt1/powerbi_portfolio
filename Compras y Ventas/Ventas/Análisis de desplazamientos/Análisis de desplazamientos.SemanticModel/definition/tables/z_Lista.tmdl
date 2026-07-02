@@ -1,0 +1,105 @@
+table z_Lista
+	isHidden
+	lineageTag: 8683022c-a33e-449a-9e90-03d89c14ff79
+
+	measure 'Comisión Vigente' = ```
+			
+			VAR ComisionesVigentes =
+			    CALCULATETABLE(
+			        'z_Lista',
+			        'z_Lista'[Inicio] <= TODAY(),
+			        OR(ISBLANK('z_Lista'[Fin]), 'z_Lista'[Fin] >= TODAY())
+			    )
+			VAR ConteoComisiones = COUNTROWS(ComisionesVigentes)
+			RETURN
+			    IF(
+			        ConteoComisiones > 1,
+			        -1,
+			        MAXX(ComisionesVigentes, 'z_Lista'[Comisión])
+			    )
+			
+			```
+		formatString: 0
+		isHidden
+		lineageTag: 35d110a3-78c6-4fb4-897b-dbe71faa2819
+
+		changedProperty = IsHidden
+
+	column ItemCode
+		dataType: string
+		isHidden
+		lineageTag: cbaddf63-fe91-41f8-9408-8769bc08a9db
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inicio
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: ccd6db5d-458b-4132-b50a-0b709edeb0ee
+		summarizeBy: none
+		sourceColumn: Inicio
+
+		variation Variación
+			isDefault
+			relationship: 66206d39-babb-4eb3-b4e1-cc51786a0fe6
+			defaultHierarchy: LocalDateTable_43029259-dae9-4e25-888a-de3ef2178759.'Jerarquía de fechas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fin
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 1c8869e4-84a0-43e1-98cd-1293b2008cf7
+		summarizeBy: none
+		sourceColumn: Fin
+
+		variation Variación
+			isDefault
+			relationship: bd647f18-1672-4e6a-945b-fc0d1f19c24d
+			defaultHierarchy: LocalDateTable_3a8cb760-45fe-4033-8206-ad7f1ee3fa06.'Jerarquía de fechas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Comisión
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7f45ff40-ee2d-4b3c-a2d6-a78d9caf418b
+		summarizeBy: sum
+		sourceColumn: Comisión
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition z_Lista = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("\\192.168.1.40\business_inteligence\VentasConta\Comisiones tiendas.xlsx"), null, true),
+				    Lista_Sheet = Origen{[Item="Lista",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Lista_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Comisión", Int64.Type}, {"ItemCode", type text}, {"Inicio", type date}, {"Fin", type date}})
+				in
+				    #"Tipo cambiado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

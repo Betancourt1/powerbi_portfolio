@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "c7372bb40d49c8a04932",
+  "position": {
+    "x": 20,
+    "y": 180,
+    "z": 3000,
+    "height": 880,
+    "width": 360,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "menu_lateral",
+    "groupMode": "ScaleMode"
+  }
+}

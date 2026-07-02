@@ -1,0 +1,86 @@
+table Calendario
+	lineageTag: 27898e13-d1fd-4963-b31f-c13ab5938e46
+
+	column Date
+		formatString: General Date
+		lineageTag: 511a3ea9-9fed-4c32-87ec-4ea83efcea5a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variación
+			isDefault
+			relationship: 8ab89177-5009-4247-8ee1-ca3d37f9c02b
+			defaultHierarchy: LocalDateTable_72d51c6d-de5a-4df0-bc9c-72d17445b15f.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año
+		formatString: 0
+		lineageTag: 767bb6e9-3ed7-495e-a7dd-574931e6a1a5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		lineageTag: 760124d5-42c8-4f3d-855d-be98fc21a1d3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Día
+		formatString: 0
+		lineageTag: a7936d92-e204-4788-b6d0-84bd8cf65dcc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Día]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número de Semana'
+		formatString: 0
+		lineageTag: b760a38c-2251-4db2-b55e-e8ed09d7a4fd
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Número de Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 9b203de7-6caf-4bde-bc2d-fc5fc05e4dc9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año-Mes
+		lineageTag: ebb0dd98-03bd-421b-aaea-cc54870d5328
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año-Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS (
+				    CALENDAR ( MIN ( Desplazamientos_SQL[FechaDesplazamiento] ), MAX ( 'Forecasts'[fecha] ) ),
+				    "Año", YEAR ( [Date] ),
+				    "Mes", FORMAT ( [Date], "MMMM" ),
+				    "Día", DAY ( [Date] ),
+				    "Número de Semana", WEEKNUM ( [Date], 2 ), -- Semana ISO
+				    "Trimestre", "Q" & FORMAT ( [Date], "Q" ),
+				    "Año-Mes", FORMAT ( [Date], "YYYY-MM" )
+				)
+				
+				```
+
+	annotation PBI_Id = a6114109e89345e7be766a7177e2ddf9
+

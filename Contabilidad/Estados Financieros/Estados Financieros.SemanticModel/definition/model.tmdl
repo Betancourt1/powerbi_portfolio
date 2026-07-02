@@ -1,0 +1,24 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-MX
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Polizas","Consecutivo","Catalogo","Segmentos"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table Polizas
+ref table DateTableTemplate_eb64e4c5-6fe3-464d-a284-d485d8bbc307
+ref table LocalDateTable_e83a7e72-1eba-4916-9b08-556b433f93af
+ref table Consecutivo
+ref table CostoVenta
+ref table Catalogo
+ref table Segmentos
+
+ref cultureInfo es-MX
+

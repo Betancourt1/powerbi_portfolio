@@ -1,0 +1,90 @@
+table z_TablaComisionesPorDia
+	isHidden
+	lineageTag: 56f7fc65-aad0-4599-b12f-e48b529464d6
+
+	column ItemCode
+		isHidden
+		lineageTag: a1fb51f7-67c4-4067-b266-3b1df5612a52
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ItemCode]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		isHidden
+		formatString: General Date
+		lineageTag: 681bd84f-bf64-4d23-bd44-5c2b77d1612d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fecha]
+
+		variation Variación
+			isDefault
+			relationship: b7061641-295a-4bdb-adf4-68db0c9184b0
+			defaultHierarchy: LocalDateTable_91fb80c3-80e4-4416-bd1d-d9938c5d2543.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comision
+		isHidden
+		formatString: 0
+		lineageTag: 3f90865f-211f-433a-ae84-0d1d68c81c00
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Comision]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ItemCode - Fecha'
+		isHidden
+		lineageTag: 10738547-66df-4379-b1a6-d9043a6e146d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ItemCode - Fecha]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition z_TablaComisionesPorDia = calculated
+		mode: import
+		source = ```
+				
+				VAR MinFechaInicio = MIN('z_Lista'[Inicio])
+				VAR MaxFecha = TODAY()
+				VAR RangoFechas = 
+				    CALENDAR(MinFechaInicio, MaxFecha)
+				
+				VAR ComisionesPorDia = 
+				    GENERATE(
+				        SUMMARIZE('z_Lista', 'z_Lista'[ItemCode]),
+				        ADDCOLUMNS(
+				            RangoFechas,
+				            "ItemCode", 'z_Lista'[ItemCode],
+				            "Comision",
+				                VAR FechaActual = [Date]
+				                RETURN 
+				                    MAXX(
+				                        FILTER(
+				                            'z_Lista',
+				                            'z_Lista'[ItemCode] = EARLIER('z_Lista'[ItemCode]) &&
+				                            'z_Lista'[Inicio] <= FechaActual &&
+				                            (ISBLANK('z_Lista'[Fin]) || 'z_Lista'[Fin] >= FechaActual)
+				                        ),
+				                        'z_Lista'[Comisión]
+				                    )
+				        )
+				    )
+				
+				RETURN
+				    SELECTCOLUMNS(
+				        ComisionesPorDia,
+				        "ItemCode", 'z_Lista'[ItemCode],
+				        "Fecha", [Date],
+				        "Comision", [Comision],
+				        "ItemCode - Fecha", 'z_Lista'[ItemCode] & "-" & [Date]
+				    )
+				
+				```
+
+	annotation PBI_Id = 83182574d91d4c1da70400e53fad7b57
+

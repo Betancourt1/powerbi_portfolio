@@ -1,0 +1,34 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-MX
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Artículos","ArtículosHANA","Desplazamientos","HistorialExistencias","Almacenes","Existencias Hoy","Transferencias","Transferencias Recibidas H","Compras H","Traducción","VentasHana","AlmacenesII","TransferenciasHANA","TransferenciasRecibidasHANA","ComprasHANA","StockIntralog","StockPromedioHana","StockPromedioB1TiendasGuadalajara","Stock  Promedio Bodegas Externas","Stock Promedio Tiendas Foráneas","BodegasForaneasExistencia"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["WebModelingEdit","DevMode"]
+
+ref table DateTableTemplate_91601b59-88cd-4a92-a346-53d8d0fb5de2
+ref table Artículos
+ref table Desplazamientos
+ref table HistorialExistencias
+ref table 'Existencias Hoy'
+ref table LocalDateTable_a55addcf-bcba-4842-bff7-c6860c859805
+ref table Calendar
+ref table Combinaciones
+ref table 'Transferencias Recibidas H'
+ref table 'Compras H'
+ref table AlmacenesII
+ref table StockIntralog
+ref table _Medidas
+ref table LocalDateTable_598e62e3-cad1-4474-9925-96fa03f529c4
+ref table LocalDateTable_a5d29b51-c189-4ee8-9214-0a7536b656a2
+ref table 'Rotación Periodo Global'
+ref table 'Rotación Periodo Local'
+
+ref cultureInfo es-MX
+

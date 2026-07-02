@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "a9af4be5807b9de70cd6",
+  "position": {
+    "x": 0,
+    "y": 54.812907180365272,
+    "z": 1000,
+    "height": 841.18709281963459,
+    "width": 736,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Rankings",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "4d7bd9f538a512b811ed"
+}

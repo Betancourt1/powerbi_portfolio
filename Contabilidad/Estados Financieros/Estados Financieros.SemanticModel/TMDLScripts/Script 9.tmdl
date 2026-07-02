@@ -1,0 +1,43 @@
+createOrReplace
+
+	table Segmentos
+		lineageTag: 890e914f-c4c6-42dd-bb2e-04e0ebbe90b5
+
+		column IDSegmento
+			dataType: int64
+			formatString: 0
+			lineageTag: 0000318c-5437-4e75-b7c0-c1766bb5a5d8
+			summarizeBy: none
+			sourceColumn: IDSegmento
+
+			annotation SummarizationSetBy = Automatic
+
+		column CodigoSegmento
+			dataType: int64
+			formatString: 0
+			lineageTag: f69aa3ed-9dfc-4083-9153-32346afd70ee
+			summarizeBy: none
+			sourceColumn: CodigoSegmento
+
+			annotation SummarizationSetBy = Automatic
+
+		column NombreSegmento
+			dataType: string
+			lineageTag: dcbd21df-0f71-4621-bc85-3ef8785524a5
+			summarizeBy: none
+			sourceColumn: NombreSegmento
+
+			annotation SummarizationSetBy = Automatic
+
+		partition Segmentos = m
+			mode: import
+			source =
+					let
+					    Origen = Sql.Database("192.168.1.16", "ctEmpresa2", [Query="SELECT #(lf)    Id AS IDSegmento, #(lf)    Codigo AS CodigoSegmento, #(lf)    Nombre AS NombreSegmento#(lf)FROM ctEmpresa2.dbo.SegmentosNegocio#(lf)UNION ALL#(lf)SELECT #(lf)    0 AS IDSegmento, #(lf)    1 AS CodigoSegmento, #(lf)    '01Centro de Costos General' AS NombreSegmento"])
+					in
+					    Origen
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navegación
+

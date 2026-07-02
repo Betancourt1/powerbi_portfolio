@@ -1,0 +1,54 @@
+table y_Parámetro
+	lineageTag: 2e641092-1eac-409c-9d12-ce5e97810bbc
+
+	column Parámetro
+		lineageTag: bc71c891-354d-4e3f-b668-3b6752123887
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parámetro Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Parámetro Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro Campos'
+		isHidden
+		lineageTag: 18daa098-dbf9-4001-b67b-45a7b196c52a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parámetro Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 0625ef45-c1fd-4327-859a-2b076b0efa69
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition y_Parámetro = calculated
+		mode: import
+		source =
+				{
+				    ("Almacén", NAMEOF('Almacenes'[NombreDefinitivoAlmacenes]), 0),
+				    ("Proveedor", NAMEOF('Proveedor'[NombreProveedor]), 1),
+				    ("Categoria", NAMEOF('Artículos'[Categoría Custom]), 2),
+				    ("Cliente", NAMEOF('Clientes'[ClienteNombre]), 3),
+				    ("Canal de Venta", NAMEOF(Clientes[Canal modificado]), 4),
+				    ("Vendedor", NAMEOF('Vendedor'[Vendedor]), 5),
+				    ("Vendedor Nespresso", NAMEOF('Vendedor Nespresso'[VendedorNespresso]), 6),
+				    ("Artículo", NAMEOF('Artículos'[ItemName]), 7)
+				}
+
+	annotation PBI_Id = 523bb4657fcd45c49017d3125229dc34
+

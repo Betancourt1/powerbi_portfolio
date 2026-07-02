@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.2.0/schema.json",
+  "displayName": "Mostrar Filtros DC",
+  "name": "a844d5342393a5a25234",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "cff6736c4704d8e841b5",
+      "5c0f356428086e20d254",
+      "fc0982e3b3390d581c87",
+      "31bbda2132c07c070698",
+      "3344b95a2c091be08ae5",
+      "53923f606243ec917533",
+      "c9fa12d080234042364e",
+      "70a26d6285280b301a60",
+      "9df96870ccd16060db17",
+      "b18b6080014ed2b0a950",
+      "157092dcc475a0e14c8c",
+      "3603e92f3be401655015",
+      "a17d6f829855b7de84ad",
+      "dc09a62c6213dda035b8",
+      "f8c8a8803a0433200297",
+      "b0bb49c0d136073a9414",
+      "12f2b038864d40050a5a",
+      "7df330a3660bad431da5",
+      "309677338d051c418370",
+      "7f1a742003be492568ca",
+      "9841d5f4c6b90c553058",
+      "cbe290ffd30e108e2dbb",
+      "01502d341b046230bbcb",
+      "df635dde8505d32e10e5",
+      "2eafb44f3720e6610706",
+      "375d59145a800c0dc496",
+      "b4ef4ea19e38d8c48b5c",
+      "bd09b378201e86c5289a",
+      "fb8d388e07c50db73cb0",
+      "dc77099a3726e67e29e7",
+      "42fc03c43ddec2d4c712"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSection08355a9f4dd4c63475ad",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "Filterd199c9b1873d5818ff12",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Artículos"
+                }
+              },
+              "Property": "ITEM_PE_VENTAS"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filterbea4b78efe3ea2db6c90",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Clientes"
+                }
+              },
+              "Property": "CLIENTE_PE_VENTAS"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "ReportSection08355a9f4dd4c63475ad": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "cff6736c4704d8e841b5": {
+            "isHidden": false,
+            "children": {
+              "53923f606243ec917533": {
+                "isHidden": true
+              },
+              "b18b6080014ed2b0a950": {
+                "isHidden": true
+              },
+              "12f2b038864d40050a5a": {
+                "isHidden": true
+              },
+              "df635dde8505d32e10e5": {
+                "isHidden": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

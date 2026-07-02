@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "f2f281a1544041519cb4",
+  "position": {
+    "x": 1919,
+    "y": 0,
+    "z": 3000,
+    "height": 1,
+    "width": 1,
+    "tabOrder": -1
+  },
+  "visualGroup": {
+    "displayName": "{BI Pixie}",
+    "groupMode": "ScaleMode"
+  }
+}

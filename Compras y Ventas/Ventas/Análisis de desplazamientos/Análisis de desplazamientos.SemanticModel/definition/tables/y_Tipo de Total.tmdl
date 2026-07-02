@@ -1,0 +1,62 @@
+table 'y_Tipo de Total'
+	lineageTag: 702a3d22-375c-413a-81fd-c540cc94eec4
+
+	measure Filtrado = SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT])
+		displayFolder: Measures\HTML
+		lineageTag: aa086d51-4f03-44b6-a108-9b1e742ffba5
+
+	column 'Tipo de Total'
+		lineageTag: 3c2a7f0c-6f34-4b6a-86dc-33fffddc2d65
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Tipo de Total Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Tipo de Total Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Total Campos'
+		isHidden
+		lineageTag: 384cf4ca-386c-4ba8-a240-c1897a7bfa8c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Tipo de Total Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Total Orden'
+		isHidden
+		formatString: 0
+		lineageTag: f3ccd21b-286f-4e90-8401-8a413726c601
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segmentación TdT'
+		lineageTag: 3960f410-b2c1-452e-bec8-79b2ec129293
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'y_Tipo de Total' = calculated
+		mode: import
+		source =
+				{
+				    ("Total sin Impuestos", NAMEOF('Desplazamientos'[Subtotal]), 0, "Total sin Impuestos"),
+				    ("Total con Impuestos", NAMEOF('Desplazamientos'[Total]), 1, "Total con Impuestos"),
+				    ("Cantidad de Piezas", NAMEOF(Desplazamientos[Cantidad]), 2, "Cantidad de Piezas"),
+				    ("Cajas nueve litros", NAMEOF(Desplazamientos[nueve lts]), 3, "Cajas nueve litros"),
+				    ("Descuento", NAMEOF(Desplazamientos[Descuento]), 4, "Descuento")
+				}
+
+	annotation PBI_Id = 84fd1138496f4d3a84ba7728c120151a
+

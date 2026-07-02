@@ -1,0 +1,42 @@
+table Almacenes
+	lineageTag: 3f3ebf80-7c78-47a9-9351-f56c07cad589
+
+	column U_Almacen_Relacionado
+		dataType: string
+		lineageTag: add7a1b2-25f0-4fde-94e8-0d701f1a09da
+		summarizeBy: none
+		sourceColumn: U_Almacen_Relacionado
+
+		annotation SummarizationSetBy = Automatic
+
+	column U_WhsCode_F
+		dataType: string
+		lineageTag: 25e8be40-3980-4089-a9bc-75d21715352a
+		summarizeBy: none
+		sourceColumn: U_WhsCode_F
+
+		annotation SummarizationSetBy = Automatic
+
+	column Almacen = IF(Almacenes[U_Almacen_Relacionado] = "CEDIS IXTAPA PV", "CEDIS PUERTO VALLARTA", Almacenes[U_Almacen_Relacionado])
+		lineageTag: a7a84793-6646-45ec-8af8-58705109df0e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Almacenes = m
+		mode: import
+		source =
+				let
+				    Almacenes = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT * FROM ""VINOSA_PROD"".""@RELACION_ALMACENES""", null, [EnableFolding=true]),
+				    #"Columnas quitadas" = Table.RemoveColumns(Almacenes,{"Code", "Name", "U_Tipo_Almacen", "U_Almacen_Ventas"}),
+				    #"Duplicados quitados" = Table.Distinct(#"Columnas quitadas"),
+				    #"Consulta anexada" = Table.Combine({#"Duplicados quitados", #"Almacenes sql"}),
+				    #"Filas ordenadas" = Table.Sort(#"Consulta anexada",{{"U_WhsCode_F", Order.Ascending}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Filas ordenadas", each ([U_Almacen_Relacionado] <> "POP UP PERNOD ANDARES"))
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

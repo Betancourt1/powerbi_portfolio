@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "9e930b48b4a68129927d",
+  "position": {
+    "x": 1264,
+    "y": 176,
+    "z": 1000,
+    "height": 96,
+    "width": 304,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Segmentaciones Ocultas",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "ce1cf62443a152dcad96"
+}

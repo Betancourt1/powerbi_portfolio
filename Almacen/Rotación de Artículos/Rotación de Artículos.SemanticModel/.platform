@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Rotación de Artículos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6aa7d163-e724-4f01-8598-3cd9c5a1945e"
+  }
+}

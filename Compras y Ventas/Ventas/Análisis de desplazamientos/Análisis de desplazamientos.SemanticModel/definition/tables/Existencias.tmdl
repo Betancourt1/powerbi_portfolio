@@ -1,0 +1,43 @@
+table Existencias
+	lineageTag: 8f47edce-1ee2-455e-a609-704808f086b5
+
+	column ItemCode
+		dataType: string
+		lineageTag: 1e16e422-af5a-4438-ab6c-c88a295334ca
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnHand
+		dataType: double
+		lineageTag: e67c798a-43ec-4661-babf-cda4da95e199
+		summarizeBy: sum
+		sourceColumn: OnHand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WhsCode
+		dataType: string
+		lineageTag: eabbb7c2-18df-411f-bd08-7eb0eeeae962
+		summarizeBy: none
+		sourceColumn: WhsCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsName
+		dataType: string
+		lineageTag: 12168f4b-8f8d-4309-937b-9f38dcd9baa4
+		summarizeBy: none
+		sourceColumn: WhsName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Existencias = m
+		mode: import
+		source = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT #(lf)    T0.""ItemCode"", #(lf)    T0.""OnHand"", #(lf)    T0.""WhsCode"", #(lf)    T1.""WhsName""#(lf)FROM #(lf)    ""VINOSA_PROD"".""OITW"" T0#(lf)LEFT JOIN #(lf)    ""VINOSA_PROD"".""OWHS"" T1#(lf)ON #(lf)    T0.""WhsCode"" = T1.""WhsCode""", null, [EnableFolding=true])
+
+	annotation PBI_ResultType = Table
+

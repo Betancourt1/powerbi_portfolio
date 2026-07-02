@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 304,
+            "y": 371
+          },
+          "nodeIndex": "Consecutivo",
+          "nodeLineageTag": "86d29924-0f9c-421a-a042-745624e49e51",
+          "size": {
+            "height": 223.57142857142867,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 486,
+            "y": 0
+          },
+          "nodeIndex": "CostoVenta",
+          "nodeLineageTag": "2c489d7c-84b9-49b0-961e-e78dfeab7943",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 37
+          },
+          "nodeIndex": "Polizas",
+          "nodeLineageTag": "4dd82e3b-914d-4cf5-8d7a-88d400ee7d20",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 390.83192443847656
+          },
+          "nodeIndex": "Catalogo",
+          "nodeLineageTag": "6d100001-f0c9-405b-ad3f-131040c88e09",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 583.76471710205078,
+            "y": 257.41596221923828
+          },
+          "nodeIndex": "Segmentos",
+          "nodeLineageTag": "890e914f-c4c6-42dd-bb2e-04e0ebbe90b5",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

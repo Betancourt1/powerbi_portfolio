@@ -1,0 +1,42 @@
+table Comprometido
+	lineageTag: e82ba5a5-aa05-4d71-90a3-c175088eaa34
+
+	column ItemCode
+		dataType: string
+		lineageTag: 5d7f44b3-9019-470a-9942-5a9737b59739
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comprometido
+		dataType: double
+		formatString: 0
+		lineageTag: fb524f08-0be1-4ff8-8d7d-0989f1189523
+		summarizeBy: sum
+		sourceColumn: Comprometido
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsCode
+		dataType: string
+		lineageTag: c39226d3-51c1-4890-bbfc-bbc51c8a9452
+		summarizeBy: none
+		sourceColumn: WhsCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combinación = Comprometido[ItemCode] & "-" & Comprometido[WhsCode]
+		lineageTag: 61c7fe06-ddcf-42db-9b08-d95afa101a26
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Comprometido = m
+		mode: import
+		source = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "WITH ""TotalesComprometidos"" AS ( #(lf)SELECT T0.""ItemCode"", T1.""WhsCode"", SUM(IFNULL(S2.""Comprometido"",0) + IFNULL(S1.""Comprometido"",0) + IFNULL(S4.""Comprometido"",0)) AS ""Comprometido"" #(lf)FROM  ""VINOSA_PROD"".""OITM"" T0     #(lf) INNER JOIN ""VINOSA_PROD"".""OITW"" T1   ON T0.""ItemCode"" = T1.""ItemCode"" #(lf) LEFT JOIN (SELECT T1.""ItemCode"", T1.""WhsCode"", ((SUM(FLOOR(T1.""Quantity""))) - (SUM(FLOOR(IFNULL(S0.""Quantity"",0))))) ""Comprometido"" #(lf)             FROM ""VINOSA_PROD"".""OINV"" T0   #(lf)                 INNER JOIN ""VINOSA_PROD"".""INV1"" T1   ON T1.""DocEntry"" = T0.""DocEntry"" #(lf)             LEFT JOIN (SELECT T1.""ItemCode"",SUM(T1.""Quantity"") ""Quantity"",T1.""BaseEntry"" #(lf)                             FROM ""VINOSA_PROD"".""ODLN"" T0   #(lf)                             INNER JOIN ""VINOSA_PROD"".""DLN1"" T1   ON T1.""DocEntry"" = T0.""DocEntry"" #(lf)                             WHERE T1.""BaseType"" = '13' #(lf)                             GROUP BY T1.""ItemCode"",T1.""BaseEntry"") S0 ON S0.""ItemCode"" = T1.""ItemCode"" AND S0.""BaseEntry"" = T0.""DocEntry"" #(lf)             WHERE T1.""WhsCode"" IN ('GDBD0000', 'GDBD2200', 'SLBD0600', 'GDBD1200', 'PVBD1600')#(lf)                 AND T0.""isIns"" = 'Y' #(lf)                 AND T1.""OpenInvQty"" > 0 #(lf)                 AND T0.""TaxDate"" >= '20231106' #(lf)             GROUP BY T1.""ItemCode"", T1.""WhsCode"") S1 ON S1.""ItemCode"" = T0.""ItemCode"" AND S1.""WhsCode"" = T1.""WhsCode"" #(lf) LEFT JOIN (SELECT T1.""ItemCode"", T1.""WhsCode"", SUM(FLOOR(T1.""OpenQty"")) ""Comprometido"" #(lf)             FROM ""VINOSA_PROD"".""ORDR"" T0   #(lf)                 INNER JOIN ""VINOSA_PROD"".""RDR1"" T1   ON T1.""DocEntry"" = T0.""DocEntry"" #(lf)             WHERE T1.""LineStatus"" != 'C' #(lf)                 AND T1.""WhsCode"" IN ('GDBD0000', 'GDBD2200', 'SLBD0600', 'GDBD1200', 'PVBD1600')#(lf)                 AND T0.""Confirmed"" = 'Y' #(lf)                 AND T0.""TaxDate"" >= '20231106' #(lf)             GROUP BY T1.""ItemCode"", T1.""WhsCode"") S2 ON S2.""ItemCode"" = T0.""ItemCode"" AND S2.""WhsCode"" = T1.""WhsCode"" #(lf) LEFT JOIN (SELECT T1.""ItemCode"", T1.""FromWhsCod"" AS ""WhsCode"", SUM(T1.""OpenQty"") ""Comprometido""#(lf)             FROM ""VINOSA_PROD"".""OWTQ"" T0   #(lf)                 INNER JOIN ""VINOSA_PROD"".""WTQ1"" T1   ON T1.""DocEntry"" = T0.""DocEntry"" #(lf)             WHERE T1.""LineStatus"" != 'C' #(lf)                 AND T1.""FromWhsCod"" IN ('GDBD0000', 'GDBD2200', 'SLBD0600', 'GDBD1200', 'PVBD1600')#(lf)                 AND T0.""TaxDate"" >= '20231106' #(lf)             GROUP BY T1.""ItemCode"", T1.""FromWhsCod"") S4 ON S4.""ItemCode"" = T0.""ItemCode"" AND S4.""WhsCode"" = T1.""WhsCode"" #(lf)WHERE T1.""WhsCode"" IN ('GDBD0000', 'GDBD2200', 'SLBD0600', 'GDBD1200', 'PVBD1600')#(lf)GROUP BY T0.""ItemCode"", T1.""WhsCode"") #(lf)SELECT#(lf)    ""ItemCode"",#(lf)    SUM(""Comprometido"") AS ""Comprometido"",#(lf)    ""WhsCode""#(lf)FROM ""TotalesComprometidos""#(lf)GROUP BY ""ItemCode"", ""WhsCode""#(lf)", null, [EnableFolding=true])
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

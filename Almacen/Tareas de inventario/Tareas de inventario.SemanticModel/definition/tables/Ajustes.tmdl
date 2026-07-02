@@ -1,0 +1,55 @@
+table Ajustes
+	lineageTag: 9015fb91-1254-4092-a792-dc7f0602bc68
+
+	column 'comentario de tarea'
+		dataType: string
+		lineageTag: a6454a9c-3b1c-4897-9708-e877dcf17c5a
+		summarizeBy: none
+		sourceColumn: comentario de tarea
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'comentario de ajuste'
+		dataType: string
+		lineageTag: 8a59d8d5-8a7c-4d19-ad4a-affb8a8ba296
+		summarizeBy: none
+		sourceColumn: comentario de ajuste
+
+		annotation SummarizationSetBy = Automatic
+
+	column docnum
+		dataType: string
+		lineageTag: c8b3861d-d429-4655-9de8-17261b897e28
+		summarizeBy: none
+		sourceColumn: docnum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'número de tarea' = ```
+			
+			VAR Inicio = SEARCH("#", 'Ajustes'[comentario de tarea], 1, 0) + 1
+			VAR Fin = SEARCH(".", 'Ajustes'[comentario de tarea], Inicio, LEN('Ajustes'[comentario de tarea]))
+			RETURN
+			MID('Ajustes'[comentario de tarea], Inicio, Fin - Inicio)
+			
+			```
+		dataType: int64
+		formatString: 0
+		lineageTag: 1117d822-811e-4252-8cc1-21f7fc659e1a
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ajustes = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.7", "WMS", [Query="SELECT#(lf)    DISTINCT#(lf)    T0.Comment1 AS 'Comentario Tarea',#(lf)    T3.Comment1 AS 'Comentario Ajuste',#(lf)    T3.ERPDocNumber AS DocNum#(lf)FROM Documents T0#(lf)         INNER JOIN RelatedDocuments T2#(lf)                    ON T0.DocumentID = T2.OriginDocumentID#(lf)         INNER JOIN Documents T3#(lf)                    ON T2.DestinationDocumentID = T3.DocumentID#(lf)WHERE T0.TypeID = '7'#(lf)  AND ISNULL(T3.ERPDocNumber, '-1') <> '-1'#(lf)  AND T3.ERPDocNumber <> 'N/A';"]),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"Comentario Ajuste", "comentario de ajuste"}, {"Comentario Tarea", "comentario de tarea"}, {"DocNum", "docnum"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_ResultType = Table
+

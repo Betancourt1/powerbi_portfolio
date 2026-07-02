@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "709468f3660026c6c895",
+  "position": {
+    "x": 473.63979830468594,
+    "y": 357.72984872851441,
+    "z": 5000,
+    "height": 230.63383415787334,
+    "width": 920,
+    "tabOrder": 9000
+  },
+  "visualGroup": {
+    "displayName": "Filtro de Almacenes",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "1f6cf3baa6114b751dc9",
+  "isHidden": true
+}

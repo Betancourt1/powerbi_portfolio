@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "5800686a218610020d35",
+  "position": {
+    "x": 90.195575588263921,
+    "y": 6.8413625036962813,
+    "z": 2000,
+    "height": 208,
+    "width": 816,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Letreros Caps",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 7,
+                      "Percent": -0.25
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "parentGroupName": "b12fe19c4d24a595ee10"
+}

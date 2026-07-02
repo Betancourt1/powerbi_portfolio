@@ -1,0 +1,79 @@
+table 'Compras H'
+	lineageTag: c1668f2b-9c0c-47ac-8f66-50f6a40c7a33
+
+	column DocNum
+		dataType: string
+		lineageTag: ad3ffa44-a227-40c6-9f5b-3b339be7601d
+		summarizeBy: none
+		sourceColumn: DocNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreateDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 240b6171-4064-40e1-ad42-bc21a2b03d98
+		summarizeBy: none
+		sourceColumn: CreateDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ItemCode
+		dataType: string
+		lineageTag: 6bed72bc-f827-4c02-b35a-4a647ab5a0d7
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsCode
+		dataType: string
+		lineageTag: 89aeefde-ba47-48d8-ab2f-40b61febd994
+		summarizeBy: none
+		sourceColumn: WhsCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		formatString: 0
+		lineageTag: 2edeb68f-7ffd-412c-a385-9e3c5288792e
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsCode_ItemCode = 'Compras H'[Traducción.Whs_Hana] & "-" & 'Compras H'[ItemCode]
+		displayFolder: _Columnas calculadas
+		lineageTag: d8456fd9-7170-4d5a-a7d6-ef57f412c65f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Traducción.Whs_Hana'
+		dataType: string
+		lineageTag: 18b17eb4-a2af-47ac-ac8f-fa7eab77f17c
+		summarizeBy: none
+		sourceColumn: Traducción.Whs_Hana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Compras H' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT#(lf)       T0.""DocNum"",#(lf)       CAST(T0.""CreateDate"" AS DATE) AS ""CreateDate"",#(lf)       T1.""ItemCode"",#(lf)       CASE#(lf)           WHEN T1.""WhsCode"" = '104' THEN '010'#(lf)           WHEN RIGHT(T1.""WhsCode"", 1) = '4' THEN LEFT(T1.""WhsCode"", 2) || '0'#(lf)           ELSE T1.""WhsCode""#(lf)           END                     AS ""WhsCode"",#(lf)       T1.""Quantity"" AS ""Quantity""#(lf)FROM raw.""SBO_VAMSA_OPDN"" T0#(lf)         INNER JOIN raw.""SBO_VAMSA_PDN1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)WHERE T0.""CreateDate"" >= '20180101'#(lf)  AND T0.""DocStatus"" = 'C'#(lf)  AND T0.""CANCELED"" = 'N'"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"DocNum", type text}, {"CreateDate", type date}, {"Quantity", Int64.Type}}),
+				    #"Consulta anexada" = Table.Combine({#"Tipo cambiado", ComprasHANA}),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Consulta anexada", {"WhsCode"}, Traducción, {"Code"}, "Traducción", JoinKind.LeftOuter),
+				    #"Se expandió Traducción" = Table.ExpandTableColumn(#"Consultas combinadas", "Traducción", {"Whs_Hana"}, {"Traducción.Whs_Hana"}),
+				    #"Reemplazar valores nulos" = Table.ReplaceValue(#"Se expandió Traducción", each [Traducción.Whs_Hana], each if [Traducción.Whs_Hana] = null then [WhsCode] else [Traducción.Whs_Hana], Replacer.ReplaceValue, {"Traducción.Whs_Hana"})
+				in
+				    #"Reemplazar valores nulos"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

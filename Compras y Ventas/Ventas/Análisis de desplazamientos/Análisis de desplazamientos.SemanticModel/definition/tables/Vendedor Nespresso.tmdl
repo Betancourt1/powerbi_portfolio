@@ -1,0 +1,32 @@
+table 'Vendedor Nespresso'
+	lineageTag: c6900013-deb1-4fec-b494-991f461bcd1d
+
+	column CodVendNespresso
+		dataType: string
+		lineageTag: 2b653528-9291-48c0-bb0d-de80d8ef3c3c
+		summarizeBy: none
+		sourceColumn: CodVendNespresso
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendedorNespresso
+		dataType: string
+		lineageTag: eebb710f-ca39-43fe-a159-076c2e07396f
+		summarizeBy: none
+		sourceColumn: VendedorNespresso
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Vendedor Nespresso' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT T0.""Code"" AS ""CodVendNespresso"", T0.""Name"" AS ""VendedorNespresso""#(lf)	FROM raw.""SBO_VAMSA_@VENDEDORNESPRESSO""  T0"]),
+				    #"Consulta anexada" = Table.Combine({Origen, z_VendedorNespressoHana})
+				in
+				    #"Consulta anexada"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

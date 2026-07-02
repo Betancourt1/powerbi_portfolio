@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "f6b9e01f09c010605a4b",
+  "position": {
+    "x": 768,
+    "y": 0,
+    "z": 2000,
+    "height": 895.99999999999989,
+    "width": 736,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Ranking Derecha",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "13a3d48771928b1c5594"
+}

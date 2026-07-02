@@ -1,0 +1,1962 @@
+table AlmacenesII
+	lineageTag: 7ce98c4a-24e2-4e84-81cd-ea35a9bae5ae
+
+	measure PixieSense_p1 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Sense"
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&rd=" & ROUND(RAND(), 2)
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 71596962-3fa0-47ed-86ff-93969eb5d6fb
+		dataCategory: ImageUrl
+
+	measure PixiePage_p1 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Page"
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: f42d532a-c4f6-4925-be06-4e0c59b83081
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p1_1 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "06a61e7bd940c83a923b;%C3%9Altimo%20Desplazamiento"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Desplazamientos'[MesDesplazamiento])
+			VAR filter_column_name = "%27Desplazamientos%27%5BMesDesplazamiento%5D"
+			VAR min_val = LEFT ( MIN ( 'Desplazamientos'[MesDesplazamiento] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Desplazamientos'[MesDesplazamiento] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 6365e355-5a09-4b1e-97ed-c815161c8693
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p1_2 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "15fa83aee522edf0c8f8;%C3%9Altima%20Transferencia"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Transferencias Recibidas H'[MesDesplazamiento])
+			VAR filter_column_name = "%27Transferencias%20Recibidas%20H%27%5BMesDesplazamiento%5D"
+			VAR min_val = LEFT ( MIN ( 'Transferencias Recibidas H'[MesDesplazamiento] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Transferencias Recibidas H'[MesDesplazamiento] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 050bb82b-655d-43b6-9a4e-20bd447a390a
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p1_3 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "279efd4fb0e7e70e9d2d;Tipo%20de%20Rotaci%C3%B3n%20Global"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[Clasificación_Rotación])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BClasificaci%C3%B3n_Rotaci%C3%B3n%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[Clasificación_Rotación] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[Clasificación_Rotación] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 2a572231-c93e-4e33-a04d-82060bb3c58b
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p1_4 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "385769dec0d88d57f14c;Precio"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[0L-CEDIS])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5B0L-CEDIS%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[0L-CEDIS] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[0L-CEDIS] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 27513931-c9f6-446c-8955-b8ecad66b5e3
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p1_5 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "45e19e1fd1f11542a2e8;Dado%20de%20Baja"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[STATUS])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BSTATUS%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[STATUS] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[STATUS] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 2e958897-6132-4657-b473-711f7e13b013
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p1_6 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "48f5c18f90628c6bf05f;Art%C3%ADculos%20por%20Proveedor"
+			VAR visual_type = "clusteredBarChart"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[Proveedor])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BProveedor%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[Proveedor] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[Proveedor] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: a8f129e3-69c4-4185-bf74-73e00cfa39e3
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p1_7 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "4f93b178f4d053f003fb;Detalle%20de%20Rotaciones%20por%20Art%C3%ADculo"
+			VAR visual_type = "tableEx"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[ItemCode])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BItemCode%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[ItemCode] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[ItemCode] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: f130b4da-7e78-4186-9bc9-dc742f1360ed
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p1_8 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "4f93b178f4d053f003fb;Detalle%20de%20Rotaciones%20por%20Art%C3%ADculo"
+			VAR visual_type = "tableEx"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[ItemName])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BItemName%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[ItemName] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[ItemName] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 639c3fd9-83bb-4ad7-aafb-84be2b0b09c0
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p1_9 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "4f93b178f4d053f003fb;Detalle%20de%20Rotaciones%20por%20Art%C3%ADculo"
+			VAR visual_type = "tableEx"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[Proveedor])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BProveedor%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[Proveedor] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[Proveedor] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 7ecbe867-2fac-41b8-b4e8-33773b495f75
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p1_10 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "6f18a3f5886ef4b87ff4;Descripci%C3%B3n%20de%20Proveedor"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[Proveedor])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BProveedor%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[Proveedor] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[Proveedor] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 87bbf18c-d7d6-43bd-978b-3827ffdce8d9
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p1_11 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "754d636d196276cbae8e;Categor%C3%ADa"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[CATEGORIA])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BCATEGORIA%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[CATEGORIA] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[CATEGORIA] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: f80dd057-a476-43c6-80ca-5a29dc1c4ac7
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p1_12 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "7fcb8541ed0a06de44ad;Existencia%20Promedio%20vs%20Desplazamientos"
+			VAR visual_type = "lineChart"
+			VAR filter_count_distinct = DISTINCTCOUNT('Calendar'[Date])
+			VAR filter_column_name = "%27Calendar%27%5BDate%5D"
+			VAR min_val = LEFT ( MIN ( 'Calendar'[Date] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Calendar'[Date] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: dbbf138a-eb88-40eb-9631-611009ca7a28
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p1_13 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "868060afbc62ed713b54;Tipo%20de%20Venta%20Global"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[Clasificación venta])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BClasificaci%C3%B3n%20venta%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[Clasificación venta] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[Clasificación venta] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: ac3e9b8e-42cb-4c9c-aa83-409f4f6b3786
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p1_14 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "96f28145ceee96e69009;Descripci%C3%B3n%20de%20Art%C3%ADculo"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[ItemName])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BItemName%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[ItemName] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[ItemName] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 880701e3-15bc-4747-ba38-8d876107759b
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p1_15 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "e20bc6e1656c45997919;%C3%9Altima%20Compra"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Compras H'[CreateDate])
+			VAR filter_column_name = "%27Compras%20H%27%5BCreateDate%5D"
+			VAR min_val = LEFT ( MIN ( 'Compras H'[CreateDate] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Compras H'[CreateDate] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 4e3de0b0-890f-4fcd-8ba1-cb1e61980261
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p1_16 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "f8c04a2f3f16dda4c638;C%C3%B3digo%20de%20Art%C3%ADculo"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[ItemCode])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BItemCode%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[ItemCode] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[ItemCode] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 79d9d16d-b610-42c9-a561-3141a2e2dc78
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p1_17 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "fba55253282bb858ab96;Cantidad%20de%20Piezas%20contra%20Cantidad%20de%20SKU%27%27s"
+			VAR visual_type = "lineStackedColumnComboChart"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[Clasificación_Rotación])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BClasificaci%C3%B3n_Rotaci%C3%B3n%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[Clasificación_Rotación] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[Clasificación_Rotación] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: d49c6bae-a04d-47f7-b6bb-a7e5cde40aaa
+		dataCategory: ImageUrl
+
+	measure PixieSense_p2 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Sense"
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&rd=" & ROUND(RAND(), 2)
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: ce9f25d0-b32b-4594-8f29-946f2cbdf030
+		dataCategory: ImageUrl
+
+	measure PixiePage_p2 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Page"
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 374d8efc-2280-445d-b882-ab7daac3a7c3
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p2_1 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "010adc6e68f89f3eaacd;Cantidad%20de%20Piezas%20contra%20Cantidad%20de%20SKU%27%27s"
+			VAR visual_type = "lineStackedColumnComboChart"
+			VAR filter_count_distinct = DISTINCTCOUNT('Combinaciones'[Clasificación_Rotación])
+			VAR filter_column_name = "%27Combinaciones%27%5BClasificaci%C3%B3n_Rotaci%C3%B3n%5D"
+			VAR min_val = LEFT ( MIN ( 'Combinaciones'[Clasificación_Rotación] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Combinaciones'[Clasificación_Rotación] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: c5b9b7d9-e017-44e2-8617-9871afec68cf
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_2 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "11fc8494a778ca9314ec;Tipo%20de%20Rotaci%C3%B3n%20Global"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[Clasificación_Rotación])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BClasificaci%C3%B3n_Rotaci%C3%B3n%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[Clasificación_Rotación] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[Clasificación_Rotación] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: b59d85f5-c9e0-40fd-883f-d52728be4fb3
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_3 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "1d331d7118db95112df7;Almac%C3%A9n%20Seleccionado"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('AlmacenesII'[WhsName])
+			VAR filter_column_name = "%27AlmacenesII%27%5BWhsName%5D"
+			VAR min_val = LEFT ( MIN ( 'AlmacenesII'[WhsName] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'AlmacenesII'[WhsName] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 82368bac-904d-4299-9e5d-4cf59e4967c7
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_4 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "38beedfab1002fd0d0e9;Categor%C3%ADa"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[CATEGORIA])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BCATEGORIA%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[CATEGORIA] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[CATEGORIA] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: e1c91a1a-84e8-429f-9085-c5caa0ace969
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p2_5 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "5e30f8b7cc32800b0739;Existencia%20por%20Zona"
+			VAR visual_type = "clusteredBarChart"
+			VAR filter_count_distinct = DISTINCTCOUNT('StockIntralog'[Description])
+			VAR filter_column_name = "%27StockIntralog%27%5BDescription%5D"
+			VAR min_val = LEFT ( MIN ( 'StockIntralog'[Description] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'StockIntralog'[Description] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: b79cde1b-b68a-4bfb-9228-4528c551421b
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_6 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "5f10b9137298a1a1605c;Frecuencia%20de%20Recolecci%C3%B3n"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Combinaciones'[Clasificación_ABC])
+			VAR filter_column_name = "%27Combinaciones%27%5BClasificaci%C3%B3n_ABC%5D"
+			VAR min_val = LEFT ( MIN ( 'Combinaciones'[Clasificación_ABC] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Combinaciones'[Clasificación_ABC] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 7390ca53-c741-4eb0-b54c-c4ab758abe2e
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_7 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "5f5ee409d3963081b535;Tipo%20de%20Recolecci%C3%B3n"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Combinaciones'[Clasificación_ABC])
+			VAR filter_column_name = "%27Combinaciones%27%5BClasificaci%C3%B3n_ABC%5D"
+			VAR min_val = LEFT ( MIN ( 'Combinaciones'[Clasificación_ABC] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Combinaciones'[Clasificación_ABC] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 7e63aa6d-a329-4707-a05c-333c32a54ec2
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_8 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "614f695c4c697e0714b6;C%C3%B3digo"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[CardCode])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BCardCode%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[CardCode] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[CardCode] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: a31f7b52-603b-4a04-b1a7-f7e6ec1fe175
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_10 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "7109da996f89d1b21e82;Dado%20de%20Baja"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[STATUS])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BSTATUS%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[STATUS] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[STATUS] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 480a9ad3-0f14-4951-847d-d78f1829a3d4
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p2_11 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "755e12770d6ce4cb66cc;Existencia%20por%20Ubicaci%C3%B3n"
+			VAR visual_type = "clusteredBarChart"
+			VAR filter_count_distinct = DISTINCTCOUNT('StockIntralog'[Code])
+			VAR filter_column_name = "%27StockIntralog%27%5BCode%5D"
+			VAR min_val = LEFT ( MIN ( 'StockIntralog'[Code] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'StockIntralog'[Code] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 2ce3c0a2-be76-4a0d-9470-79052bb03bff
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_12 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "82ea6c90bf48f6c185e3;Descripci%C3%B3n%20de%20Proveedor"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[Proveedor])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BProveedor%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[Proveedor] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[Proveedor] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 6cd06926-c176-4a4f-ac5f-71b24591f130
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p2_13 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "82f22f478b31dfb65bce;Detalle%20de%20Rotaciones%20por%20Art%C3%ADculo"
+			VAR visual_type = "tableEx"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[ItemCode])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BItemCode%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[ItemCode] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[ItemCode] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 1d7d38a4-f7dd-4166-9092-19979d7549b9
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p2_14 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "82f22f478b31dfb65bce;Detalle%20de%20Rotaciones%20por%20Art%C3%ADculo"
+			VAR visual_type = "tableEx"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[ItemName])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BItemName%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[ItemName] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[ItemName] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 9e16e8d7-6c40-4a1f-a6c9-c3e5bdf74814
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p2_15 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "82f22f478b31dfb65bce;Detalle%20de%20Rotaciones%20por%20Art%C3%ADculo"
+			VAR visual_type = "tableEx"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[Proveedor])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BProveedor%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[Proveedor] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[Proveedor] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: d2f0f04f-fe2e-4fde-8849-a8ed403210a8
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_16 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "842b85e9705a03e790aa;Tipo%20de%20Rotaci%C3%B3n%20Local"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Combinaciones'[Clasificación_Rotación])
+			VAR filter_column_name = "%27Combinaciones%27%5BClasificaci%C3%B3n_Rotaci%C3%B3n%5D"
+			VAR min_val = LEFT ( MIN ( 'Combinaciones'[Clasificación_Rotación] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Combinaciones'[Clasificación_Rotación] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: afe08d65-f843-4d2a-a128-24ca4bbe090f
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_17 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "9fea0ce4f86490f9057c;%C3%9Altima%20Compra"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Compras H'[CreateDate])
+			VAR filter_column_name = "%27Compras%20H%27%5BCreateDate%5D"
+			VAR min_val = LEFT ( MIN ( 'Compras H'[CreateDate] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Compras H'[CreateDate] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: ac0650c4-7cbb-4c74-b303-97483873a82b
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_18 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "ab6c97275db833c9c31a;Descripci%C3%B3n%20de%20Art%C3%ADculo"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[ItemName])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BItemName%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[ItemName] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[ItemName] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 24892360-c905-495a-aee4-1f700e960ac3
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_20 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "bbd2cad28bd7732c4783;Precio"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[0L-CEDIS])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5B0L-CEDIS%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[0L-CEDIS] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[0L-CEDIS] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 6bcd22eb-415f-411a-b6d9-6cf3f456bf9d
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_21 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "c19da8e24809df2e9aa9;%C3%9Altimo%20Desplazamiento"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Desplazamientos'[MesDesplazamiento])
+			VAR filter_column_name = "%27Desplazamientos%27%5BMesDesplazamiento%5D"
+			VAR min_val = LEFT ( MIN ( 'Desplazamientos'[MesDesplazamiento] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Desplazamientos'[MesDesplazamiento] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 3354b63b-43cc-4d6f-a40c-d7a971c34512
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_22 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "cc40f8b0ef7b78566159;C%C3%B3digo%20de%20Art%C3%ADculo"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[ItemCode])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BItemCode%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[ItemCode] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[ItemCode] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 62db0ff3-ead8-4b56-a7ac-eba6f32c10b5
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p2_23 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "d05ea122b0acb21cd3f5;Art%C3%ADculos%20por%20Proveedor"
+			VAR visual_type = "clusteredBarChart"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[Proveedor])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BProveedor%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[Proveedor] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[Proveedor] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 083dbfb1-ec70-4ab3-8e6a-84fb95810aa2
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_24 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "dbed84be7ba6e4edbd3b;Tipo%20de%20Venta"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Combinaciones'[Clasificación_ABC en ventas])
+			VAR filter_column_name = "%27Combinaciones%27%5BClasificaci%C3%B3n_ABC%20en%20ventas%5D"
+			VAR min_val = LEFT ( MIN ( 'Combinaciones'[Clasificación_ABC en ventas] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Combinaciones'[Clasificación_ABC en ventas] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: f3a2b0d8-4cbc-43c6-836f-9a381732d4c0
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p2_25 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "de13aba46bef665bc549;Existencia%20Promedio%20vs%20Desplazamientos"
+			VAR visual_type = "lineChart"
+			VAR filter_count_distinct = DISTINCTCOUNT('Calendar'[Date])
+			VAR filter_column_name = "%27Calendar%27%5BDate%5D"
+			VAR min_val = LEFT ( MIN ( 'Calendar'[Date] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Calendar'[Date] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 94b8da89-d25e-4dca-9804-a987e0483e25
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p2_26 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "df30b20558f77d93fc97;Recolecciones%20por%20Mes"
+			VAR visual_type = "lineChart"
+			VAR filter_count_distinct = DISTINCTCOUNT('Calendar'[Date])
+			VAR filter_column_name = "%27Calendar%27%5BDate%5D"
+			VAR min_val = LEFT ( MIN ( 'Calendar'[Date] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Calendar'[Date] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: cb059b32-a23f-4957-b947-e58cc5db150c
+		dataCategory: ImageUrl
+
+	measure PixieVizClick_p2_27 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "e14a69f17763676d4f8c;Cantidad%20de%20Piezas%20contra%20Cantidad%20de%20SKU%27%27s"
+			VAR visual_type = "lineStackedColumnComboChart"
+			VAR filter_count_distinct = DISTINCTCOUNT('Combinaciones'[Clasificación_ABC])
+			VAR filter_column_name = "%27Combinaciones%27%5BClasificaci%C3%B3n_ABC%5D"
+			VAR min_val = LEFT ( MIN ( 'Combinaciones'[Clasificación_ABC] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Combinaciones'[Clasificación_ABC] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=VizClick"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 7487add8-44bb-4ef7-98f7-53113ffa4899
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_28 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "f1c6ccf6698b013e15a7;Grupo"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Artículos'[ItmsGrpNam])
+			VAR filter_column_name = "%27Art%C3%ADculos%27%5BItmsGrpNam%5D"
+			VAR min_val = LEFT ( MIN ( 'Artículos'[ItmsGrpNam] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Artículos'[ItmsGrpNam] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 6c401c84-05f9-4d3f-a3d9-256fdde32d76
+		dataCategory: ImageUrl
+
+	measure PixieSlicer_p2_29 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "f2fd44263fe7c92f58e3;%C3%9Altima%20Transferencia"
+			VAR visual_type = "slicer"
+			VAR filter_count_distinct = DISTINCTCOUNT('Transferencias Recibidas H'[MesDesplazamiento])
+			VAR filter_column_name = "%27Transferencias%20Recibidas%20H%27%5BMesDesplazamiento%5D"
+			VAR min_val = LEFT ( MIN ( 'Transferencias Recibidas H'[MesDesplazamiento] ), 20 )
+			VAR max_val = LEFT ( MAX ( 'Transferencias Recibidas H'[MesDesplazamiento] ), 20 )
+			VAR filter_values = IF( min_val = max_val, min_val, min_val & " - " & max_val )
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Slicer"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&k=" & license_key
+			& "&u=" & user
+			& "&fd=" & filter_count_distinct
+			& "&fc=" & filter_column_name
+			& IF ( ISBLANK ( filter_count_distinct ), "", "&fv=" & filter_values  )
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: e28fe603-ea0f-460c-86d6-f7488d7c60a0
+		dataCategory: ImageUrl
+
+	measure PixieBookmark_Historial =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "7dd6094002301c1ff205"
+			VAR visual_type = "bookmarkNavigator"
+			VAR bookmark_name = "Historial"
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Bookmark"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&b=" & bookmark_name
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 19439d03-fd84-47b3-85a0-4809f1f9874e
+		dataCategory: ImageUrl
+
+	measure PixieBookmark_Rotación =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "7dd6094002301c1ff205"
+			VAR visual_type = "bookmarkNavigator"
+			VAR bookmark_name = "Rotaci%C3%B3n"
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Bookmark"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&b=" & bookmark_name
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: e7b30d19-4833-4c45-8de4-c6a79247e59f
+		dataCategory: ImageUrl
+
+	measure PixieBookmark_Recolección =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "7dd6094002301c1ff205"
+			VAR visual_type = "bookmarkNavigator"
+			VAR bookmark_name = "Recolecci%C3%B3n"
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Bookmark"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&b=" & bookmark_name
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 43f835cf-b576-4b38-aaa1-b244eb54c829
+		dataCategory: ImageUrl
+
+	measure PixieBookmark_Existencia =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "7dd6094002301c1ff205"
+			VAR visual_type = "bookmarkNavigator"
+			VAR bookmark_name = "Existencia"
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Bookmark"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&b=" & bookmark_name
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: ca65621c-b521-4a7b-8515-b0db2af9716a
+		dataCategory: ImageUrl
+
+	measure PixieBookmark_Historial_1 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "bd99a7dd1ea0dbb744e6"
+			VAR visual_type = "bookmarkNavigator"
+			VAR bookmark_name = "Historial"
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Bookmark"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&b=" & bookmark_name
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 3c607456-c9ba-438c-8985-08b2e3987efd
+		dataCategory: ImageUrl
+
+	measure PixieBookmark_Rotación_1 =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "bd99a7dd1ea0dbb744e6"
+			VAR visual_type = "bookmarkNavigator"
+			VAR bookmark_name = "Rotaci%C3%B3n"
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Bookmark"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&b=" & bookmark_name
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: ff3a3d50-3c54-4266-8da3-7006252bea41
+		dataCategory: ImageUrl
+
+	measure PixieBookmark_FiltrosApagados =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "e68198b11688c20f7e4a"
+			VAR visual_type = "image"
+			VAR bookmark_name = "FiltrosApagados"
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Bookmark"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&b=" & bookmark_name
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: c007d93e-68ee-40b7-8b74-2bf6053e0284
+		dataCategory: ImageUrl
+
+	measure PixieBookmark_FiltrosPrendidos =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20General"
+			VAR page_index = 1
+			VAR visual_display_name = "1ce382742108b0a021ca"
+			VAR visual_type = "image"
+			VAR bookmark_name = "FiltrosPrendidos"
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Bookmark"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&b=" & bookmark_name
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 02ee143f-96f8-433c-8e3e-3adc4d91a22e
+		dataCategory: ImageUrl
+
+	measure PixieBookmark_OcultarFiltros =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "38e72b7aa24346aa9363"
+			VAR visual_type = "image"
+			VAR bookmark_name = "OcultarFiltros"
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Bookmark"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&b=" & bookmark_name
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 6ae95aa0-6343-42c1-bb3d-e28ba6dac959
+		dataCategory: ImageUrl
+
+	measure PixieBookmark_MostrarFiltros =
+			VAR project = "BI%20Reports"
+			VAR license_key = "25452480-4f80-4f85-8272-ba9f2e01cd88"
+			VAR user = USERPRINCIPALNAME()
+			VAR report = "Rotaci%C3%B3n%20de%20Art%C3%ADculos"
+			VAR page = "Rotaci%C3%B3n%20Local"
+			VAR page_index = 2
+			VAR visual_display_name = "0a306630e9e625efb0f3"
+			VAR visual_type = "shape"
+			VAR bookmark_name = "MostrarFiltros"
+			VAR result =
+			"https://prod-157.westus.logic.azure.com:443/workflows/136a2ca31c75452d9fba39ac27487b8a/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pM-NwRFqQ_oksYwbzERCMzODJc5EV6evAGlIsP_Fd44"
+			& "&a=" & project
+			& "&r=" & report
+			& "&p=" & page
+			& "&pi=" & page_index
+			& "&e=Bookmark"
+			& "&d=" & visual_display_name
+			& "&t=" & visual_type
+			& "&b=" & bookmark_name
+			& "&k=" & license_key
+			& "&u=" & user
+			RETURN
+			result
+		isHidden
+		displayFolder: {BI Pixie}
+		lineageTag: 133eb12b-c66c-4192-8d79-83bb5a10c360
+		dataCategory: ImageUrl
+
+	column WhsCode
+		dataType: string
+		lineageTag: efc1fd81-b36e-4446-8cd2-2c250234e67e
+		summarizeBy: none
+		sourceColumn: WhsCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column U_WhsCode_F
+		dataType: string
+		lineageTag: 9877bafc-c90f-4bde-85ff-8e150d88672a
+		summarizeBy: none
+		sourceColumn: U_WhsCode_F
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsName
+		dataType: string
+		lineageTag: da3c6046-de4e-460e-a8da-6c33da244c2c
+		summarizeBy: none
+		sourceColumn: WhsName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AlmacenesII = m
+		mode: import
+		source =
+				let
+				    AlmacenesII = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT T0.""WhsCode"", T1.""U_WhsCode_F"", T0.""WhsName"", T0.""Street"", T0.""City"", T0.""Country""#(lf)FROM ""VINOSA_PROD"".""OWHS"" T0#(lf)INNER JOIN ""VINOSA_PROD"".""@RELACION_ALMACENES"" T1#(lf)    ON T0.""WhsCode"" = T1.""Code""", null, [EnableFolding=true]),
+				    #"Columnas quitadas" = Table.RemoveColumns(AlmacenesII,{"City", "Country", "Street"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,103 @@
+relationship e7304bed-d5f1-4605-b7b6-0e139fa7ca67
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Desplazamientos.FechaContable
+	toColumn: LocalDateTable_322192af-fbe0-4d58-a57d-0c4c9d906a1e.Date
+
+relationship d7d20431-e7dd-4806-93bb-05aa0f84ff3a
+	fromColumn: Desplazamientos.CardCode
+	toColumn: Clientes.CardCode
+
+relationship c375b620-6038-4842-be79-41f80844ef4c
+	fromColumn: Desplazamientos.WhsCode
+	toColumn: Almacenes.'Código de almacén hijo'
+
+relationship 60326b3c-d48f-43c0-a88f-e47c51e8a01b
+	fromColumn: Desplazamientos.ItemCode
+	toColumn: Artículos.ItemCode
+
+relationship 57b580bd-e21d-40f1-8de0-24b6541e5172
+	crossFilteringBehavior: bothDirections
+	fromColumn: Artículos.U_CATEGORIA
+	toColumn: Categoría.U_CATEGORIA
+
+relationship 0e00cb6e-0f17-4270-bdcc-f8c6355b74e9
+	crossFilteringBehavior: bothDirections
+	fromColumn: Artículos.CardCode
+	toColumn: Proveedor.CodigoProveedor
+
+relationship 9bff7455-b51e-4aaf-9384-af160512a4b6
+	fromColumn: Clientes.CodVendNespresso
+	toColumn: 'Vendedor Nespresso'.CodVendNespresso
+
+relationship 90a135f3-ed42-46a5-8ea1-3602707a69c0
+	crossFilteringBehavior: bothDirections
+	fromColumn: Desplazamientos.Series
+	toColumn: Series.Series
+
+relationship 0cf811df-8ab2-4e22-8925-70289dce7256
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'z_Productos Prioridad'.CODSAP
+	toColumn: Artículos.ItemCode
+
+relationship a1d72773-31fb-4da5-ab2f-7c294582c086
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Artículos.ItemCode
+	toColumn: z_ItemsPE.'COD SAP TEXTO'
+
+relationship AutoDetected_1d7aaf23-74c7-405a-a482-03ba9fab1872
+	fromColumn: Existencias.WhsCode
+	toColumn: Almacenes.'Código de almacén hijo'
+
+relationship AutoDetected_0193a8ad-7eb2-41b4-9c29-31279b68a5aa
+	fromColumn: Existencias.ItemCode
+	toColumn: Artículos.ItemCode
+
+relationship 756a66f6-718a-dffb-9e85-fc6e0e5096e2
+	fromColumn: z_Lista.ItemCode
+	toColumn: Artículos.ItemCode
+
+relationship 66206d39-babb-4eb3-b4e1-cc51786a0fe6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: z_Lista.Inicio
+	toColumn: LocalDateTable_43029259-dae9-4e25-888a-de3ef2178759.Date
+
+relationship bd647f18-1672-4e6a-945b-fc0d1f19c24d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: z_Lista.Fin
+	toColumn: LocalDateTable_3a8cb760-45fe-4033-8206-ad7f1ee3fa06.Date
+
+relationship b7061641-295a-4bdb-adf4-68db0c9184b0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: z_TablaComisionesPorDia.Fecha
+	toColumn: LocalDateTable_91fb80c3-80e4-4416-bd1d-d9938c5d2543.Date
+
+relationship 7890aa6a-f9ea-0300-a112-7e9d623d3c7c
+	crossFilteringBehavior: bothDirections
+	fromColumn: Desplazamientos.'ItemCode - Fecha'
+	toColumn: z_TablaComisionesPorDia.'ItemCode - Fecha'
+
+relationship 6bb1dba6-175a-44a3-bd17-df61f4438132
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Artículos.CreateDate
+	toColumn: LocalDateTable_a002a6b0-b7d9-442f-bf07-07250b3d8047.Date
+
+relationship a554c5bf-90fd-455c-a113-f68e287f0081
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'y_Tabla Calendario'.Date
+	toColumn: LocalDateTable_a5804274-1d68-4670-a102-e6e5a95c9e2e.Date
+
+relationship 88b66b2f-4c54-4a3a-8606-137a2db42ac1
+	fromColumn: Desplazamientos.FechaDesplazamiento
+	toColumn: 'y_Tabla Calendario'.Date
+
+relationship 8839250f-25b3-adf6-cd73-11463442d315
+	fromColumn: Clientes.SlpCode
+	toColumn: Vendedor.SlpCode
+
+relationship 5de0c706-93cc-4da9-92db-71fbbe9d685c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Desplazamientos.MesDesplazamiento
+	toColumn: LocalDateTable_3de1df8b-d5fc-46a4-a2b2-8e1a61100909.Date
+

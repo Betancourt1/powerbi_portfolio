@@ -1,0 +1,52 @@
+table 'y_Parámetro de Matriz Personalizable'
+	lineageTag: f9c4258c-c075-49b6-9a65-ec6f48ad5e75
+
+	column Parámetro
+		lineageTag: 92d983f4-4d90-484d-a749-ca444977078c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parámetro Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Parámetro Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro Campos'
+		isHidden
+		lineageTag: 9447803d-4ca7-48be-b01f-8282f6b5ba2d
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parámetro Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 3575d8de-6cdc-4f14-9678-647e7241ff23
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'y_Parámetro de Matriz Personalizable' = calculated
+		mode: import
+		source =
+				{
+				    ("Almacén", NAMEOF('Almacenes'[NombreDefinitivoAlmacenes]), 0),
+				    ("Categoría", NAMEOF('Categoría'[Categoria]), 1),
+				    ("Canal", NAMEOF('Clientes'[Canal de Venta]), 2),
+				    ("Vendedor", NAMEOF('Vendedor'[Vendedor]), 3),
+				    ("Mes", NAMEOF('y_Tabla Calendario'[Date].[Mes]), 4),
+				    ("Año", NAMEOF('y_Tabla Calendario'[Date].[Año]), 5)
+				}
+
+	annotation PBI_Id = d4b0eec4ef634cdc936d4c447d847d7b
+

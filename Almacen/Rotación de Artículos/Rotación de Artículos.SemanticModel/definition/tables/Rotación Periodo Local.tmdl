@@ -1,0 +1,70 @@
+table 'Rotación Periodo Local'
+	lineageTag: bf1c26f6-9cd9-47b5-8efb-6c546fe6695d
+
+	column WhsCodePlusItemCode
+		lineageTag: d7ce3e21-b4a5-43f0-be7f-6e0fc8c68385
+		summarizeBy: none
+		sourceColumn: [WhsCodePlusItemCode]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodo
+		lineageTag: 6701d4e2-8156-459f-b056-f7fa5c22d5a9
+		summarizeBy: none
+		sourceColumn: [Periodo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clasificación
+		lineageTag: 53a1a89b-2d71-4471-b94c-b6e68b2e1173
+		summarizeBy: none
+		sourceColumn: [Clasificación]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rotación
+		formatString: 0.00
+		lineageTag: d693de97-951d-4a29-95e3-6f87ffa0f603
+		summarizeBy: sum
+		sourceColumn: [Rotación]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Rotación Periodo Local' = calculated
+		mode: import
+		source =
+				UNION (
+				    SELECTCOLUMNS (
+				        Combinaciones,
+				        "WhsCodePlusItemCode", Combinaciones[WhsCodePlusItemCode],
+				        "Periodo", "Trimestral",
+				        "Clasificación", Combinaciones[Clasificación Rotación Trimestral],
+				        "Rotación", Combinaciones[Rotación Trimestral]
+				    ),
+				    SELECTCOLUMNS (
+				        Combinaciones,
+				        "WhsCodePlusItemCode", Combinaciones[WhsCodePlusItemCode],
+				        "Periodo", "Semestral",
+				        "Clasificación", Combinaciones[Clasificación Rotación Semestral],
+				        "Rotación", Combinaciones[Rotación Semestral]
+				    ),
+				    SELECTCOLUMNS (
+				        Combinaciones,
+				        "WhsCodePlusItemCode", Combinaciones[WhsCodePlusItemCode],
+				        "Periodo", "Anual",
+				        "Clasificación", Combinaciones[Clasificación Rotación Anual],
+				        "Rotación", Combinaciones[Rotación Anual]
+				    ),
+				    SELECTCOLUMNS (
+				        Combinaciones,
+				        "WhsCodePlusItemCode", Combinaciones[WhsCodePlusItemCode],
+				        "Periodo", "Bianual",
+				        "Clasificación", Combinaciones[Clasificación Rotación Bianual],
+				        "Rotación", Combinaciones[Rotación Bianual]
+				    )
+				)
+
+	annotation PBI_Id = ee14bda971f46ff147a4fbbb7394babe
+

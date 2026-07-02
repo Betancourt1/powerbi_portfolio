@@ -1,0 +1,172 @@
+table 'y_Tabla Calendario'
+	lineageTag: a910851b-8105-479e-ada8-4c6ed577824a
+
+	column Date
+		formatString: dd/mm/yyyy
+		lineageTag: 2afa4f31-fbdc-4452-8c3e-351ba5b8cacd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variación
+			isDefault
+			relationship: a554c5bf-90fd-455c-a113-f68e287f0081
+			defaultHierarchy: LocalDateTable_a5804274-1d68-4670-a102-e6e5a95c9e2e.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Año
+		formatString: 0
+		lineageTag: e8b74923-f0db-498f-bc84-e85ccb44f232
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes Numérico'
+		formatString: 0
+		lineageTag: b9dca90b-6029-4950-acd8-1694639db720
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mes Numérico]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		lineageTag: 7d0c4016-19e7-405b-a502-d8caac993a8f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Día
+		formatString: 0
+		lineageTag: fdbaf749-cf4c-4022-aa59-7e59c46ea810
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Día]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana del Año'
+		formatString: 0
+		lineageTag: e8c3f58c-0447-4a9f-a0c6-bafe5ad16a1b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Semana del Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Día de la Semana'
+		formatString: 0
+		lineageTag: c0c4d821-9c52-4e9c-8d79-66b023e90bbf
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Día de la Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Día Nombre'
+		lineageTag: 825d0005-eecd-4f1f-b768-55c931e90220
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Día Nombre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número de Semana'
+		formatString: 0
+		lineageTag: 001a1797-c1fa-4087-b2b7-9a70edc75c7a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Número de Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descripción Semana'
+		lineageTag: 78c4e99c-8864-4188-9790-4da2ee9ba7ef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Descripción Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesActual = ```
+			IF(
+			            AND(
+			                YEAR([Date]) = YEAR(TODAY()), 
+			                MONTH([Date]) = MONTH(TODAY())
+			            ),
+			            "Mes en Curso",
+			            FORMAT('y_Tabla Calendario'[Mes Numérico], "0") & " " & FORMAT([Date], "MMMM")
+			        )
+			```
+		lineageTag: fba05703-0af7-429d-84a7-e6c0fa6820d4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes y Año'
+		lineageTag: 084cadc2-a32e-4f18-be8d-ccfbc464ec9c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes y Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre-Año = ```
+			'y_Tabla Calendario'[Año] & " " &  "Trim." & 'y_Tabla Calendario'[Trimestre] 
+			```
+		dataType: string
+		lineageTag: 1500f8f2-26df-4be6-831c-23c8e48640b7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre = QUARTER('y_Tabla Calendario'[Date])
+		dataType: int64
+		lineageTag: c4a6f676-72b6-4f7d-842f-64575dac2e8d
+
+	column 'Orden Trimestre-Año' = 'y_Tabla Calendario'[Año] * 10 + 'y_Tabla Calendario'[Trimestre]
+		dataType: int64
+		lineageTag: eccd7751-aa58-44bc-b6e2-3bf1e98bd52d
+
+	hierarchy 'Mes Jerarquía'
+		lineageTag: a4a5b532-b885-46ae-8d0d-f68613b0bdb5
+
+		level Mes
+			lineageTag: 6a6ba9e4-7a25-4f78-98e9-47fd7fa839d2
+			column: Mes
+
+	partition 'y_Tabla Calendario' = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2020,1,1), TODAY()), 
+				    "Año", YEAR([Date]),
+				    "Mes Numérico", MONTH([Date]),
+				    "Mes", FORMAT([Date], "MMMM"),
+				    "Mes y Año", FORMAT([Date], "MMMM") & "-" & YEAR([Date]),
+				    "Día", DAY([Date]),
+				    "Semana del Año", WEEKNUM([Date]),
+				    "Número de Semana", WEEKNUM([Date], 1),
+				    "Día de la Semana", WEEKDAY([Date]),
+				    "Día Nombre", CONCATENATE(FORMAT(WEEKDAY([Date]), "0") & " ", FORMAT([Date], "DDDD")),
+				    "Descripción Semana", 
+				        VAR CurrentWeek = WEEKNUM(TODAY(), 1)
+				        VAR CurrentYear = YEAR(TODAY())
+				        VAR WeekDiff = (CurrentYear - YEAR([Date])) * 52 + CurrentWeek - WEEKNUM([Date], 1)
+				        RETURN 
+				            IF(WeekDiff = 0, "Semana En Curso",
+				            IF(WeekDiff = 1, "Semana Anterior",
+				            "Hace " & WeekDiff & " Semanas"))
+				)
+				```
+
+	annotation PBI_Id = 2c5f0e2afdfc494f96dc29ba22854fc7
+

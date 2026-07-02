@@ -1,0 +1,95 @@
+table 'Existencias Hoy'
+	lineageTag: 23695ff9-4b60-45cd-af16-315d954c4539
+
+	measure Existencia = IF(ISBLANK(SUM('Existencias Hoy'[Existencias])), 0, SUM('Existencias Hoy'[Existencias]))
+		formatString: 0
+		displayFolder: _Medidas
+		lineageTag: 06bbb727-9d0d-4d46-a1b2-f2c91b037452
+
+	column 'COD SAP'
+		dataType: string
+		lineageTag: 691d133d-88ba-4aac-95ae-748f244e589e
+		summarizeBy: none
+		sourceColumn: COD SAP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Existencias
+		dataType: int64
+		formatString: 0
+		lineageTag: 9eaaf74e-b369-466b-af92-be0b81391365
+		summarizeBy: sum
+		sourceColumn: Existencias
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b5377984-ef57-4d8b-abcf-a66ac48fb4a4
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variación
+			isDefault
+			relationship: 8e3b934f-2759-4c7d-a1f2-245956ff68b1
+			defaultHierarchy: LocalDateTable_a55addcf-bcba-4842-bff7-c6860c859805.'Jerarquía de fechas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WhsCodePlusItemCode_ExistenciasToday = CONCATENATE('Existencias Hoy'[WhsCode], CONCATENATE("-",'Existencias Hoy'[COD SAP]))
+		isHidden
+		displayFolder: Columnas calculadas
+		lineageTag: 3a6acf60-a8b0-47ca-aadf-db66fcb37942
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsCode
+		dataType: string
+		lineageTag: dcf73a9b-6ed0-489a-9912-1ecff2f14a06
+		summarizeBy: none
+		sourceColumn: WhsCode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Existencias Hoy-668c00ea-f500-403f-8de0-b536b071dc5c' = m
+		mode: import
+		source =
+				let
+				    Origen = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT
+				    ""ItemCode"" AS ""COD SAP"",
+				    ""OnHand"" AS ""Existencias"",
+				    ""WhsCode"" AS ""WhsCode"",
+				    CURRENT_DATE AS ""Fecha""
+				FROM
+				    ""VINOSA_PROD"".""OITW""
+				WHERE
+				    ""WhsCode"" LIKE '__BD____' OR
+				    ""WhsCode"" LIKE '__TD____' OR
+				    ""WhsCode"" LIKE '__XC____' OR
+				    ""WhsCode"" LIKE '__TR____' OR
+				    ""WhsCode"" LIKE '__MM00__' OR
+				    ""WhsCode"" LIKE '__EX____'", null, [EnableFolding=true]),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(Origen,{{"Fecha", type date}})
+				in
+				    #"Tipo cambiado1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Exception
+

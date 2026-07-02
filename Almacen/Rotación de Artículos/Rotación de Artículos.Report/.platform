@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Rotación de Artículos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e5216d3e-7302-4684-8a2f-ca19e569729e"
+  }
+}

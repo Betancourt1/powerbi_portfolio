@@ -1,0 +1,9 @@
+role Nespresso
+	modelPermission: read
+
+	tablePermission Proveedor = [NombreProveedor] == "NESPRESSO MEXICO SA DE CV"
+
+	tablePermission 'y_Tabla Calendario' = [Año] >= 2023
+
+	annotation PBI_Id = 21a929d2d43e49bbb11fdc2833fadf6f
+

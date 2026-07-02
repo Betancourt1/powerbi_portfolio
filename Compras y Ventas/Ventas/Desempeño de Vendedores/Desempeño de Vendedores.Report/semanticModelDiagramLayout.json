@@ -1,0 +1,295 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 351,
+        "y": 66
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1419.3753351785749,
+            "y": 562.36297523792041
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "2b959315-ec13-4407-815e-8b3262be6dd1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 752.02623506622569,
+            "y": 668.45179016267878
+          },
+          "nodeIndex": "Almacenes",
+          "nodeLineageTag": "cff69ded-0842-4b90-909e-d311ddffc925",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 340.34940941198704,
+            "y": 668.632205673995
+          },
+          "nodeIndex": "Artículos",
+          "nodeLineageTag": "41d4143c-2f36-4fc9-a17d-0ed931977c95",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 281.88073536945751,
+            "y": 1246.7259504758406
+          },
+          "nodeIndex": "Categoría",
+          "nodeLineageTag": "3bb2d20b-46dd-4703-9651-ebfcbcd95059",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 950.03888655187347,
+            "y": 314.52636954505351
+          },
+          "nodeIndex": "Clientes",
+          "nodeLineageTag": "48413024-5431-4249-b5d2-e1596d69689b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 564.22973117615629,
+            "y": 314.72042041394138
+          },
+          "nodeIndex": "Desplazamientos",
+          "nodeLineageTag": "cff3873d-c594-4544-a3c9-3677092a4a15",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 567.73477794385735,
+            "y": 1021.5143756341835
+          },
+          "nodeIndex": "Existencias",
+          "nodeLineageTag": "8f47edce-1ee2-455e-a609-704808f086b5",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852.72244318355092,
+            "y": 1233.7406559973069
+          },
+          "nodeIndex": "Proveedor",
+          "nodeLineageTag": "95d8a535-bf8a-4e5a-a310-fa4329614596",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 445.37781364335842,
+            "y": -50
+          },
+          "nodeIndex": "Series",
+          "nodeLineageTag": "3e58c3ea-8fda-44be-83ec-50422fd565ec",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1130.7211583684211,
+            "y": 109.52845577880726
+          },
+          "nodeIndex": "Vendedor",
+          "nodeLineageTag": "0e66c243-3893-406b-953f-6753a346d032",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1185.3753351785749,
+            "y": 665.52233308323412
+          },
+          "nodeIndex": "Vendedor Nespresso",
+          "nodeLineageTag": "c6900013-deb1-4fec-b494-991f461bcd1d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1703.3753351785749,
+            "y": 636.36297523792041
+          },
+          "nodeIndex": "y_Parámetro",
+          "nodeLineageTag": "2e641092-1eac-409c-9d12-ce5e97810bbc",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1987.3753351785749,
+            "y": 636.36297523792041
+          },
+          "nodeIndex": "y_Parámetro de Matriz Personalizable",
+          "nodeLineageTag": "f9c4258c-c075-49b6-9a65-ec6f48ad5e75",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2271.3753351785749,
+            "y": 612.36297523792041
+          },
+          "nodeIndex": "y_Parámetro de Tabla Personalizable",
+          "nodeLineageTag": "27a966d1-c129-4833-b577-6b1fdb027399",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 735.64472703885144,
+            "y": -38.995805046990426
+          },
+          "nodeIndex": "y_Tabla Calendario",
+          "nodeLineageTag": "a910851b-8105-479e-ada8-4c6ed577824a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2555.3753351785749,
+            "y": 624.36297523792041
+          },
+          "nodeIndex": "y_Tipo de Crecimiento",
+          "nodeLineageTag": "e28c0940-5aee-4797-9c51-a52fcae875bf",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2839.3753351785749,
+            "y": 612.36297523792041
+          },
+          "nodeIndex": "y_Tipo de Total",
+          "nodeLineageTag": "702a3d22-375c-413a-81fd-c540cc94eec4",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.04352436359909,
+            "y": 592.02607215528815
+          },
+          "nodeIndex": "z_ItemsPE",
+          "nodeLineageTag": "a101d7fe-76b4-4c4b-acdb-d843d175f96d",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 769.50082785416816
+          },
+          "nodeIndex": "z_Lista",
+          "nodeLineageTag": "8683022c-a33e-449a-9e90-03d89c14ff79",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 93.474944704984409,
+            "y": 1021.4803202867672
+          },
+          "nodeIndex": "z_Productos Prioridad",
+          "nodeLineageTag": "61493386-9955-4569-ac29-234ad4b5b8f0",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 273.92736045493689,
+            "y": 203.30443953585018
+          },
+          "nodeIndex": "z_TablaComisionesPorDia",
+          "nodeLineageTag": "56f7fc65-aad0-4599-b12f-e48b529464d6",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

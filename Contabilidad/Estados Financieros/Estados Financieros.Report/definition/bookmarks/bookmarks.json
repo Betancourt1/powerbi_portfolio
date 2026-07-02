@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "13930bc8068ac3c083ce",
+      "displayName": "Navegador",
+      "children": [
+        "530cbf7bf5a6fb2c923c",
+        "a1191bd923b9d05b1b1d",
+        "1db81c211cb0266a5eab",
+        "965a4a713cec3e7d920e",
+        "444cf91f7f49f2dfe923",
+        "5755939f81557eb6f4c2"
+      ]
+    }
+  ]
+}

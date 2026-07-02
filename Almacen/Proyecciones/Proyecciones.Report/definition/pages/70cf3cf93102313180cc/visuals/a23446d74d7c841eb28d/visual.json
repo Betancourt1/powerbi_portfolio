@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "a23446d74d7c841eb28d",
+  "position": {
+    "x": 16,
+    "y": 16,
+    "z": 2000,
+    "height": 111.99999999999999,
+    "width": 1120,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Elementos superiores",
+    "groupMode": "ScaleMode"
+  }
+}

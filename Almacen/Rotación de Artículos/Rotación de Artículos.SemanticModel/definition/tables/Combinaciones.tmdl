@@ -1,0 +1,679 @@
+table Combinaciones
+	lineageTag: 5e0a33bd-54af-4f51-b88a-3b0e9de8a0d7
+
+	measure 'Rotación Seleccionada Local' = ```
+			
+			VAR Periodo = SELECTEDVALUE ( 'Rotación Periodo Local'[Periodo], "Anual" )
+			RETURN
+			    SWITCH (
+			        Periodo,
+			        "Trimestral", SUM ( Combinaciones[Rotación Trimestral] ),
+			        "Semestral", SUM ( Combinaciones[Rotación Semestral] ),
+			        "Bianual", SUM ( Combinaciones[Rotación Bianual] ),
+			        SUM ( Combinaciones[Rotación Anual] )
+			    )
+			
+			```
+		formatString: 0.00
+		displayFolder: _Medidas
+		lineageTag: 69da423b-543d-4591-857f-48ae78c7225c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Clasificación Rotación Seleccionada Local' = ```
+			
+			VAR Periodo = SELECTEDVALUE ( 'Rotación Periodo Local'[Periodo], "Anual" )
+			RETURN
+			    SWITCH (
+			        Periodo,
+			        "Trimestral", SELECTEDVALUE ( Combinaciones[Clasificación Rotación Trimestral] ),
+			        "Semestral", SELECTEDVALUE ( Combinaciones[Clasificación Rotación Semestral] ),
+			        "Bianual", SELECTEDVALUE ( Combinaciones[Clasificación Rotación Bianual] ),
+			        SELECTEDVALUE ( Combinaciones[Clasificación Rotación Anual] )
+			    )
+			
+			```
+		displayFolder: _Medidas
+		lineageTag: 3b5f5f74-0183-4754-af41-daa08e5f96d6
+
+	measure 'Filtro Rotación Local' = ```
+			
+			VAR CategoriaItem = [Clasificación Rotación Seleccionada Local]
+			VAR CategoriasSeleccionadas = VALUES ( 'Rotación Periodo Local'[Clasificación] )
+			RETURN
+			    IF (
+			        NOT ISFILTERED ( 'Rotación Periodo Local'[Clasificación] )
+			            || CONTAINS (
+			                CategoriasSeleccionadas,
+			                'Rotación Periodo Local'[Clasificación], CategoriaItem
+			            ),
+			        1,
+			        0
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: _Medidas
+		lineageTag: 65f4702a-204b-4ef4-a9ca-bdf841d179d7
+
+	measure 'Piezas Rotación Local' = ```
+			
+			VAR Periodo = SELECTEDVALUE ( 'Rotación Periodo Local'[Periodo], "Anual" )
+			VAR CategoriasSeleccionadas = VALUES ( 'Rotación Periodo Local'[Clasificación] )
+			RETURN
+			    SUMX (
+			        FILTER (
+			            VALUES ( Combinaciones[WhsCodePlusItemCode] ),
+			            VAR CategoriaItem =
+			                SWITCH (
+			                    Periodo,
+			                    "Trimestral", CALCULATE ( SELECTEDVALUE ( Combinaciones[Clasificación Rotación Trimestral] ) ),
+			                    "Semestral", CALCULATE ( SELECTEDVALUE ( Combinaciones[Clasificación Rotación Semestral] ) ),
+			                    "Bianual", CALCULATE ( SELECTEDVALUE ( Combinaciones[Clasificación Rotación Bianual] ) ),
+			                    CALCULATE ( SELECTEDVALUE ( Combinaciones[Clasificación Rotación Anual] ) )
+			                )
+			            RETURN
+			                NOT ISFILTERED ( 'Rotación Periodo Local'[Clasificación] )
+			                    || CONTAINS (
+			                        CategoriasSeleccionadas,
+			                        'Rotación Periodo Local'[Clasificación], CategoriaItem
+			                    )
+			        ),
+			        CALCULATE ( 'Existencias Hoy'[Existencia] )
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: _Medidas
+		lineageTag: 10f978a9-27ca-4984-93de-4b5e28c43ca7
+
+	measure 'SKU Rotación Local' = ```
+			
+			VAR Periodo = SELECTEDVALUE ( 'Rotación Periodo Local'[Periodo], "Anual" )
+			VAR CategoriasSeleccionadas = VALUES ( 'Rotación Periodo Local'[Clasificación] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( Combinaciones[WhsCodePlusItemCode] ),
+			            VAR CategoriaItem =
+			                SWITCH (
+			                    Periodo,
+			                    "Trimestral", CALCULATE ( SELECTEDVALUE ( Combinaciones[Clasificación Rotación Trimestral] ) ),
+			                    "Semestral", CALCULATE ( SELECTEDVALUE ( Combinaciones[Clasificación Rotación Semestral] ) ),
+			                    "Bianual", CALCULATE ( SELECTEDVALUE ( Combinaciones[Clasificación Rotación Bianual] ) ),
+			                    CALCULATE ( SELECTEDVALUE ( Combinaciones[Clasificación Rotación Anual] ) )
+			                )
+			            RETURN
+			                NOT ISFILTERED ( 'Rotación Periodo Local'[Clasificación] )
+			                    || CONTAINS (
+			                        CategoriasSeleccionadas,
+			                        'Rotación Periodo Local'[Clasificación], CategoriaItem
+			                    )
+			        )
+			    )
+			
+			```
+		formatString: 0
+		displayFolder: _Medidas
+		lineageTag: c8c8d40a-ae74-411f-b519-662ad2592018
+
+	column 'COD SAP'
+		lineageTag: 353d5890-6dd9-47c3-abbd-8a382ae2e2ca
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: HistorialExistencias[COD SAP]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rotacion_Whs_Item =
+			IF(CALCULATE(
+			    IF(
+			        ISBLANK('HistorialExistencias'[Rotación_]),
+			        0,
+			        'HistorialExistencias'[Rotación_]
+			    ),
+			    DATESINPERIOD(
+			        'Calendar'[Date],
+			        LASTDATE('Calendar'[Date]),
+			        -12,
+			        MONTH
+			    )
+			) > 0, CALCULATE(
+			    IF(
+			        ISBLANK('HistorialExistencias'[Rotación_]),
+			        0,
+			        'HistorialExistencias'[Rotación_]
+			    ),
+			    DATESINPERIOD(
+			        'Calendar'[Date],
+			        LASTDATE('Calendar'[Date]),
+			        -12,
+			        MONTH
+			    )
+			), 0)
+		formatString: 0.00
+		lineageTag: de0f3b68-b582-43fa-81b2-f4bc76ab4a8a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clasificación_Rotación = ```
+			
+			/* Clasifica cada SKU según su rotación dentro de su almacén (Traducción.Whs_Hana)
+			     – Ignora ceros para el cálculo de percentiles
+			     – Si el grupo tiene menos de 3 observaciones ≠ 0, se marca como “Grupo Muy Pequeño”
+			*/
+			VAR Grupo =
+			    CALCULATETABLE (
+			        FILTER ( Combinaciones, Combinaciones[Rotacion_Whs_Item] <> 0 ),
+			        ALLEXCEPT ( Combinaciones, Combinaciones[Traducción.Whs_Hana] )
+			    )
+			
+			VAR N = COUNTROWS ( Grupo )      -- tamaño del grupo
+			
+			/* Cuartiles exclusivos – solo cuando hay datos suficientes (N ≥ 3) */
+			VAR Q1 =
+			    IF (
+			        N >= 3,
+			        PERCENTILEX.EXC ( Grupo, Combinaciones[Rotacion_Whs_Item], 0.25 ),
+			        BLANK ()
+			    )
+			VAR Q3 =
+			    IF (
+			        N >= 3,
+			        PERCENTILEX.EXC ( Grupo, Combinaciones[Rotacion_Whs_Item], 0.75 ),
+			        BLANK ()
+			    )
+			
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        N < 3,                                  "Grupo Muy Pequeño",
+			        Combinaciones[Rotacion_Whs_Item] = 0,   "Sin Rotación",
+			        Combinaciones[Rotacion_Whs_Item] <= Q1, "Baja",
+			        Combinaciones[Rotacion_Whs_Item] >= Q3, "Alta",
+			        "Media"
+			    )
+			
+			```
+		lineageTag: 40ebab49-d666-4715-ad7a-a0682b96f6a5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recolectado = Desplazamientos[Recolecciones_Año_Atras_Medida]
+		formatString: 0
+		lineageTag: e9383551-8435-4efb-a040-7e1e00d652cc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clasificación_ABC = ```
+			
+			VAR AlmacenActual = Combinaciones[Traducción.Whs_Hana]
+			
+			VAR TablaSinCero =
+			    FILTER(
+			        Combinaciones,
+			        Combinaciones[Recolectado] <> 0 && Combinaciones[Traducción.Whs_Hana] = AlmacenActual
+			    )
+			
+			VAR TotalRecolectado =
+			    SUMX(
+			        TablaSinCero,
+			        Combinaciones[Recolectado]
+			    )
+			
+			VAR TablaConPorcentajes =
+			    ADDCOLUMNS(
+			        TablaSinCero,
+			        "Porcentaje",
+			        Combinaciones[Recolectado] / TotalRecolectado
+			    )
+			
+			VAR TablaOrdenada =
+			    ADDCOLUMNS(
+			        TablaConPorcentajes,
+			        "Ranking",
+			        RANKX(
+			            TablaConPorcentajes,
+			            [Porcentaje],
+			            ,
+			            DESC,
+			            DENSE
+			        )
+			    )
+			
+			VAR TablaConAcumulado =
+			    ADDCOLUMNS(
+			        TablaOrdenada,
+			        "Acumulado",
+			        SUMX(
+			            FILTER(
+			                TablaOrdenada,
+			                [Ranking] <= EARLIER([Ranking])
+			            ),
+			            [Porcentaje]
+			        )
+			    )
+			
+			VAR ClasificacionFrecuente =
+			    FILTER(
+			        TablaConAcumulado,
+			        [Acumulado] <= 0.80
+			    )
+			
+			VAR ClasificacionModerado =
+			    FILTER(
+			        TablaConAcumulado,
+			        [Acumulado] > 0.80 && [Acumulado] <= 0.96
+			    )
+			
+			VAR ClasificacionInfrecuente =
+			    FILTER(
+			        TablaConAcumulado,
+			        [Acumulado] > 0.96
+			    )
+			
+			RETURN
+			    IF(
+			        Combinaciones[Recolectado] = 0, "No recolectado",
+			        IF(
+			            COUNTROWS(
+			                FILTER(ClasificacionFrecuente, Combinaciones[Traducción.Whs_Hana] = AlmacenActual && Combinaciones[Recolectado] = EARLIER(Combinaciones[Recolectado]))
+			            ) > 0, "Frecuente",
+			            IF(
+			                COUNTROWS(
+			                    FILTER(ClasificacionModerado, Combinaciones[Traducción.Whs_Hana] = AlmacenActual && Combinaciones[Recolectado] = EARLIER(Combinaciones[Recolectado]))
+			                ) > 0, "Moderado",
+			                "Infrecuente"
+			            )
+			        )
+			    )
+			
+			```
+		lineageTag: 9732271e-7df3-4a5a-98f4-b98e6d08718d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsName = RELATED(AlmacenesII[WhsName])
+		lineageTag: 9cd6fb9f-8f0e-4f1d-9213-752f2dc36892
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsCodePlusItemCode = CONCATENATE('Combinaciones'[Traducción.Whs_Hana], CONCATENATE("-", 'Combinaciones'[COD SAP]))
+		isHidden
+		lineageTag: 56a9d951-56de-443e-8fee-dd5dd9af652c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Precio Venta' = IF(MID(Combinaciones[Traducción.Whs_Hana], 3, 2) = "TD", RELATED('Artículos'[LISTA TIENDAS]), RELATED('Artículos'[0L-CEDIS]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e315c8c4-9845-43b5-a262-80c9b3567b0e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventarioPrecio = 'Existencias Hoy'[Existencia]*Combinaciones[Precio Venta]
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: eb7b1481-2144-4c12-8512-7c3d95841a87
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-MX"}
+
+	column 'Traducción.Whs_Hana'
+		lineageTag: 7cda99fd-d08d-4178-8e35-230fc0db4edc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: HistorialExistencias[Traducción.Whs_Hana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Percentil10 = ```
+			
+			    CALCULATE(
+			        PERCENTILE.EXC(Combinaciones[Rotacion_Whs_Item], 0.33),
+			        ALLEXCEPT(Combinaciones, Combinaciones[Traducción.Whs_Hana])
+			    )
+			```
+		lineageTag: acd48961-9e2a-455a-b5b4-0f384a404711
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'VAR Percentil90' = ```
+			
+			    CALCULATE(
+			        PERCENTILE.EXC(Combinaciones[Rotacion_Whs_Item], 0.66),
+			        ALLEXCEPT(Combinaciones, Combinaciones[Traducción.Whs_Hana]))
+			```
+		lineageTag: b12eb022-638d-4e25-bd9b-fc5e426dfde4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Vendido = [Ventas_Año_Atras_Medida]
+		formatString: 0
+		lineageTag: 06150c8a-657f-481b-9afc-1564e902e5f5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clasificación_ABC en ventas' = ```
+			
+			VAR AlmacenActual = Combinaciones[Traducción.Whs_Hana]
+			
+			VAR TablaSinCero =
+			    FILTER(
+			        Combinaciones,
+			        Combinaciones[Vendido] <> 0 && Combinaciones[Traducción.Whs_Hana] = AlmacenActual
+			    )
+			
+			VAR TotalVendido =
+			    SUMX(
+			        TablaSinCero,
+			        Combinaciones[Vendido]
+			    )
+			
+			VAR TablaConPorcentajes =
+			    ADDCOLUMNS(
+			        TablaSinCero,
+			        "Porcentaje",
+			        Combinaciones[Vendido] / TotalVendido
+			    )
+			
+			VAR TablaOrdenada =
+			    ADDCOLUMNS(
+			        TablaConPorcentajes,
+			        "Ranking",
+			        RANKX(
+			            TablaConPorcentajes,
+			            [Porcentaje],
+			            ,
+			            DESC,
+			            DENSE
+			        )
+			    )
+			
+			VAR TablaConAcumulado =
+			    ADDCOLUMNS(
+			        TablaOrdenada,
+			        "Acumulado",
+			        SUMX(
+			            FILTER(
+			                TablaOrdenada,
+			                [Ranking] <= EARLIER([Ranking])
+			            ),
+			            [Porcentaje]
+			        )
+			    )
+			
+			VAR ClasificacionFrecuente =
+			    FILTER(
+			        TablaConAcumulado,
+			        [Acumulado] <= 0.80
+			    )
+			
+			VAR ClasificacionModerado =
+			    FILTER(
+			        TablaConAcumulado,
+			        [Acumulado] > 0.80 && [Acumulado] <= 0.96
+			    )
+			
+			VAR ClasificacionInfrecuente =
+			    FILTER(
+			        TablaConAcumulado,
+			        [Acumulado] > 0.96
+			    )
+			
+			RETURN
+			    IF(
+			        Combinaciones[Vendido] = 0, "No vendido",
+			        IF(
+			            COUNTROWS(
+			                FILTER(ClasificacionFrecuente, Combinaciones[Traducción.Whs_Hana] = AlmacenActual && Combinaciones[Vendido] = EARLIER(Combinaciones[Vendido]))
+			            ) > 0, "Alto",
+			            IF(
+			                COUNTROWS(
+			                    FILTER(ClasificacionModerado, Combinaciones[Traducción.Whs_Hana] = AlmacenActual && Combinaciones[Vendido] = EARLIER(Combinaciones[Vendido]))
+			                ) > 0, "Moderado",
+			                "Bajo"
+			            )
+			        )
+			    )
+			
+			```
+		lineageTag: 234fbbd7-d261-43e4-ab19-940e2838819b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rotación Trimestral' = ```
+			
+			VAR RotacionPeriodo =
+			    CALCULATE (
+			        IF (
+			            ISBLANK ( 'HistorialExistencias'[Rotación_] ),
+			            0,
+			            'HistorialExistencias'[Rotación_]
+			        ),
+			        DATESINPERIOD (
+			            'Calendar'[Date],
+			            LASTDATE ( 'Calendar'[Date] ),
+			            -3,
+			            MONTH
+			        )
+			    )
+			RETURN
+			    IF ( RotacionPeriodo > 0, RotacionPeriodo, 0 )
+			
+			```
+		formatString: 0.00
+		lineageTag: f92ea5ab-e7ef-49ce-a1c1-a5a4dc0e03bb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Rotación Semestral' = ```
+			
+			VAR RotacionPeriodo =
+			    CALCULATE (
+			        IF (
+			            ISBLANK ( 'HistorialExistencias'[Rotación_] ),
+			            0,
+			            'HistorialExistencias'[Rotación_]
+			        ),
+			        DATESINPERIOD (
+			            'Calendar'[Date],
+			            LASTDATE ( 'Calendar'[Date] ),
+			            -6,
+			            MONTH
+			        )
+			    )
+			RETURN
+			    IF ( RotacionPeriodo > 0, RotacionPeriodo, 0 )
+			
+			```
+		formatString: 0.00
+		lineageTag: 9d08b53c-3fd3-4021-80bc-a1cf37549575
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Rotación Anual' = Combinaciones[Rotacion_Whs_Item]
+		formatString: 0.00
+		lineageTag: 7800974b-2b0d-4c96-bb6d-5773dc72a0e6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Rotación Bianual' = ```
+			
+			VAR RotacionPeriodo =
+			    CALCULATE (
+			        IF (
+			            ISBLANK ( 'HistorialExistencias'[Rotación_] ),
+			            0,
+			            'HistorialExistencias'[Rotación_]
+			        ),
+			        DATESINPERIOD (
+			            'Calendar'[Date],
+			            LASTDATE ( 'Calendar'[Date] ),
+			            -24,
+			            MONTH
+			        )
+			    )
+			RETURN
+			    IF ( RotacionPeriodo > 0, RotacionPeriodo, 0 )
+			
+			```
+		formatString: 0.00
+		lineageTag: b0e499df-0abe-4685-a15a-318b1c01b730
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Clasificación Rotación Trimestral' = ```
+			
+			VAR Grupo =
+			    CALCULATETABLE (
+			        FILTER ( Combinaciones, Combinaciones[Rotación Trimestral] <> 0 ),
+			        ALLEXCEPT ( Combinaciones, Combinaciones[Traducción.Whs_Hana] )
+			    )
+			VAR N = COUNTROWS ( Grupo )
+			VAR Q1 =
+			    IF (
+			        N >= 3,
+			        PERCENTILEX.EXC ( Grupo, Combinaciones[Rotación Trimestral], 0.25 ),
+			        BLANK ()
+			    )
+			VAR Q3 =
+			    IF (
+			        N >= 3,
+			        PERCENTILEX.EXC ( Grupo, Combinaciones[Rotación Trimestral], 0.75 ),
+			        BLANK ()
+			    )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        N < 3, "Grupo Muy Pequeño",
+			        Combinaciones[Rotación Trimestral] = 0, "Sin Rotación",
+			        Combinaciones[Rotación Trimestral] <= Q1, "Baja",
+			        Combinaciones[Rotación Trimestral] >= Q3, "Alta",
+			        "Media"
+			    )
+			
+			```
+		lineageTag: 35f4d069-b289-41a5-bfde-4d9dc9b17954
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clasificación Rotación Semestral' = ```
+			
+			VAR Grupo =
+			    CALCULATETABLE (
+			        FILTER ( Combinaciones, Combinaciones[Rotación Semestral] <> 0 ),
+			        ALLEXCEPT ( Combinaciones, Combinaciones[Traducción.Whs_Hana] )
+			    )
+			VAR N = COUNTROWS ( Grupo )
+			VAR Q1 =
+			    IF (
+			        N >= 3,
+			        PERCENTILEX.EXC ( Grupo, Combinaciones[Rotación Semestral], 0.25 ),
+			        BLANK ()
+			    )
+			VAR Q3 =
+			    IF (
+			        N >= 3,
+			        PERCENTILEX.EXC ( Grupo, Combinaciones[Rotación Semestral], 0.75 ),
+			        BLANK ()
+			    )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        N < 3, "Grupo Muy Pequeño",
+			        Combinaciones[Rotación Semestral] = 0, "Sin Rotación",
+			        Combinaciones[Rotación Semestral] <= Q1, "Baja",
+			        Combinaciones[Rotación Semestral] >= Q3, "Alta",
+			        "Media"
+			    )
+			
+			```
+		lineageTag: 3530582e-a8dd-4b7d-912d-6a99ddda9a14
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clasificación Rotación Anual' = Combinaciones[Clasificación_Rotación]
+		lineageTag: 399ee1ad-04f7-4fa8-a64f-206f73f95c2e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clasificación Rotación Bianual' = ```
+			
+			VAR Grupo =
+			    CALCULATETABLE (
+			        FILTER ( Combinaciones, Combinaciones[Rotación Bianual] <> 0 ),
+			        ALLEXCEPT ( Combinaciones, Combinaciones[Traducción.Whs_Hana] )
+			    )
+			VAR N = COUNTROWS ( Grupo )
+			VAR Q1 =
+			    IF (
+			        N >= 3,
+			        PERCENTILEX.EXC ( Grupo, Combinaciones[Rotación Bianual], 0.25 ),
+			        BLANK ()
+			    )
+			VAR Q3 =
+			    IF (
+			        N >= 3,
+			        PERCENTILEX.EXC ( Grupo, Combinaciones[Rotación Bianual], 0.75 ),
+			        BLANK ()
+			    )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        N < 3, "Grupo Muy Pequeño",
+			        Combinaciones[Rotación Bianual] = 0, "Sin Rotación",
+			        Combinaciones[Rotación Bianual] <= Q1, "Baja",
+			        Combinaciones[Rotación Bianual] >= Q3, "Alta",
+			        "Media"
+			    )
+			
+			```
+		lineageTag: 345174cf-87ce-4133-a0b5-aac45e887b0b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Combinaciones = calculated
+		mode: import
+		source = ```
+				SUMMARIZE(
+				    HistorialExistencias,
+				    [COD SAP],
+				    [Traducción.Whs_Hana]
+				)
+				
+				```
+
+	annotation PBI_Id = 68ac3870da1c4f5c982714173bd54541
+

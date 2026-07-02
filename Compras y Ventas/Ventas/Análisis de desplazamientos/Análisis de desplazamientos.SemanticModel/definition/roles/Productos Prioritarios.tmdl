@@ -1,0 +1,9 @@
+role 'Productos Prioritarios'
+	modelPermission: read
+
+	tablePermission Artículos = [Artículo Prioritario Nespresso] == "Prioritario"
+
+	tablePermission 'y_Tabla Calendario' = [Año] >= 2023
+
+	annotation PBI_Id = e3c7280a31eb43088f327656e46c1c2a
+

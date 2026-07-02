@@ -1,0 +1,22 @@
+table 'Días de inventario'
+	lineageTag: e3a95461-3d5b-43b9-99d0-0992ce9cf398
+
+	column 'Días de inventario'
+		formatString: 0
+		lineageTag: f2eedf47-cc2f-4eae-bdef-46d8024b369d
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Días de inventario' = calculated
+		mode: import
+		source = GENERATESERIES(1, 365, 1)
+
+	annotation PBI_Id = 1ecf37905abb43c9856bbe4736130bd4
+

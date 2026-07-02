@@ -1,0 +1,34 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-MX
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Desplazamientos HANA","Desplazamientos_SQL","Almacenes","Artículos","Almacenes sql","_Combinaciones","AlmacenesSAPB1","Pendiente","Comprometido","Condiciones","Forecasts"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","TMDL-Extension"]
+
+ref table DateTableTemplate_e4d7c1c6-a5ac-4cb5-b86d-246bff458aa3
+ref table Desplazamientos_SQL
+ref table Calendario
+ref table LocalDateTable_72d51c6d-de5a-4df0-bc9c-72d17445b15f
+ref table Almacenes
+ref table Artículos
+ref table _Combinaciones
+ref table AlmacenesSAPB1
+ref table 'Días de inventario'
+ref table Pendiente
+ref table Comprometido
+ref table Condiciones
+ref table Forecasts
+ref table LocalDateTable_cd8dbcb1-1334-4e27-baf0-ceb0e24d3bba
+ref table _medidas
+ref table 'Meses de Proyeccion'
+ref table LocalDateTable_8c962df8-11cc-4ec3-93a5-71a2181d3739
+
+ref cultureInfo es-ES
+

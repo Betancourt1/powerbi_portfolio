@@ -1,0 +1,7 @@
+role 'Acceso Completo'
+	modelPermission: read
+
+	tablePermission Almacenes = TRUE()
+
+	annotation PBI_Id = e8e20a215a034d8a847a4f0050300ab2
+

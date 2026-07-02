@@ -1,0 +1,55 @@
+table 'y_Tipo de Crecimiento'
+	lineageTag: e28c0940-5aee-4797-9c51-a52fcae875bf
+
+	column Parámetro
+		lineageTag: ad930fe5-9da5-4b07-8916-7e0229229d21
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parámetro Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Parámetro Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro Campos'
+		isHidden
+		lineageTag: 50300082-1e6c-4b5a-ab6a-8a0047d58f46
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parámetro Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 35aaacce-14a2-4b47-a45a-3b87beaf3fb6
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Crecimiento'
+		lineageTag: a1918088-506b-4a2e-b7b8-e6eb1be544ee
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'y_Tipo de Crecimiento' = calculated
+		mode: import
+		source =
+				{
+				    ("Diferencia", NAMEOF('_Measures'[Diferencia]), 0, "Diferencia"),
+				    ("Crecimiento SwitchTdT", NAMEOF('_Measures'[Crecimiento SwitchTdT]), 1, "Porcentaje")
+				}
+
+	annotation PBI_Id = f3ba9bb792de4f20b8a0bcd1759ce153
+

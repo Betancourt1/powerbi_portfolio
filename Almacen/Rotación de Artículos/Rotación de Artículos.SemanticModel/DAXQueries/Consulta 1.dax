@@ -1,0 +1,70 @@
+// Más información sobre las consultas DAX en https://aka.ms/dax-queries
+
+// Esta es una consulta DAX de ejemplo del modelo; haga clic en "Ejecutar".
+// Pruebe otras consultas DAX haciendo clic con el botón derecho en una tabla, columna o medida en el panel de datos y eligiendo una de "Consultas rápidas".
+Clasificación_ABC = 
+VAR TablaSinCero = 
+    FILTER(
+        Combinaciones,
+        Combinaciones[Recolectado] <> 0
+    )
+
+VAR TotalRecolectado = 
+    SUMX(
+        TablaSinCero,
+        Combinaciones[Recolectado]
+    )
+
+VAR TablaConPorcentajes = 
+    ADDCOLUMNS(
+        TablaSinCero,
+        "Porcentaje",
+        Combinaciones[Recolectado] / TotalRecolectado
+    )
+
+VAR TablaConAcumulado = 
+    ADDCOLUMNS(
+        TablaConPorcentajes,
+        "Acumulado",
+        SUMX(
+            FILTER(
+                TablaConPorcentajes,
+                Combinaciones[Recolectado] >= EARLIER(Combinaciones[Recolectado])
+            ),
+            [Porcentaje]
+        )
+    )
+
+VAR Frecuente = 
+    CALCULATETABLE(
+        TablaConAcumulado,
+        TablaConAcumulado[Acumulado] <= 0.80
+    )
+
+VAR Moderado = 
+    CALCULATETABLE(
+        TablaConAcumulado,
+        TablaConAcumulado[Acumulado] > 0.80 && TablaConAcumulado[Acumulado] <= 0.96
+    )
+
+VAR Infrecuente = 
+    CALCULATETABLE(
+        TablaConAcumulado,
+        TablaConAcumulado[Acumulado] > 0.96
+    )
+
+RETURN 
+    IF(
+        Combinaciones[Recolectado] = 0, "No recolectado", 
+        IF(
+            COUNTROWS(
+                FILTER(Frecuente, Combinaciones[Traducción.Whs_Hana] = EARLIER(Combinaciones[Traducción.Whs_Hana]))
+            ) > 0, "Frecuente",
+            IF(
+                COUNTROWS(
+                    FILTER(Moderado, Combinaciones[Traducción.Whs_Hana] = EARLIER(Combinaciones[Traducción.Whs_Hana]))
+                ) > 0, "Moderado",
+                "Infrecuente"
+            )
+        )
+    )

@@ -1,0 +1,42 @@
+table AlmacenesSAPB1
+	isHidden
+	lineageTag: 8ab1ecf5-1096-48ed-a787-eca09a81d2c4
+
+	column Code
+		dataType: string
+		isHidden
+		lineageTag: 5ad9c13b-e0b7-4e62-b54c-e66979ce839a
+		summarizeBy: none
+		sourceColumn: Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column U_Whs_Hana
+		dataType: string
+		isHidden
+		lineageTag: 235c55f3-fc9e-427b-9601-d86e80fe3ef7
+		summarizeBy: none
+		sourceColumn: U_Whs_Hana
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AlmacenesSAPB1 = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT * FROM raw.""SBO_VAMSA_@RELACION_ALMACENES"""]),
+
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Name", "U_Almacen_Relacionado", "U_Tipo_Almacen", "U_Almacen_Ventas", "U_WhsCode_F", "U_Tipo_Conta"})
+				in
+				    #"Columnas quitadas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

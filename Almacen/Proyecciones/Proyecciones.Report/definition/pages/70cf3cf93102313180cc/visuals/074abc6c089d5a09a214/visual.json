@@ -1,0 +1,749 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "074abc6c089d5a09a214",
+  "position": {
+    "x": 0,
+    "y": 416,
+    "z": 1000,
+    "height": 512,
+    "width": 1472,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Artículos"
+                    }
+                  },
+                  "Property": "ItemCode"
+                }
+              },
+              "queryRef": "Artículos.ItemCode",
+              "nativeQueryRef": "Código de artículo",
+              "displayName": "Código de artículo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Artículos"
+                    }
+                  },
+                  "Property": "ItemName"
+                }
+              },
+              "queryRef": "Artículos.ItemName",
+              "nativeQueryRef": "Descripción de artículo",
+              "displayName": "Descripción de artículo"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Combinaciones"
+                        }
+                      },
+                      "Property": "Existencias por caja"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Existencia.Existencias por caja)",
+              "nativeQueryRef": "Cajas",
+              "displayName": "Cajas"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Combinaciones"
+                        }
+                      },
+                      "Property": "Existencia en piezas"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Existencia.Existencia en piezas)",
+              "nativeQueryRef": "Piezas",
+              "displayName": "Piezas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_medidas"
+                    }
+                  },
+                  "Property": "Promedio de venta diaria proyectada"
+                }
+              },
+              "queryRef": "Existencia.Promedio de venta diaria",
+              "nativeQueryRef": "Venta diaria proyectada",
+              "displayName": "Venta diaria proyectada"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_medidas"
+                    }
+                  },
+                  "Property": "Días de inventario estimados"
+                }
+              },
+              "queryRef": "Existencia.Días de inventario estimados",
+              "nativeQueryRef": "Días de inventario estimados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_medidas"
+                    }
+                  },
+                  "Property": "Porcentaje de stock"
+                }
+              },
+              "queryRef": "Existencia.Porcentaje de stock",
+              "nativeQueryRef": "Porcentaje de stock"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_medidas"
+                    }
+                  },
+                  "Property": "Faltante por comprar"
+                }
+              },
+              "queryRef": "_medidas.Faltante por comprar",
+              "nativeQueryRef": "Faltante por comprar"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_medidas"
+                    }
+                  },
+                  "Property": "Comprometido medida"
+                }
+              },
+              "queryRef": "_Combinaciones.Comprometido medida",
+              "nativeQueryRef": "Comprometido",
+              "displayName": "Comprometido"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_medidas"
+                    }
+                  },
+                  "Property": "Pendiente por recibir"
+                }
+              },
+              "queryRef": "_Combinaciones.Pendiente por recibir",
+              "nativeQueryRef": "Pendiente por recibir"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_medidas"
+                    }
+                  },
+                  "Property": "Venta estimada para el periodo"
+                }
+              },
+              "queryRef": "Existencia.Promedio_Venta_3M",
+              "nativeQueryRef": "Venta estimada para el periodo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_medidas"
+                    }
+                  },
+                  "Property": "Venta observada periodo anterior"
+                }
+              },
+              "queryRef": "Existencia.Venta observada pasados tres meses",
+              "nativeQueryRef": "Venta observada periodo anterior",
+              "displayName": "Venta observada periodo anterior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_medidas"
+                    }
+                  },
+                  "Property": "Promedio de venta diaria periodo anterior"
+                }
+              },
+              "queryRef": "Existencia.Promedio de venta diaria último trimestre",
+              "nativeQueryRef": "Promedio de venta diaria periodo anterior"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_Combinaciones"
+                      }
+                    },
+                    "Property": "Existencia en piezas"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "148.4913748122098D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Existencia.Promedio_Venta_3M"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102.52090080005694D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Existencia.Promedio de venta diaria"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "162.90412304588628D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Existencia.Promedio de venta diaria último trimestre"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "127.06392826433137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Existencia.Venta observada pasados tres meses"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "113.36118838826053D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Existencia.Días de inventario estimados"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99.24570745955853D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_medidas.Faltante por comprar"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "96.67319632154135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Combinaciones.Pendiente por recibir"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "89.81819691033058D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Existencia.Porcentaje de stock"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Artículos.ItemCode"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Artículos.ItemName"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(Existencia.Existencias por caja)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(Existencia.Existencia en piezas)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "_Combinaciones.Comprometido medida"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_medidas.Faltante por comprar"
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Existencia.Promedio_Venta_3M"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Minimal'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Suficiencia de stock para demanda esperada'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "8400c1969bd06b25c6b5",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7642ecd0da742a543ed1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Artículos"
+              }
+            },
+            "Property": "ItemCode"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "81ff2f9cfd217fcdac53",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Artículos"
+              }
+            },
+            "Property": "ItemName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "426ba87511da35c56e79",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Combinaciones"
+                  }
+                },
+                "Property": "Existencias por caja"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3938170c3ac52c90ab8e",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Combinaciones"
+                  }
+                },
+                "Property": "Existencia en piezas"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b18200dfdc07a7719724",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_medidas"
+              }
+            },
+            "Property": "Comprometido medida"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "465e4062fb30f7ec5d72",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_medidas"
+              }
+            },
+            "Property": "Pendiente por recibir"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e30f03bc17276530d549",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_medidas"
+              }
+            },
+            "Property": "Venta observada periodo anterior"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5738fe82018f94a5598e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_medidas"
+              }
+            },
+            "Property": "Promedio de venta diaria periodo anterior"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7943139ec4a81c2aaabb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_medidas"
+              }
+            },
+            "Property": "Promedio de venta diaria proyectada"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6aaff6f783da6984c5e2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_medidas"
+              }
+            },
+            "Property": "Días de inventario estimados"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1a464a7c959622980baa",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_medidas"
+              }
+            },
+            "Property": "Porcentaje de stock"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "682d7c5a45c698222b90",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_medidas"
+              }
+            },
+            "Property": "Faltante por comprar"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "19145cd74673a08e98c7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_medidas"
+              }
+            },
+            "Property": "Venta estimada para el periodo"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

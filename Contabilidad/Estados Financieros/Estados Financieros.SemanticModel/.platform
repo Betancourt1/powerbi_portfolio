@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Estados Financieros"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fa413085-e7c2-4b2f-a70f-99540c25fd2e"
+  }
+}

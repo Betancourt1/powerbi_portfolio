@@ -1,0 +1,71 @@
+table Parámetro
+	lineageTag: 1a7fde8a-0f49-4616-8326-ffeedd2ab495
+
+	column Parámetro
+		lineageTag: 3d253528-b33e-40a0-9ccc-f1da2578c11a
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parámetro Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Parámetro Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro Campos'
+		isHidden
+		lineageTag: b0b18602-26ed-4cf0-814d-a6498b8b1617
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parámetro Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parámetro Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 1ddf8b83-53ce-4f86-82f0-1c2d77e84359
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo
+		lineageTag: 05343cfc-9058-41e4-ae76-0cebf7df175e
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parámetro = calculated
+		mode: import
+		source =
+				{
+				    ("auditor", NAMEOF('Tareas'[auditor]), 0, "usuarios"),
+				    ("bodega", NAMEOF('Tareas'[bodega]), 1, "localización"),
+				    ("código de barra", NAMEOF('Tareas'[código de barra]), 2, "producto"),
+				    ("comentario de la tarea", NAMEOF('Tareas'[comentarios]), 3, "tarea"),
+				    ("descripción de tarea", NAMEOF('Tareas'[concepto de ajuste]), 4, "tarea"),
+				    ("contador", NAMEOF('Tareas'[contador]), 5, "usuarios"),
+				    ("creador", NAMEOF('Tareas'[creador]), 6, "usuarios"),
+				    ("descripción del artículo", NAMEOF('Tareas'[descripción]), 7, "producto"),
+				    ("estado de la tarea", NAMEOF('Tareas'[estado]), 8, "tarea"),
+				    ("fecha", NAMEOF('Tareas'[fecha]), 9, "tarea"),
+				    ("fin de tarea", NAMEOF('Tareas'[fin de tarea]), 10, "tarea"),
+				    ("sku", NAMEOF('Tareas'[sku]), 11, "producto"),
+				    ("tarea", NAMEOF('Tareas'[tarea]), 12, "tarea"),
+				    ("comentario de ajuste", NAMEOF('Tareas'[tipo]), 13, "tarea"),
+				    ("tipo de tarea", NAMEOF('Tareas'[tipo de tarea]), 14, "tarea"),
+				    ("ubicación", NAMEOF('Tareas'[ubicación]), 15, "localización"),
+				    ("zona", NAMEOF('Tareas'[zona]), 16, "localización"),
+				    ("estado del conteo", NAMEOF(Tareas[significado de status]), 17, "tarea")
+				}
+
+	annotation PBI_Id = 5e99b5267de841769762624a89f97029
+

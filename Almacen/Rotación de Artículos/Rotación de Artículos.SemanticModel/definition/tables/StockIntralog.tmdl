@@ -1,0 +1,72 @@
+table StockIntralog
+	lineageTag: d46e9e94-c8a2-4a64-8732-2343f5392a04
+
+	column WhsCode
+		dataType: string
+		lineageTag: 6ae300a4-e608-4d74-b7d4-0b23d50e569f
+		summarizeBy: none
+		sourceColumn: WhsCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column BodegaWMS
+		dataType: string
+		lineageTag: 212ad0ca-1f56-4fa6-ab07-72cbe97f754f
+		summarizeBy: none
+		sourceColumn: BodegaWMS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: e28eb6e5-3416-48b2-ba24-5052bdd60157
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Code
+		dataType: string
+		lineageTag: a5806d91-7f29-4fa0-b3c1-83744be77ae2
+		summarizeBy: none
+		sourceColumn: Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemCode
+		dataType: string
+		lineageTag: e1118cc3-fcc5-47d4-8fd6-bd7e4579bbff
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantityWMS
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a4de24c-b82e-4e54-abf4-844365294788
+		summarizeBy: sum
+		sourceColumn: QuantityWMS
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsCodePlusItemCode = CONCATENATE(StockIntralog[WhsCode], CONCATENATE("-", StockIntralog[ItemCode]))
+		displayFolder: Columnas calculadas
+		lineageTag: b59e83c3-be86-4b65-9e2e-7754af07da61
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StockIntralog = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.7", "WMS", [Query="SELECT#(lf)    CASE WHEN wh.Code IN ('00', '999') THEN 'GDEX1200' ELSE#(lf)        CASE WHEN wh.Code IN ('01', '998') THEN 'GDBD0000' ELSE#(lf)            CASE WHEN wh.Code IN ('00-4', '999-4') THEN 'PVBD1600' ELSE#(lf)                CASE WHEN wh.Code IN ('02', '997') THEN 'GDBD2200' ELSE#(lf)                    CASE WHEN wh.Code IN ('00-5', '999-5') THEN 'SLBD0600' ELSE#(lf)                        CASE WHEN wh.Code IN ('00-6', '999-6') THEN 'PVBD2700' ELSE#(lf)                            wh.Code#(lf)                            END#(lf)                        END#(lf)                    END#(lf)                END#(lf)            END#(lf)        END AS WhsCode,#(lf)    CASE WHEN wh.Code IN ('00', '999') THEN 'CEDIS GUADALUPE' ELSE#(lf)        CASE WHEN wh.Code IN ('01', '998') THEN 'BODEGA GDL' ELSE#(lf)            CASE WHEN wh.Code IN ('00-4', '999-4') THEN 'BODEGA 2 PUERTO VALLARTA' ELSE#(lf)                CASE WHEN wh.Code IN ('02', '997') THEN 'BODEGA TLJ' ELSE#(lf)                    CASE WHEN wh.Code IN ('00-5', '999-5') THEN 'BODEGA SLP' ELSE#(lf)                        CASE WHEN wh.Code IN ('00-6', '999-6') THEN 'BODEGA IXTAPA' ELSE#(lf)                            wh.Description#(lf)                            END#(lf)                        END#(lf)                    END#(lf)                END#(lf)            END#(lf)        END AS BodegaWMS,#(lf)    loc.Description,#(lf)    loc.Code,#(lf)    p.ProductCode AS ItemCode,#(lf)    SUM(ld.Quantity) AS QuantityWMS#(lf)FROM#(lf)    dbo.Products AS p#(lf)        INNER JOIN dbo.LoadDetails AS ld ON ld.ProductID = p.ProductID#(lf)        INNER JOIN dbo.Loads AS lo ON lo.LoadID = ld.LoadID#(lf)        INNER JOIN dbo.Locations AS loc ON loc.LocationID = lo.LocationID#(lf)        INNER JOIN dbo.Zones AS z ON z.ZoneID = loc.ZoneID#(lf)        INNER JOIN dbo.WareHouse AS wh ON wh.WhsID = z.WhsID#(lf)WHERE#(lf)    p.ProductCode <> '0000' AND wh.Code IN ('GDEX1200', '00', '999', 'GDXC1200', 'GDDC1200', -- Guadalupe#(lf)                                            'GDBD0000', '01', '998', 'GDXC0000', 'GDDC0000', -- CEDIS GDL#(lf)                                            'PVBD1600', '00-4', '999-4', 'PVXC1600', 'PVDC1600', -- Puerto Vallarta#(lf)                                            'GDBD2200', '02', '997', 'GDXC2200', 'GDDC2200', -- Tlajomulco#(lf)                                            'SLBD0600', '00-5', '999-5', 'SLXC0600', 'SLDC0600', -- SLP#(lf)                                            'PVBD2700', '00-6', '999-6', 'PVXC2700', 'PVDC2700') -- Puerto Vallarta Ixtapa#(lf)GROUP BY#(lf)    CASE WHEN wh.Code IN ('00', '999') THEN 'GDEX1200' ELSE#(lf)        CASE WHEN wh.Code IN ('01', '998') THEN 'GDBD0000' ELSE#(lf)            CASE WHEN wh.Code IN ('00-4', '999-4') THEN 'PVBD1600' ELSE#(lf)                CASE WHEN wh.Code IN ('02', '997') THEN 'GDBD2200' ELSE#(lf)                    CASE WHEN wh.Code IN ('00-5', '999-5') THEN 'SLBD0600' ELSE#(lf)                        CASE WHEN wh.Code IN ('00-6', '999-6') THEN 'PVBD2700' ELSE#(lf)                            wh.Code#(lf)                        END#(lf)                    END#(lf)                END#(lf)            END#(lf)        END#(lf)    END,#(lf)    CASE WHEN wh.Code IN ('00', '999') THEN 'CEDIS GUADALUPE' ELSE#(lf)        CASE WHEN wh.Code IN ('01', '998') THEN 'BODEGA GDL' ELSE#(lf)            CASE WHEN wh.Code IN ('00-4', '999-4') THEN 'BODEGA 2 PUERTO VALLARTA' ELSE#(lf)                CASE WHEN wh.Code IN ('02', '997') THEN 'BODEGA TLJ' ELSE#(lf)                    CASE WHEN wh.Code IN ('00-5', '999-5') THEN 'BODEGA SLP' ELSE#(lf)                        CASE WHEN wh.Code IN ('00-6', '999-6') THEN 'BODEGA IXTAPA' ELSE#(lf)                        wh.Description#(lf)                        END#(lf)                    END#(lf)                END#(lf)            END#(lf)        END#(lf)    END, p.ProductID, p.ManagementType, p.ProductCode,#(lf)    p.Family, p.Cost, p.Description, p.Code, loc.Description, loc.Code#(lf)ORDER BY SUM(ld.Quantity) DESC;#(lf)#(lf)"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"QuantityWMS", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,21 @@
+relationship dcb7baea-9e42-4460-8a7c-71db4c17cb46
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Polizas.Fecha
+	toColumn: LocalDateTable_e83a7e72-1eba-4916-9b08-556b433f93af.Date
+
+relationship b036c2bc-f54e-2e4e-5e41-f7caebadff1d
+	fromColumn: Polizas.Sucursales
+	toColumn: Consecutivo.'Nombre Cuenta'
+
+relationship 83121a93-b04c-2715-e4cc-f4732c27a612
+	fromColumn: Polizas.IdCuenta
+	toColumn: Catalogo.Id
+
+relationship 5ed27d53-7bc9-2dac-9e6a-bdfa4e328ac3
+	fromColumn: Polizas.IdSegNeg
+	toColumn: Segmentos.IDSegmento
+
+relationship b6228435-61aa-ae36-7381-ea731e367dd6
+	fromColumn: Polizas.Ejercicio
+	toColumn: CostoVenta.Ejercicio
+

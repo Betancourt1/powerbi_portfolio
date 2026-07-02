@@ -1,0 +1,366 @@
+table Desplazamientos
+	lineageTag: cff3873d-c594-4544-a3c9-3677092a4a15
+
+	column Documento
+		dataType: string
+		lineageTag: 0ef0b8a6-b5b9-4e53-813c-d7933ddea4b8
+		summarizeBy: none
+		sourceColumn: Documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column CardCode
+		dataType: string
+		lineageTag: 602e18f8-f0a1-4c53-97f5-0ccc8bdb8d97
+		summarizeBy: none
+		sourceColumn: CardCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column SlpCode
+		dataType: string
+		lineageTag: c147817a-e773-4b74-bde4-cc4672cba018
+		summarizeBy: none
+		sourceColumn: SlpCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocNum
+		dataType: string
+		lineageTag: 8f4f0537-a704-41e3-8d88-7773dcc1114c
+		summarizeBy: none
+		sourceColumn: DocNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaContable
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 75c81c84-0238-4d3e-b8d3-b350c0705980
+		summarizeBy: none
+		sourceColumn: FechaContable
+
+		variation Variación
+			isDefault
+			relationship: e7304bed-d5f1-4605-b7b6-0e139fa7ca67
+			defaultHierarchy: LocalDateTable_322192af-fbe0-4d58-a57d-0c4c9d906a1e.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FechaDesplazamiento
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f0c48bd2-2aaa-4108-b831-1b0d6b57f36e
+		summarizeBy: none
+		sourceColumn: FechaDesplazamiento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Cancelado
+		dataType: string
+		lineageTag: a535154f-0559-4389-8e8c-59b0cbc2f1a4
+		summarizeBy: none
+		sourceColumn: Cancelado
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocBase
+		dataType: string
+		lineageTag: 539bd7bf-afbe-479b-82d6-7f44bea90553
+		summarizeBy: none
+		sourceColumn: DocBase
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocDestino
+		dataType: string
+		lineageTag: 2c5bfb61-1ce5-423b-9380-43d491733f4e
+		summarizeBy: none
+		sourceColumn: DocDestino
+
+		annotation SummarizationSetBy = Automatic
+
+	column KIT
+		dataType: string
+		lineageTag: 7ec77b50-b33c-4ce6-bae8-9a87657536a7
+		summarizeBy: none
+		sourceColumn: KIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNum
+		dataType: string
+		lineageTag: b54602f0-c1b4-4029-bc07-35bf59e8d6cc
+		summarizeBy: none
+		sourceColumn: LineNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhsCode
+		dataType: string
+		lineageTag: cd55e4b4-c370-461a-b2ae-374f8a8137de
+		summarizeBy: none
+		sourceColumn: WhsCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemCode
+		dataType: string
+		lineageTag: 509a4f79-6f53-469f-9ca4-6585490c4f58
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: int64
+		lineageTag: 062536bc-ca8c-4b22-b032-4f1f7dc121fb
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Unitario'
+		dataType: double
+		lineageTag: a7cf813b-2aef-4cd7-9088-8448c3e34bc2
+		summarizeBy: sum
+		sourceColumn: Valor Unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Importe
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: eb1e4a5b-1974-48be-8906-2b6d01470e74
+		summarizeBy: sum
+		sourceColumn: Importe
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-MX"}
+
+	column Porcentaje_Descto
+		dataType: double
+		lineageTag: 4fb127dc-1801-4e9f-a259-a94e79873ee2
+		summarizeBy: sum
+		sourceColumn: Porcentaje_Descto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Descuento
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ecb09c2b-b234-4c65-8de7-1fdcb54c05be
+		summarizeBy: sum
+		sourceColumn: Descuento
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subtotal
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d7b4973f-cd35-46ee-a953-2430023f7af7
+		summarizeBy: sum
+		sourceColumn: Subtotal
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+
+	column IEPS
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: bc894a6c-1aae-4415-8f39-99e6b42aa779
+		summarizeBy: sum
+		sourceColumn: IEPS
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-MX"}
+
+	column IVA
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 191f2080-1a62-44f3-b022-29023b89300e
+		summarizeBy: sum
+		sourceColumn: IVA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ed43f77a-fa3c-44c8-9cf1-f8c71138b85e
+		summarizeBy: sum
+		sourceColumn: Total
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comentarios
+		dataType: string
+		lineageTag: 1d53aa88-363f-400c-860b-b4fd267cf2fd
+		summarizeBy: none
+		sourceColumn: Comentarios
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cajas = Desplazamientos[Cantidad]/RELATED('Artículos'[PurPackUn])
+		displayFolder: _Columnas Calculadas
+		lineageTag: 2b032842-e019-4e8d-b587-4fdd3894dd40
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'nueve lts' = (RELATED('Artículos'[BVolume])*Desplazamientos[Cantidad])/9000
+		displayFolder: _Columnas Calculadas
+		lineageTag: fae7af4b-3cb1-40af-932c-6f809b7517fb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Series
+		dataType: string
+		lineageTag: b72389e3-e54a-4c2e-91d2-31ee6b93e4cd
+		summarizeBy: none
+		sourceColumn: Series
+
+		annotation SummarizationSetBy = Automatic
+
+	column BaseRef
+		dataType: string
+		lineageTag: 134a445a-bfc5-44c6-894d-41fea7a24917
+		summarizeBy: none
+		sourceColumn: BaseRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column UUID
+		dataType: string
+		lineageTag: da00488a-be7f-4bfb-87ef-e1224f0abe29
+		summarizeBy: none
+		sourceColumn: UUID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusDoc
+		dataType: string
+		lineageTag: 23fe728d-addd-4f60-8824-47c484b43364
+		summarizeBy: none
+		sourceColumn: StatusDoc
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransId
+		dataType: string
+		lineageTag: df084cb9-dd9b-43b8-a9d2-3d8c83640440
+		summarizeBy: none
+		sourceColumn: TransId
+
+		annotation SummarizationSetBy = Automatic
+
+	column U_CONCEPTOENT
+		dataType: string
+		lineageTag: eb1450c5-dfaa-4a69-94ba-0bcd55f93563
+		summarizeBy: none
+		sourceColumn: U_CONCEPTOENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Motivo de Cierre'
+		dataType: string
+		lineageTag: 765a8d81-9185-4933-b06a-6b8508550afe
+		summarizeBy: none
+		sourceColumn: Motivo de Cierre
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipToCode
+		dataType: string
+		lineageTag: 570077a4-5d30-4f42-ab6c-630b614bdab3
+		summarizeBy: none
+		sourceColumn: ShipToCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComisiónPorArtículo = IF(MID(Desplazamientos[WhsCode], 3, 2) = "TD", IFERROR(RELATED(z_TablaComisionesPorDia[Comision])*Desplazamientos[Cantidad], 0), 0)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: _Columnas Calculadas
+		lineageTag: 81653c71-b38b-482d-a9f5-dc7575fccdcd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Caps Desplazadas' = Desplazamientos[Cantidad]*RELATED('Artículos'[Capsulas])
+		formatString: 0
+		displayFolder: _Columnas Calculadas
+		lineageTag: d3468cd5-3c97-461a-8459-b04e9f9b4521
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ItemCode - Fecha' = Desplazamientos[ItemCode] & "-" & Desplazamientos[FechaDesplazamiento]
+		displayFolder: _Columnas Calculadas
+		lineageTag: 070a83df-1b7e-45d7-ab7e-1294247a2c7e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesDesplazamiento
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e309890d-5cf4-4136-a1af-cae1f0cf62ec
+		summarizeBy: none
+		sourceColumn: MesDesplazamiento
+
+		variation Variación
+			isDefault
+			relationship: 5de0c706-93cc-4da9-92db-71fbbe9d685c
+			defaultHierarchy: LocalDateTable_3de1df8b-d5fc-46a4-a2b2-8e1a61100909.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Desplazamientos = m
+		mode: import
+		source =
+				let
+				    Origen = Value.NativeQuery(PostgreSQL.Database("192.168.1.33:5432", "medallion"), "-- Vista simplificada de desplazamientos#(lf)-- Objetivo: medir piezas desplazadas por fecha, almacén, cliente, vendedor e item.#(lf)-- No calcula importes, descuentos, IVA, IEPS ni totales.#(lf)#(lf)WITH params AS (#(lf)    SELECT DATE '2021-01-01' AS fecha_inicio#(lf)),#(lf)#(lf)     entregas_excluidas(doc_num) AS (#(lf)         VALUES#(lf)             ('79000060'),#(lf)             ('79000058'),#(lf)             ('79000059')#(lf)     ),#(lf)#(lf)     facturas_custom(doc_num) AS (#(lf)         VALUES#(lf)             ('55219856'),#(lf)             ('55219857'),#(lf)             ('55219858')#(lf)     ),#(lf)#(lf)     movimientos AS (#(lf)#(lf)         -------------------------------------------------------------------------#(lf)         -- Facturas de reserva#(lf)         -------------------------------------------------------------------------#(lf)#(lf)         SELECT#(lf)             'Factura de Reserva' AS ""Documento"",#(lf)             T0.""CardCode"",#(lf)             T0.""SlpCode"",#(lf)             T0.""DocNum"",#(lf)             T0.""Series"",#(lf)             T0.""DocDate""::date AS ""FechaContable"",#(lf)             T0.""CreateDate""::date AS ""FechaDesplazamiento"",#(lf)             T0.""CANCELED"" AS ""Cancelado"",#(lf)             COALESCE(NULLIF(T1.""BaseType""::text, '')::integer, -1) AS ""DocBase"",#(lf)             COALESCE(NULLIF(T1.""TargetType""::text, '')::integer, -1) AS ""DocDestino"",#(lf)             T1.""LineNum"",#(lf)             T1.""BaseRef"",#(lf)             T1.""WhsCode"",#(lf)             T1.""ItemCode"",#(lf)             CASE#(lf)                 WHEN T0.""CANCELED"" = 'C'#(lf)                     THEN NULLIF(T1.""Quantity""::text, '')::numeric * -1#(lf)                 ELSE NULLIF(T1.""Quantity""::text, '')::numeric#(lf)                 END AS ""Cantidad""#(lf)         FROM raw.""SBO_VAMSA_OINV"" T0#(lf)                  INNER JOIN raw.""SBO_VAMSA_INV1"" T1#(lf)                             ON T0.""DocEntry"" = T1.""DocEntry""#(lf)                  CROSS JOIN params P#(lf)         WHERE T0.""isIns"" = 'Y'#(lf)           AND T0.""CreateDate"" >= P.fecha_inicio#(lf)#(lf)#(lf)         UNION ALL#(lf)#(lf)         -------------------------------------------------------------------------#(lf)         -- Facturas de clientes#(lf)         -------------------------------------------------------------------------#(lf)#(lf)         SELECT#(lf)             'Factura' AS ""Documento"",#(lf)             T0.""CardCode"",#(lf)             T0.""SlpCode"",#(lf)             T0.""DocNum"",#(lf)             T0.""Series"",#(lf)             T0.""DocDate""::date AS ""FechaContable"",#(lf)             T0.""CreateDate""::date AS ""FechaDesplazamiento"",#(lf)             T0.""CANCELED"" AS ""Cancelado"",#(lf)             COALESCE(NULLIF(T1.""BaseType""::text, '')::integer, -1) AS ""DocBase"",#(lf)             COALESCE(NULLIF(T1.""TargetType""::text, '')::integer, -1) AS ""DocDestino"",#(lf)             T1.""LineNum"",#(lf)             T1.""BaseRef"",#(lf)             T1.""WhsCode"",#(lf)             T1.""ItemCode"",#(lf)             CASE#(lf)                 WHEN T0.""CANCELED"" = 'C'#(lf)                     THEN NULLIF(T1.""Quantity""::text, '')::numeric * -1#(lf)                 ELSE NULLIF(T1.""Quantity""::text, '')::numeric#(lf)                 END AS ""Cantidad""#(lf)         FROM raw.""SBO_VAMSA_OINV"" T0#(lf)                  INNER JOIN raw.""SBO_VAMSA_INV1"" T1#(lf)                             ON T0.""DocEntry"" = T1.""DocEntry""#(lf)                  CROSS JOIN params P#(lf)         WHERE T0.""isIns"" <> 'Y'#(lf)           AND COALESCE(NULLIF(T1.""BaseType""::text, '')::integer, -1) <> 15#(lf)           AND T0.""CreateDate"" >= P.fecha_inicio#(lf)           AND T0.""DocNum""::text NOT IN (#(lf)             SELECT doc_num FROM facturas_custom#(lf)         )#(lf)#(lf)#(lf)         UNION ALL#(lf)#(lf)         -------------------------------------------------------------------------#(lf)         -- Entregas de clientes#(lf)         -------------------------------------------------------------------------#(lf)#(lf)         SELECT#(lf)             'Entrega' AS ""Documento"",#(lf)             T0.""CardCode"",#(lf)             T0.""SlpCode"",#(lf)             T0.""DocNum"",#(lf)             T0.""Series"",#(lf)             T0.""DocDate""::date AS ""FechaContable"",#(lf)             T0.""CreateDate""::date AS ""FechaDesplazamiento"",#(lf)             T0.""CANCELED"" AS ""Cancelado"",#(lf)             COALESCE(NULLIF(T1.""BaseType""::text, '')::integer, -1) AS ""DocBase"",#(lf)             COALESCE(NULLIF(T1.""TargetType""::text, '')::integer, -1) AS ""DocDestino"",#(lf)             T1.""LineNum"",#(lf)             T1.""BaseRef"",#(lf)             T1.""WhsCode"",#(lf)             T1.""ItemCode"",#(lf)             CASE#(lf)                 WHEN T0.""CANCELED"" = 'C'#(lf)                     THEN NULLIF(T1.""Quantity""::text, '')::numeric * -1#(lf)                 ELSE NULLIF(T1.""Quantity""::text, '')::numeric#(lf)                 END AS ""Cantidad""#(lf)         FROM raw.""SBO_VAMSA_ODLN"" T0#(lf)                  INNER JOIN raw.""SBO_VAMSA_DLN1"" T1#(lf)                             ON T0.""DocEntry"" = T1.""DocEntry""#(lf)                  CROSS JOIN params P#(lf)         WHERE T0.""CreateDate"" >= P.fecha_inicio#(lf)           AND (#(lf)             T0.""CANCELED"" = 'C'#(lf)                 OR COALESCE(NULLIF(T1.""BaseType""::text, '')::integer, -1) <> 13#(lf)             )#(lf)           AND T0.""DocNum""::text NOT IN (#(lf)             SELECT doc_num FROM entregas_excluidas#(lf)         )#(lf)#(lf)#(lf)         UNION ALL#(lf)#(lf)         -------------------------------------------------------------------------#(lf)         -- Notas de crédito de clientes#(lf)         -------------------------------------------------------------------------#(lf)#(lf)         SELECT#(lf)             'Ncredito' AS ""Documento"",#(lf)             T0.""CardCode"",#(lf)             T0.""SlpCode"",#(lf)             T0.""DocNum"",#(lf)             T0.""Series"",#(lf)             T0.""DocDate""::date AS ""FechaContable"",#(lf)             T0.""CreateDate""::date AS ""FechaDesplazamiento"",#(lf)             T0.""CANCELED"" AS ""Cancelado"",#(lf)             COALESCE(NULLIF(T1.""BaseType""::text, '')::integer, -1) AS ""DocBase"",#(lf)             COALESCE(NULLIF(T1.""TargetType""::text, '')::integer, -1) AS ""DocDestino"",#(lf)             T1.""LineNum"",#(lf)             T1.""BaseRef"",#(lf)             T1.""WhsCode"",#(lf)             T1.""ItemCode"",#(lf)             CASE#(lf)                 WHEN T0.""CANCELED"" = 'C'#(lf)                     THEN NULLIF(T1.""Quantity""::text, '')::numeric#(lf)                 ELSE NULLIF(T1.""Quantity""::text, '')::numeric * -1#(lf)                 END AS ""Cantidad""#(lf)         FROM raw.""SBO_VAMSA_ORIN"" T0#(lf)                  INNER JOIN raw.""SBO_VAMSA_RIN1"" T1#(lf)                             ON T0.""DocEntry"" = T1.""DocEntry""#(lf)                  CROSS JOIN params P#(lf)         WHERE T0.""CreateDate"" >= P.fecha_inicio#(lf)           AND T0.""DocNum""::text <> '20922024'#(lf)           AND (#(lf)             (#(lf)                 T0.""CANCELED"" <> 'C'#(lf)                     AND COALESCE(NULLIF(T1.""BaseType""::text, '')::integer, -1) NOT IN (16, 203)#(lf)                 )#(lf)                 OR#(lf)             (#(lf)                 T0.""CANCELED"" = 'C'#(lf)                     AND COALESCE(NULLIF(T1.""BaseType""::text, '')::integer, -1) <> 16#(lf)                 )#(lf)             )#(lf)#(lf)#(lf)         UNION ALL#(lf)#(lf)         -------------------------------------------------------------------------#(lf)         -- Devoluciones de clientes#(lf)         -------------------------------------------------------------------------#(lf)#(lf)         SELECT#(lf)             'Devolucion' AS ""Documento"",#(lf)             T0.""CardCode"",#(lf)             T0.""SlpCode"",#(lf)             T0.""DocNum"",#(lf)             T0.""Series"",#(lf)             T0.""DocDate""::date AS ""FechaContable"",#(lf)             T0.""CreateDate""::date AS ""FechaDesplazamiento"",#(lf)             T0.""CANCELED"" AS ""Cancelado"",#(lf)             COALESCE(NULLIF(T1.""BaseType""::text, '')::integer, -1) AS ""DocBase"",#(lf)             COALESCE(NULLIF(T1.""TargetType""::text, '')::integer, -1) AS ""DocDestino"",#(lf)             T1.""LineNum"",#(lf)             T1.""BaseRef"",#(lf)             T1.""WhsCode"",#(lf)             T1.""ItemCode"",#(lf)             CASE#(lf)                 WHEN T0.""CANCELED"" = 'C'#(lf)                     THEN NULLIF(T1.""Quantity""::text, '')::numeric#(lf)                 ELSE NULLIF(T1.""Quantity""::text, '')::numeric * -1#(lf)                 END AS ""Cantidad""#(lf)         FROM raw.""SBO_VAMSA_ORDN"" T0#(lf)                  INNER JOIN raw.""SBO_VAMSA_RDN1"" T1#(lf)                             ON T0.""DocEntry"" = T1.""DocEntry""#(lf)                  CROSS JOIN params P#(lf)         WHERE T0.""CreateDate"" >= P.fecha_inicio#(lf)#(lf)#(lf)         UNION ALL#(lf)#(lf)         -------------------------------------------------------------------------#(lf)         -- Facturas customizadas / El Burro#(lf)         -- Usan TaxDate como fecha de desplazamiento.#(lf)         -------------------------------------------------------------------------#(lf)#(lf)         SELECT#(lf)             'Factura' AS ""Documento"",#(lf)             T0.""CardCode"",#(lf)             T0.""SlpCode"",#(lf)             T0.""DocNum"",#(lf)             T0.""Series"",#(lf)             T0.""TaxDate""::date AS ""FechaContable"",#(lf)             T0.""TaxDate""::date AS ""FechaDesplazamiento"",#(lf)             T0.""CANCELED"" AS ""Cancelado"",#(lf)             COALESCE(NULLIF(T1.""BaseType""::text, '')::integer, -1) AS ""DocBase"",#(lf)             COALESCE(NULLIF(T1.""TargetType""::text, '')::integer, -1) AS ""DocDestino"",#(lf)             T1.""LineNum"",#(lf)             T1.""BaseRef"",#(lf)             T1.""WhsCode"",#(lf)             T1.""ItemCode"",#(lf)             NULLIF(T1.""Quantity""::text, '')::numeric AS ""Cantidad""#(lf)         FROM raw.""SBO_VAMSA_OINV"" T0#(lf)                  INNER JOIN raw.""SBO_VAMSA_INV1"" T1#(lf)                             ON T0.""DocEntry"" = T1.""DocEntry""#(lf)                  CROSS JOIN params P#(lf)         WHERE T0.""DocNum""::text IN (#(lf)             SELECT doc_num FROM facturas_custom#(lf)         )#(lf)           AND T0.""DocDate"" >= P.fecha_inicio#(lf)     )#(lf)#(lf)SELECT#(lf)    ""Documento"",#(lf)    ""CardCode"",#(lf)    ""SlpCode"",#(lf)    ""DocNum"",#(lf)    ""Series"",#(lf)#(lf)    TO_CHAR(""FechaContable"", 'DD/MM/YYYY') AS ""FechaContable"",#(lf)    TO_CHAR(""FechaDesplazamiento"", 'DD/MM/YYYY') AS ""FechaDesplazamiento"",#(lf)    DATE_TRUNC('month', ""FechaDesplazamiento"")::date AS ""MesDesplazamiento"",#(lf)#(lf)    ""Cancelado"",#(lf)    ""DocBase"",#(lf)    ""DocDestino"",#(lf)    ""LineNum"",#(lf)    ""BaseRef"",#(lf)    ""WhsCode"",#(lf)    ""ItemCode"",#(lf)    ""Cantidad""#(lf)FROM movimientos", null, [EnableFolding=true]),
+				    #"Consulta anexada" = Table.Combine({Origen, z_DesplazamientosHana}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Consulta anexada",{{"SlpCode", type text}, {"DocNum", type text}, {"FechaContable", type date}, {"FechaDesplazamiento", type date}, {"DocBase", type text}, {"DocDestino", type text}, {"LineNum", type text}, {"Series", type text}, {"TransId", type text}}),
+				    #"Texto en mayúsculas" = Table.TransformColumns(#"Tipo cambiado",{{"CardCode", Text.Upper, type text}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Texto en mayúsculas", each [ItemCode] <> "SI"),
+				    #"Filas filtradas1" = Table.SelectRows(#"Filas filtradas", each [ItemCode] <> "13084")
+				in
+				    #"Filas filtradas1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

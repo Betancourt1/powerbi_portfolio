@@ -1,0 +1,30 @@
+table z_ItemsPE
+	isHidden
+	lineageTag: a101d7fe-76b4-4c4b-acdb-d843d175f96d
+
+	column 'COD SAP TEXTO'
+		dataType: string
+		isHidden
+		lineageTag: e7bd9e23-04bb-4db1-879a-7a0aba99c146
+		summarizeBy: none
+		sourceColumn: COD SAP TEXTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition z_ItemsPE = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("\\192.168.1.40\business_inteligence\ArchivosVentas\ListasOnTrade.xlsx"), null, true),
+				    ARTICULOS_Sheet = Origen{[Item="ARTICULOS",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(ARTICULOS_Sheet, [PromoteAllScalars=true]),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Encabezados promovidos",{"COD SAP TEXTO"})
+				in
+				    #"Otras columnas quitadas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
