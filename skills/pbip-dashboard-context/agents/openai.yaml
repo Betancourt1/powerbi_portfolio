@@ -1,4 +1,4 @@
 interface:
   display_name: "PBIP Dashboard Context"
-  short_description: "Navigate Power BI PBIP dashboards as YAML trees"
-  default_prompt: "Use $pbip-dashboard-context to map this PBIP dashboard and inspect the relevant nodes."
+  short_description: "Map PBIP dashboards and use Desktop Bridge"
+  default_prompt: "Use $pbip-dashboard-context to map this PBIP dashboard, inspect the relevant nodes, and use Power BI Desktop Bridge after edits when needed."

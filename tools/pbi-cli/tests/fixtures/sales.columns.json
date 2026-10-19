@@ -1,0 +1,22 @@
+[
+  {
+    "name": "SaleDate",
+    "type": "dateTime",
+    "source": "SaleDate",
+    "formatString": "Short Date",
+    "nullable": false
+  },
+  {
+    "name": "Branch",
+    "type": "string",
+    "source": "Branch",
+    "nullable": false
+  },
+  {
+    "name": "Amount",
+    "type": "decimal",
+    "source": "Amount",
+    "formatString": "#,0.00",
+    "nullable": false
+  }
+]

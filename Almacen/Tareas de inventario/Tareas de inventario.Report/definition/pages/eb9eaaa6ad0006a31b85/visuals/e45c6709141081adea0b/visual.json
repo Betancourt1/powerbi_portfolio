@@ -23,11 +23,11 @@
                       "Entity": "Tareas"
                     }
                   },
-                  "Property": "repetición"
+                  "Property": "tarea"
                 }
               },
-              "queryRef": "Tareas.repetición",
-              "nativeQueryRef": "repetición",
+              "queryRef": "Tareas.tarea",
+              "nativeQueryRef": "tarea",
               "active": true
             }
           ]
@@ -187,7 +187,7 @@
             "logAxisScale": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -338,127 +338,5 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "parentGroupName": "627f1628850e7b2143e6",
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "41e3cf38e00232500048",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Tareas"
-                  }
-                },
-                "Property": "cantidad física"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "Tareas",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 1,
-                  "Left": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "t"
-                            }
-                          },
-                          "Property": "cantidad física"
-                        }
-                      },
-                      "Function": 0
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "0L"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        },
-        "isLockedInViewMode": true
-      },
-      {
-        "name": "2e6e2dd6a37cc78e0458",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Tareas"
-                  }
-                },
-                "Property": "cantidad teórica"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "Tareas",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 1,
-                  "Left": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "t"
-                            }
-                          },
-                          "Property": "cantidad teórica"
-                        }
-                      },
-                      "Function": 0
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "0L"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        },
-        "isLockedInViewMode": true
-      }
-    ]
-  }
+  "parentGroupName": "627f1628850e7b2143e6"
 }

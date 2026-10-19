@@ -25,12 +25,14 @@ table Series
 		mode: import
 		source =
 				let
-				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT ""Series"", ""SeriesName"" FROM raw.""SBO_VAMSA_NNM1"""]),
-				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Series", type text}}),
-				    #"Consulta anexada" = Table.Combine({#"Tipo cambiado", z_SeriesHana})
+					Rows = {1..6},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"Series" = "SER-" & Text.PadStart(Text.From(_), 2, "0"),
+							#"SeriesName" = "Serie comercial " & Text.PadStart(Text.From(_), 2, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"Series", type text}, {"SeriesName", type text}})
 				in
-				    #"Consulta anexada"
-
+					Typed
 	changedProperty = IsHidden
 
 	annotation PBI_ResultType = Table

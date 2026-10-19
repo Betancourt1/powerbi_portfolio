@@ -13,10 +13,9 @@ table Condiciones
 		mode: import
 		source =
 				let
-				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8sxLzinNLFJIzs8tKMrPTS3JTMlXitVBSBSk5qVkpuaVpCoU5BcpFKUmZyZlFoFV+GXmpZfmAVXHAgA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Condiciones = _t]),
-				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Condiciones", type text}})
+					Typed = #table({"Condiciones"}, {{"Ninguno"}, {"Incluir comprometido"}, {"Incluir pendiente por recibir"}})
 				in
-				    #"Tipo cambiado"
+					Typed
 
 	annotation PBI_ResultType = Table
 

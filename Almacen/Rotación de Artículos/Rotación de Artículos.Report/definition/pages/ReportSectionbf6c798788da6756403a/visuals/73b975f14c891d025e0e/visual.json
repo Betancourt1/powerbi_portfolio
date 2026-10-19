@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "73b975f14c891d025e0e",
   "position": {
     "x": 1.1525214916985149,
@@ -13,5 +13,6 @@
     "displayName": "Recolección",
     "groupMode": "ScaleMode"
   },
-  "parentGroupName": "7aa47031cc1723050b3e"
+  "parentGroupName": "7aa47031cc1723050b3e",
+  "isHidden": true
 }

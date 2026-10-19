@@ -4,16 +4,16 @@ table _medidas
 	measure 'Venta observada periodo anterior' = ```
 			
 			VAR MesesSeleccionados = SELECTEDVALUE('Meses de Proyeccion'[Value], 3)
-			VAR FechaHoy = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
-			VAR FechaLimite = DATE(YEAR(TODAY()), MONTH(TODAY()) - MesesSeleccionados, 1)
+			VAR FechaInicio = CALCULATE(MIN(Forecasts[fecha]), REMOVEFILTERS(Calendario))
+			VAR FechaLimite = EDATE(FechaInicio, -MesesSeleccionados)
 			
 			RETURN
 			    CALCULATE(
 			        SUM(Desplazamientos_SQL[Cantidad]),
 			        FILTER(
 			            Calendario, 
-			            Calendario[Date]  >= FechaLimite &&
-			            Calendario[Date] < FechaHoy
+			            Calendario[Date] >= FechaLimite &&
+			            Calendario[Date] < FechaInicio
 			        )
 			    )
 			
@@ -24,8 +24,8 @@ table _medidas
 	measure 'Venta estimada para el periodo' = ```
 			
 			VAR MesesSeleccionados = SELECTEDVALUE('Meses de Proyeccion'[Value], 3)
-			VAR FechaInicio = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
-			VAR FechaFin = DATE(YEAR(TODAY()), MONTH(TODAY()) + MesesSeleccionados, 1)
+			VAR FechaInicio = CALCULATE(MIN(Forecasts[fecha]), REMOVEFILTERS(Calendario))
+			VAR FechaFin = EDATE(FechaInicio, MesesSeleccionados)
 			RETURN
 			    CALCULATE(
 			        SUM(Forecasts[y_hat]),
@@ -44,18 +44,18 @@ table _medidas
 
 	measure 'Promedio de venta diaria periodo anterior' =
 			
-			VAR FechaHoy = DATE(YEAR(TODAY()), MONTH(TODAY()) - 1, 1)
-			VAR FechaHaceTresMeses = DATE(YEAR(TODAY()), MONTH(TODAY()) - 4, 1)
+			VAR FechaFin = CALCULATE(MIN(Forecasts[fecha]), REMOVEFILTERS(Calendario))
+			VAR FechaInicio = EDATE(FechaFin, -3)
 			
 			RETURN
 			    DIVIDE(
 			        CALCULATE(
 			            SUM(Desplazamientos_SQL[Cantidad]),
-			            FILTER(Calendario, Calendario[Date] < FechaHoy && Calendario[Date] >= FechaHaceTresMeses)
+			            FILTER(Calendario, Calendario[Date] < FechaFin && Calendario[Date] >= FechaInicio)
 			        ),
 			        CALCULATE(
 			            DISTINCTCOUNT(Calendario[Date]),
-			            FILTER(Calendario, Calendario[Date] < FechaHoy && Calendario[Date] >= FechaHaceTresMeses)
+			            FILTER(Calendario, Calendario[Date] < FechaFin && Calendario[Date] >= FechaInicio)
 			        ),
 			        BLANK()
 			    )
@@ -65,29 +65,30 @@ table _medidas
 
 	measure 'Promedio de venta diaria proyectada' = ```
 			
-			VAR FechaHoy = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
+			VAR FechaInicio = CALCULATE(MIN(Forecasts[fecha]), REMOVEFILTERS(Calendario))
+			VAR FechaFin = CALCULATE(MAX(Forecasts[fecha]), REMOVEFILTERS(Calendario))
 			
 			RETURN
 			    IF(
 			        DIVIDE(
 			        CALCULATE(
 			            SUM(Forecasts[y_hat]),
-			            FILTER(Calendario, Calendario[Date] >= FechaHoy)
+			            FILTER(Calendario, Calendario[Date] >= FechaInicio && Calendario[Date] <= FechaFin)
 			        ),
 			        CALCULATE(
 			            DISTINCTCOUNT(Calendario[Date]),
-			            FILTER(Calendario, Calendario[Date] >= FechaHoy)
+			            FILTER(Calendario, Calendario[Date] >= FechaInicio && Calendario[Date] <= FechaFin)
 			        ),
 			        BLANK()
 			    ) > 0,
 			    DIVIDE(
 			        CALCULATE(
 			            SUM(Forecasts[y_hat]),
-			            FILTER(Calendario, Calendario[Date] >= FechaHoy)
+			            FILTER(Calendario, Calendario[Date] >= FechaInicio && Calendario[Date] <= FechaFin)
 			        ),
 			        CALCULATE(
 			            DISTINCTCOUNT(Calendario[Date]),
-			            FILTER(Calendario, Calendario[Date] >= FechaHoy)
+			            FILTER(Calendario, Calendario[Date] >= FechaInicio && Calendario[Date] <= FechaFin)
 			        ),
 			        BLANK()
 			    ),
@@ -217,8 +218,8 @@ table _medidas
 	measure 'Venta proyectada por periodo' = ```
 			
 			VAR MesesSeleccionados = SELECTEDVALUE('Meses de Proyeccion'[Value], 3)
-			VAR FechaInicio = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
-			VAR FechaFin = DATE(YEAR(TODAY()), MONTH(TODAY()) + MesesSeleccionados, 1)
+			VAR FechaInicio = CALCULATE(MIN(Forecasts[fecha]), REMOVEFILTERS(Calendario))
+			VAR FechaFin = EDATE(FechaInicio, MesesSeleccionados)
 			RETURN
 			    CALCULATE(
 			        SUM(Forecasts[y_hat]),

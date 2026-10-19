@@ -1,151 +1,80 @@
-expression ArtículosHANA =
-		let
-		    ArtículosHANA = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT T0.""CreateDate"" AS ""Fecha de Creacion"", #(lf)    T0.""ItemCode"",#(lf)    T0.""ItemName"",#(lf)    IFNULL(T0.""CodeBars"", '') AS ""Código de barras"",#(lf)    IFNULL(T0.""BuyUnitMsr"", '') AS ""Unidad de medida de compras"",#(lf)    IFNULL(T0.""CardCode"", ''), #(lf)    T1.""CardName"" AS ""Proveedor"",#(lf)    T2.""ItmsGrpNam"",#(lf)    T0.""U_GRADUACION"" AS ""GRADUACION"",#(lf)    T3.""Name"" AS ""PAÍS"",#(lf)    T4.""Name"" AS ""REGIÓN"",#(lf)    T8.""Name"" AS ""CATEGORIA"",#(lf)    T5.""Name"" AS ""SUBCATEGORÍA"",#(lf)    T6.""Name"" AS ""TIPO"",#(lf)    T7.""Name"" AS ""UVA"",#(lf)    T0.""U_UVAS"" AS ""UVAS"",#(lf)    T0.""VATLiable"" AS ""Sujeto a Impuesto"",#(lf)    T0.""TaxCodeAR"" AS ""Impuesto Ventas"",#(lf)    T0.""TaxCodeAP"" AS ""Impuesto Compras"",#(lf)    CASE#(lf)        WHEN T0.""TaxCodeAP"" = 'W45' THEN '26.5'#(lf)        WHEN T0.""TaxCodeAP"" = 'W49' THEN '25'#(lf)        WHEN T0.""TaxCodeAP"" = 'W48' THEN '8'#(lf)        WHEN T0.""TaxCodeAP"" = 'W44' THEN '53'#(lf)        WHEN T0.""TaxCodeAP"" = 'W43' THEN '30'#(lf)        WHEN T0.""TaxCodeAP"" = 'W42' THEN '26.5'#(lf)        ELSE '0'#(lf)    END AS ""IEPS"",#(lf)    CASE#(lf)        WHEN T0.""TaxCodeAP"" = 'W45' THEN '16'#(lf)        WHEN T0.""TaxCodeAP"" = 'W44' THEN '16'#(lf)        WHEN T0.""TaxCodeAP"" = 'W49' THEN '16'#(lf)        WHEN T0.""TaxCodeAP"" = 'W48' THEN '0'#(lf)        WHEN T0.""TaxCodeAP"" = 'W43' THEN '16'#(lf)        WHEN T0.""TaxCodeAP"" = 'W42' THEN '16'#(lf)        WHEN T0.""TaxCodeAP"" = 'W0' THEN '0'#(lf)        WHEN T0.""TaxCodeAP"" = 'W4' THEN '16'#(lf)        WHEN T0.""VATLiable"" = '' THEN '0'#(lf)        WHEN T0.""TaxCodeAP"" IS NULL THEN '16'#(lf)        ELSE '0'#(lf)    END AS ""IVA"",#(lf)    (#(lf)        SELECT C.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" C#(lf)        WHERE T0.""ItemCode"" = C.""ItemCode"" AND C.""PriceList"" = 1#(lf)    ) AS ""Lista Proveedores"",#(lf)    T9.""Discount"" AS ""Grupo de Descto"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 3#(lf)    ) AS ""0L-CEDIS"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 11#(lf)    ) AS ""LISTA TIENDAS"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 12#(lf)    ) AS ""LISTA TIENDAS 2"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 7#(lf)    ) AS ""LISTA - A"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 2#(lf)    ) AS ""LISTA - B"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 5#(lf)    ) AS ""LISTA - C"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 6#(lf)    ) AS ""LISTA PREMIUM"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 4#(lf)    ) AS ""MEDIO MAYOREO"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 9#(lf)    ) AS ""MAYOREO"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 8#(lf)    ) AS ""DISTRIBUCION"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 10#(lf)    ) AS ""E-COMMERCE"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 14#(lf)    ) AS ""UBER/DIDI"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 15#(lf)    ) AS ""ETIQUETAS TIENDAS"",#(lf)    (#(lf)        SELECT L.""Price""#(lf)        FROM ""VINOSA_PROD"".""ITM1"" L#(lf)        WHERE T0.""ItemCode"" = L.""ItemCode"" AND L.""PriceList"" = 16#(lf)    ) AS ""ETIQUETAS TIENDAS 2""#(lf)FROM#(lf)    ""VINOSA_PROD"".""OITM"" T0#(lf)LEFT JOIN ""VINOSA_PROD"".""OCRD"" T1 ON T0.""CardCode"" = T1.""CardCode""#(lf)LEFT JOIN ""VINOSA_PROD"".""OITB"" T2 ON T0.""ItmsGrpCod"" = T2.""ItmsGrpCod""#(lf)LEFT JOIN ""VINOSA_PROD"".""@PAIS"" T3 ON T0.""U_PAIS"" = T3.""Code""#(lf)LEFT JOIN ""VINOSA_PROD"".""@REGIÓN"" T4 ON T0.""U_REGION"" = T4.""Code""#(lf)LEFT JOIN ""VINOSA_PROD"".""@SUBCATEGORIA"" T5 ON T0.""U_SUBCATEGORIA"" = T5.""Code""#(lf)LEFT JOIN ""VINOSA_PROD"".""@TIPO"" T6 ON T0.""U_TIPO"" = T6.""Code""#(lf)LEFT JOIN ""VINOSA_PROD"".""@UVA"" T7 ON T0.""U_UVA"" = T7.""Code""#(lf)LEFT JOIN ""VINOSA_PROD"".""@CATEGORIA"" T8 ON T0.""U_CATEGORIA"" = T8.""Code""#(lf)LEFT JOIN ""VINOSA_PROD"".""EDG1"" T9 ON T9.""ObjKey"" = T0.""ItemCode""#(lf)WHERE#(lf)    T0.""ItmsGrpCod"" IN ('106', '100', '101', '102', '119', '105')", null, [EnableFolding=true]),
-		    #"Columnas con nombre cambiado" = Table.RenameColumns(ArtículosHANA,{{"IFNULL(CardCode,'')", "CardCode"}})
-		in
-		    #"Columnas con nombre cambiado"
+expression ArtículosHANA = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: a264c95c-cb9b-489b-a55f-1d1ba1d0a29b
 
 	annotation PBI_NavigationStepName = Navegación
 
 	annotation PBI_ResultType = Table
 
-expression VentasHana = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "WITH Desplazamientos AS (#(lf)    -- Factura de Reserva#(lf)    SELECT 'Factura de Reserva' AS ""Documento"",#(lf)           TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)           T1.""WhsCode"",#(lf)           T1.""ItemCode"" AS ""ItemCode"",#(lf)           T1.""Quantity"" AS ""Cantidad""#(lf)    FROM VINOSA_PROD.""OINV"" T0#(lf)    INNER JOIN VINOSA_PROD.""INV1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)    WHERE T0.""CANCELED"" <> 'C' AND T0.""isIns"" = 'Y' AND T0.""CreateDate"" >= '20240603'#(lf)#(lf)    UNION ALL#(lf)#(lf)    -- Factura de Reserva Cancelada#(lf)    SELECT 'Factura C' AS ""Documento"",#(lf)           TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)           T1.""WhsCode"",#(lf)           T1.""ItemCode"" AS ""ItemCode"",#(lf)           T1.""Quantity"" * -1 AS ""Cantidad""#(lf)    FROM VINOSA_PROD.""OINV"" T0#(lf)    INNER JOIN VINOSA_PROD.""INV1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)    WHERE T0.""CANCELED"" = 'C' AND T0.""isIns"" = 'Y' AND T0.""CreateDate"" >= '20240603'#(lf)#(lf)    UNION ALL#(lf)#(lf)    -- Factura de Clientes#(lf)    SELECT 'Factura' AS ""Documento"",#(lf)           TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)           T1.""WhsCode"",#(lf)           T1.""ItemCode"" AS ""ItemCode"",#(lf)           T1.""Quantity"" AS ""Cantidad""#(lf)    FROM VINOSA_PROD.""OINV"" T0#(lf)    INNER JOIN VINOSA_PROD.""INV1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)    WHERE T0.""CANCELED"" <> 'C' AND T1.""BaseType"" <> '15' AND T0.""isIns"" <> 'Y' AND T0.""CreateDate"" >= '20240603'#(lf)#(lf)    UNION ALL#(lf)#(lf)    -- Facturas de Clientes Canceladas#(lf)    SELECT 'Factura C' AS ""Documento"",#(lf)           TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)           T1.""WhsCode"",#(lf)           T1.""ItemCode"" AS ""ItemCode"",#(lf)           T1.""Quantity"" * -1 AS ""Cantidad""#(lf)    FROM VINOSA_PROD.""OINV"" T0#(lf)    INNER JOIN VINOSA_PROD.""INV1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)    LEFT JOIN VINOSA_PROD.""INV1"" T3 ON T1.""DocEntry"" = T3.""TrgetEntry"" AND T1.""LineNum"" = T3.""LineNum""#(lf)    WHERE T0.""CANCELED"" = 'C' AND T3.""BaseType"" <> '15' AND T0.""isIns"" <> 'Y' AND T0.""CreateDate"" >= '20240603'#(lf)#(lf)    UNION ALL#(lf)#(lf)    -- Entregas de Clientes#(lf)    SELECT 'Entrega' AS ""Documento"",#(lf)           TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)           T1.""WhsCode"",#(lf)           T1.""ItemCode"" AS ""ItemCode"",#(lf)           T1.""Quantity"" AS ""Cantidad""#(lf)    FROM VINOSA_PROD.""ODLN"" T0#(lf)    INNER JOIN VINOSA_PROD.""DLN1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)    WHERE T0.""CANCELED"" <> 'C' AND T1.""BaseType"" <> '13' AND T0.""CreateDate"" >= '20240603'#(lf)          AND T0.""DocNum"" NOT IN ('79000060', '79000058', '79000059')#(lf)#(lf)    UNION ALL#(lf)#(lf)    -- Entrega de Clientes Cancelada#(lf)    SELECT 'Entrega' AS ""Documento"",#(lf)           TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)           T1.""WhsCode"",#(lf)           T1.""ItemCode"" AS ""ItemCode"",#(lf)           T1.""Quantity"" * -1 AS ""Cantidad""#(lf)    FROM VINOSA_PROD.""ODLN"" T0#(lf)    INNER JOIN VINOSA_PROD.""DLN1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)    WHERE T0.""CANCELED"" = 'C' AND T0.""CreateDate"" >= '20240603'#(lf)#(lf)    UNION ALL#(lf)#(lf)    -- Nota de Crédito de Clientes#(lf)    SELECT 'Ncredito' AS ""Documento"",#(lf)           TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)           T1.""WhsCode"",#(lf)           T1.""ItemCode"" AS ""ItemCode"",#(lf)           T1.""Quantity"" * -1 AS ""Cantidad""#(lf)    FROM VINOSA_PROD.""ORIN"" T0#(lf)    INNER JOIN VINOSA_PROD.""RIN1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)    WHERE T0.""CANCELED"" <> 'C' AND T1.""BaseType"" NOT IN ('16', '203') AND T0.""DocNum"" <> '20922024' AND T0.""CreateDate"" >= '20240603'#(lf)#(lf)    UNION ALL#(lf)#(lf)    -- Notas de Crédito de Clientes Canceladas#(lf)    SELECT 'Ncredito' AS ""Documento"",#(lf)           TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)           T1.""WhsCode"",#(lf)           T1.""ItemCode"" AS ""ItemCode"",#(lf)           T1.""Quantity"" AS ""Cantidad""#(lf)    FROM VINOSA_PROD.""ORIN"" T0#(lf)    INNER JOIN VINOSA_PROD.""RIN1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)    LEFT JOIN VINOSA_PROD.""RIN1"" T3 ON T1.""DocEntry"" = T3.""TrgetEntry"" AND T1.""LineNum"" = T3.""LineNum""#(lf)    WHERE T0.""CANCELED"" = 'C' AND T3.""BaseType"" NOT IN ('16') AND T0.""CreateDate"" >= '20240603'#(lf)#(lf)    UNION ALL#(lf)#(lf)    -- Devoluciones de Clientes#(lf)    SELECT 'Devolucion' AS ""Documento"",#(lf)           TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)           T1.""WhsCode"",#(lf)           T1.""ItemCode"" AS ""ItemCode"",#(lf)           T1.""Quantity"" * -1 AS ""Cantidad""#(lf)    FROM VINOSA_PROD.""ORDN"" T0#(lf)    INNER JOIN VINOSA_PROD.""RDN1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)    WHERE T0.""CANCELED"" <> 'C' AND T0.""CreateDate"" >= '20240603'#(lf)#(lf)    UNION ALL#(lf)#(lf)    -- Devoluciones de Clientes Canceladas#(lf)    SELECT 'Devolucion' AS ""Documento"",#(lf)           TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)           T1.""WhsCode"",#(lf)           T1.""ItemCode"" AS ""ItemCode"",#(lf)           T1.""Quantity"" AS ""Cantidad""#(lf)    FROM VINOSA_PROD.""ORDN"" T0#(lf)    INNER JOIN VINOSA_PROD.""RDN1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)    WHERE T0.""CANCELED"" = 'C' AND T0.""CreateDate"" >= '20240603'#(lf)#(lf)    UNION ALL#(lf)#(lf)    -- Facturas customizadas#(lf)    SELECT 'Factura' AS ""Documento"",#(lf)           TO_NVARCHAR(T0.""TaxDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)           T1.""WhsCode"",#(lf)           T1.""ItemCode"" AS ""ItemCode"",#(lf)           T1.""Quantity"" AS ""Cantidad""#(lf)    FROM VINOSA_PROD.""OINV"" T0#(lf)    INNER JOIN VINOSA_PROD.""INV1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)    WHERE T0.""DocNum"" IN ('55219856' , '55219857' , '55219858') AND T0.""DocDate"" >= '20240603'#(lf))#(lf)#(lf)SELECT#(lf)    ""MesDesplazamiento"",#(lf)    ""ItemCode"",#(lf)    ""WhsCode"",#(lf)    SUM(""Cantidad"") AS ""Cantidad"",#(lf)    SUM(CASE WHEN ""Documento"" IN ('Factura', 'Factura de Reserva', 'Entrega') THEN 1 ELSE CASE WHEN ""Documento"" IN ('Factura C') THEN -1 ELSE 0 END END) AS ""Recolecciones"",#(lf)    'Venta' AS ""Tipo""#(lf)FROM Desplazamientos#(lf)WHERE ""ItemCode"" <> 'SI'#(lf)GROUP BY#(lf)    ""MesDesplazamiento"",#(lf)    ""ItemCode"",#(lf)    ""WhsCode""", null, [EnableFolding=true])
+expression VentasHana = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: 6cfce17a-3636-4781-b223-6553926147dd
 
 	annotation PBI_ResultType = Table
 
-expression TransferenciasHANA = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT#(lf)    TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)    T1.""ItemCode"",#(lf)    T1.""FromWhsCod"" AS ""WhsCode"",#(lf)    SUM(T1.""Quantity"") AS ""Cantidad"",#(lf)    COUNT(T1.""Quantity"") AS ""Recolecciones"",#(lf)    'Transferencia' AS ""Tipo""#(lf)FROM#(lf)    VINOSA_PROD.""OWTR"" T0#(lf)LEFT JOIN#(lf)    VINOSA_PROD.""WTR1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)WHERE#(lf)    T1.""FromWhsCod"" LIKE '__TR____'#(lf)    OR T1.""FromWhsCod"" LIKE '__BD____'#(lf)    OR T1.""FromWhsCod"" LIKE '__XC____'#(lf)    OR T1.""FromWhsCod"" LIKE '__TR____'#(lf)    OR T1.""FromWhsCod"" LIKE '__TD____' OR T1.""FromWhsCod"" LIKE '__EX____'#(lf)    AND T0.""CreateDate"" >= '2021-01-01'#(lf)GROUP BY#(lf)    TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01',#(lf)    T1.""ItemCode"",#(lf)    T1.""FromWhsCod""", null, [EnableFolding=true])
+expression TransferenciasHANA = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: 980e163e-5a74-47db-9593-010c7a0e61ee
 
 	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navegación
 
-expression Almacenes =
-		let
-		    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT T0.""WhsCode"", T1.""U_WhsCode_F"", T0.""WhsName"", T0.""Street"", T0.""City"", T0.""Country""#(lf)FROM raw.""SBO_VAMSA_OWHS"" T0#(lf)INNER JOIN raw.""SBO_VAMSA_@RELACION_ALMACENES"" T1#(lf)    ON T0.""WhsCode"" = T1.""Code"""]),
-		    #"Consulta anexada" = Table.Combine({Origen, AlmacenesII}),
-		    #"Consultas combinadas" = Table.NestedJoin(#"Consulta anexada", {"U_WhsCode_F"}, Traducción, {"Code"}, "Traducción", JoinKind.LeftOuter),
-		    #"Se expandió Traducción" = Table.ExpandTableColumn(#"Consultas combinadas", "Traducción", {"Whs_Hana"}, {"Traducción.Whs_Hana"}),
-		    #"Reemplazar valores nulos" = Table.ReplaceValue(#"Se expandió Traducción", each [Traducción.Whs_Hana], each if [Traducción.Whs_Hana] = null then [WhsCode] else [Traducción.Whs_Hana], Replacer.ReplaceValue, {"Traducción.Whs_Hana"})
-		in
-		    #"Reemplazar valores nulos"
+expression Almacenes = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: 52085d6e-9fee-4ace-85c0-aac1335d3036
 
 	annotation PBI_ResultType = Table
 
-expression TransferenciasRecibidasHANA = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT#(lf)    T1.""WhsCode"",#(lf)    SUM(T1.""Quantity"") AS ""Cantidad"",#(lf)    COUNT(T0.""DocNum"") AS ""Documentos"",#(lf)    T1.""ItemCode"",#(lf)    TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento""#(lf)FROM#(lf)    ""VINOSA_PROD"".""OWTR"" T0#(lf)LEFT JOIN#(lf)    ""VINOSA_PROD"".""WTR1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)WHERE#(lf)    T0.""CreateDate"" >= '2021-01-01'#(lf)    AND (T1.""WhsCode"" LIKE '__XC____'#(lf)    OR T1.""WhsCode"" LIKE '__TD____'#(lf)    OR T1.""WhsCode"" LIKE '__BD____')#(lf)GROUP BY#(lf)    T1.""WhsCode"",#(lf)    T1.""ItemCode"",#(lf)    TO_NVARCHAR(T0.""CreateDate"", 'YYYY-MM') || '-01'", null, [EnableFolding=true])
+expression TransferenciasRecibidasHANA = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: 5b113d66-96dc-4464-ad43-fd977c6cd6cd
 
 	annotation PBI_ResultType = Table
 
-expression ComprasHANA = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT#(lf)    T0.""DocNum"",#(lf)    CAST(T0.""CreateDate"" AS DATE) AS ""CreateDate"",#(lf)    T1.""ItemCode"",#(lf)    CASE#(lf)        WHEN T1.""WhsCode"" = 'GDXC1200' THEN 'GDEX1200'#(lf)        ELSE REPLACE(T1.""WhsCode"", 'XC', 'BD')#(lf)    END AS ""WhsCode"",#(lf)    T1.""Quantity"" AS ""Quantity""#(lf)FROM#(lf)    ""VINOSA_PROD"".""OPDN"" T0#(lf)    INNER JOIN ""VINOSA_PROD"".""PDN1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)WHERE#(lf)    T0.""CreateDate"" >= '2021-01-01'#(lf)    AND T0.""DocStatus"" = 'C'#(lf)    AND T0.""CANCELED"" = ''", null, [EnableFolding=true])
+expression ComprasHANA = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: 379ea0b3-b627-4a1e-9184-4d99c321a202
 
 	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navegación
 
-expression Transferencias =
-		let
-		    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT#(lf)    TO_CHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento"",#(lf)    T1.""ItemCode"",#(lf)    T1.""FromWhsCod"" AS ""WhsCode"",#(lf)    SUM(T1.""Quantity"") AS ""Cantidad"",#(lf)    COUNT(T1.""Quantity"") AS ""Recolecciones"",#(lf)    'Transferencia' AS ""Tipo""#(lf)FROM raw.""SBO_VAMSA_OWTR"" T0#(lf)    LEFT JOIN raw.""SBO_VAMSA_WTR1"" T1 ON T0.""DocEntry"" = T1.""DocEntry""#(lf)WHERE#(lf)    T1.""FromWhsCod"" IN ('010', '018', '080', '160', '210', '230', '270', '280', '104', '084', '164', '214', '274')#(lf)    AND T0.""CreateDate"" >= '20180101'#(lf)GROUP BY#(lf)    TO_CHAR(T0.""CreateDate"", 'YYYY-MM') || '-01',#(lf)    T1.""ItemCode"",#(lf)    T1.""FromWhsCod"";"])
-		in
-		    Origen
+expression Transferencias = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: aaa570de-d213-4b72-9dff-432e31f27da8
 
 	annotation PBI_NavigationStepName = Navegación
 
 	annotation PBI_ResultType = Table
 
-expression Traducción =
-		let
-		    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT T0.""Code"", T0.""U_Whs_Hana"" AS ""Whs_Hana""#(lf)FROM raw.""SBO_VAMSA_@RELACION_ALMACENES"" T0"]),
-		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Code", type text}, {"Whs_Hana", type text}})
-		in
-		    #"Tipo cambiado"
+expression Traducción = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: 5e6fca94-06aa-4ac9-82a5-80015edc0d49
 
 	annotation PBI_ResultType = Table
 
-expression StockPromedioHana =
-		let
-		    Origen = PowerPlatform.Dataflows(null),
-		    Workspaces = Origen{[Id="Workspaces"]}[Data],
-		    #"32012848-5b73-444b-960e-f7d0d22e02e2" = Workspaces{[workspaceId="32012848-5b73-444b-960e-f7d0d22e02e2"]}[Data],
-		    #"a367f546-617d-450f-8920-5f10f8add12e" = #"32012848-5b73-444b-960e-f7d0d22e02e2"{[dataflowId="a367f546-617d-450f-8920-5f10f8add12e"]}[Data],
-		    StockPromedioHana_ = #"a367f546-617d-450f-8920-5f10f8add12e"{[entity="StockPromedioHana",version=""]}[Data],
-		    #"Columnas con nombre cambiado" = Table.RenameColumns(StockPromedioHana_,{{"ItemCode", "COD SAP"}, {"StockPromedio", "Existencias"}, {"Mes", "Fecha"}})
-		in
-		    #"Columnas con nombre cambiado"
+expression StockPromedioHana = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: 8dcaf357-6819-4b51-b34e-b157d704267a
 
 	annotation PBI_NavigationStepName = Navegación
 
 	annotation PBI_ResultType = Table
 
-expression StockPromedioB1TiendasGuadalajara =
-		let
-		    Origen = PowerPlatform.Dataflows(null),
-		    Workspaces = Origen{[Id="Workspaces"]}[Data],
-		    #"32012848-5b73-444b-960e-f7d0d22e02e2" = Workspaces{[workspaceId="32012848-5b73-444b-960e-f7d0d22e02e2"]}[Data],
-		    #"76c71ddb-cdb9-4161-bcee-c62c09e04074" = #"32012848-5b73-444b-960e-f7d0d22e02e2"{[dataflowId="76c71ddb-cdb9-4161-bcee-c62c09e04074"]}[Data],
-		    #"Stock Promedio Tiendas Guadalajara_" = #"76c71ddb-cdb9-4161-bcee-c62c09e04074"{[entity="Stock Promedio Tiendas Guadalajara",version=""]}[Data],
-		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Stock Promedio Tiendas Guadalajara_",{{"Mes", type date}}),
-		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Mes", "Fecha"}, {"_", "Existencias"}, {"ItemCode", "COD SAP"}})
-		in
-		    #"Columnas con nombre cambiado"
+expression StockPromedioB1TiendasGuadalajara = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: 6eda577c-dae4-4caf-993d-775c515a59b1
 
 	annotation PBI_NavigationStepName = Navegación
 
 	annotation PBI_ResultType = Table
 
-expression 'Stock  Promedio Bodegas Externas' =
-		let
-		    Origen = PowerPlatform.Dataflows(null),
-		    Workspaces = Origen{[Id="Workspaces"]}[Data],
-		    #"32012848-5b73-444b-960e-f7d0d22e02e2" = Workspaces{[workspaceId="32012848-5b73-444b-960e-f7d0d22e02e2"]}[Data],
-		    #"b8c1419c-bdd1-452a-b419-e218817f40f3" = #"32012848-5b73-444b-960e-f7d0d22e02e2"{[dataflowId="b8c1419c-bdd1-452a-b419-e218817f40f3"]}[Data],
-		    #"Stock  Promedio Bodegas Externas_" = #"b8c1419c-bdd1-452a-b419-e218817f40f3"{[entity="Stock  Promedio Bodegas Externas",version=""]}[Data],
-		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Stock  Promedio Bodegas Externas_",{{"Mes", "Fecha"}, {"_", "Existencias"}, {"ItemCode", "COD SAP"}}),
-		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Fecha", type date}})
-		in
-		    #"Tipo cambiado"
+expression 'Stock  Promedio Bodegas Externas' = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: f193510d-7a7a-475d-8a83-bcc061937f8a
 
 	annotation PBI_NavigationStepName = Navegación
 
 	annotation PBI_ResultType = Table
 
-expression 'Stock Promedio Tiendas Foráneas' =
-		let
-		    Origen = PowerPlatform.Dataflows(null),
-		    Workspaces = Origen{[Id="Workspaces"]}[Data],
-		    #"32012848-5b73-444b-960e-f7d0d22e02e2" = Workspaces{[workspaceId="32012848-5b73-444b-960e-f7d0d22e02e2"]}[Data],
-		    #"81370d8d-ca42-4dec-9a88-fa1933ba9f38" = #"32012848-5b73-444b-960e-f7d0d22e02e2"{[dataflowId="81370d8d-ca42-4dec-9a88-fa1933ba9f38"]}[Data],
-		    #"Stock Promedio Tiendas Foráneas_" = #"81370d8d-ca42-4dec-9a88-fa1933ba9f38"{[entity="Stock Promedio Tiendas Foráneas",version=""]}[Data],
-		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Stock Promedio Tiendas Foráneas_",{{"Mes", type date}}),
-		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"_", "Existencias"}, {"Mes", "Fecha"}, {"ItemCode", "COD SAP"}})
-		in
-		    #"Columnas con nombre cambiado"
+expression 'Stock Promedio Tiendas Foráneas' = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: bb5e525f-d50b-4cd2-b3f6-d2ad9d8c3bbb
 
 	annotation PBI_NavigationStepName = Navegación
 
 	annotation PBI_ResultType = Table
 
-expression BodegasForaneasExistencia =
-		let
-		    Origen = PowerPlatform.Dataflows(null),
-		    Workspaces = Origen{[Id="Workspaces"]}[Data],
-		    #"32012848-5b73-444b-960e-f7d0d22e02e2" = Workspaces{[workspaceId="32012848-5b73-444b-960e-f7d0d22e02e2"]}[Data],
-		    #"abd91948-78a9-4184-a7a0-35eb06720725" = #"32012848-5b73-444b-960e-f7d0d22e02e2"{[dataflowId="abd91948-78a9-4184-a7a0-35eb06720725"]}[Data],
-		    BodegasForaneasExistencia_ = #"abd91948-78a9-4184-a7a0-35eb06720725"{[entity="BodegasForaneasExistencia",version=""]}[Data],
-		    #"Tipo cambiado" = Table.TransformColumnTypes(BodegasForaneasExistencia_,{{"Mes", type date}}),
-		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Mes", "Fecha"}, {"_", "Existencias"}, {"ItemCode", "COD SAP"}})
-		in
-		    #"Columnas con nombre cambiado"
+expression BodegasForaneasExistencia = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: 9ff3701d-9c63-4076-ba96-918d0b47d76b
 
 	annotation PBI_NavigationStepName = Navegación

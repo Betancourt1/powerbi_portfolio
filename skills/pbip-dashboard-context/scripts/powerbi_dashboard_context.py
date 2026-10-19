@@ -8,6 +8,15 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+try:
+    import yaml
+except ModuleNotFoundError as exc:
+    requirements_path = Path(__file__).resolve().parent.parent / "requirements.txt"
+    raise SystemExit(
+        "PyYAML is required to run powerbi_dashboard_context.py. "
+        f'Install it with: python -m pip install -r "{requirements_path}"'
+    ) from exc
+
 
 SOURCE_KIND_RE = re.compile(r"source\s*=\s*([A-Za-z][A-Za-z0-9_.]*)\(", re.IGNORECASE)
 QUOTED_TABLE_RE = re.compile(r'(?:FROM|JOIN)\s+""([^"]+)""\.""([^"]+)""', re.IGNORECASE)
@@ -303,23 +312,18 @@ def build_dashboard_node(context: dict[str, Any], node_id: str) -> dict[str, Any
 
 
 def dump_yaml(data: Any) -> str:
-    try:
-        import yaml  # type: ignore
+    class NoAliasDumper(yaml.SafeDumper):
+        def ignore_aliases(self, data: Any) -> bool:
+            return True
 
-        class NoAliasDumper(yaml.SafeDumper):
-            def ignore_aliases(self, data: Any) -> bool:
-                return True
-
-        return yaml.dump(
-            data,
-            Dumper=NoAliasDumper,
-            allow_unicode=True,
-            sort_keys=False,
-            default_flow_style=False,
-            width=120,
-        )
-    except Exception:
-        return _fallback_yaml(data)
+    return yaml.dump(
+        data,
+        Dumper=NoAliasDumper,
+        allow_unicode=True,
+        sort_keys=False,
+        default_flow_style=False,
+        width=120,
+    )
 
 
 def write_stdout(text: str, stream: Any = None) -> None:
@@ -1322,42 +1326,6 @@ def _find_page_by_node_id(
         if node_id == page_id or node_id.startswith(f"{page_id}/"):
             return page
     return None
-
-
-def _fallback_yaml(data: Any, indent: int = 0) -> str:
-    spaces = " " * indent
-    if data is None:
-        return "null"
-    if isinstance(data, bool):
-        return "true" if data else "false"
-    if isinstance(data, (int, float)):
-        return str(data)
-    if isinstance(data, str):
-        return json.dumps(data, ensure_ascii=False)
-    if isinstance(data, list):
-        if not data:
-            return "[]"
-        lines = []
-        for item in data:
-            rendered = _fallback_yaml(item, indent + 2)
-            if "\n" in rendered:
-                lines.append(f"{spaces}- {rendered.lstrip()}")
-            else:
-                lines.append(f"{spaces}- {rendered}")
-        return "\n".join(lines)
-    if isinstance(data, dict):
-        if not data:
-            return "{}"
-        lines = []
-        for key, value in data.items():
-            rendered = _fallback_yaml(value, indent + 2)
-            if "\n" in rendered:
-                lines.append(f"{spaces}{key}:")
-                lines.append(rendered)
-            else:
-                lines.append(f"{spaces}{key}: {rendered}")
-        return "\n".join(lines)
-    return json.dumps(str(data), ensure_ascii=False)
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -41,8 +41,8 @@
                   "Property": "Venta estimada para el periodo"
                 }
               },
-              "queryRef": "_medidas.Venta estimada próximos tres meses",
-              "nativeQueryRef": "Venta estimada próximos tres meses"
+              "queryRef": "_medidas.Venta estimada del periodo",
+              "nativeQueryRef": "Venta estimada del periodo"
             },
             {
               "field": {
@@ -55,14 +55,14 @@
                   "Property": "Venta observada periodo anterior"
                 }
               },
-              "queryRef": "_medidas.Venta observada pasados tres meses",
-              "nativeQueryRef": "Venta observada pasados tres meses"
+              "queryRef": "_medidas.Venta observada periodo anterior",
+              "nativeQueryRef": "Venta observada periodo anterior"
             },
             {
               "field": {
                 "NativeVisualCalculation": {
                   "Language": "dax",
-                  "Expression": "([Venta estimada próximos tres meses]-[Venta observada pasados tres meses])/[Venta observada pasados tres meses]",
+                  "Expression": "DIVIDE([Venta estimada del periodo]-[Venta observada periodo anterior], [Venta observada periodo anterior])",
                   "Name": "Crecimiento esperado"
                 }
               },
@@ -171,7 +171,7 @@
             }
           },
           "selector": {
-            "metadata": "_medidas.Venta estimada próximos tres meses"
+            "metadata": "_medidas.Venta estimada del periodo"
           }
         },
         {
@@ -185,7 +185,7 @@
             }
           },
           "selector": {
-            "metadata": "_medidas.Venta observada pasados tres meses"
+            "metadata": "_medidas.Venta observada periodo anterior"
           }
         }
       ]
@@ -217,7 +217,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Crecimiento percibido por almacén'"
+                  "Value": "'Crecimiento esperado por almacén'"
                 }
               }
             },

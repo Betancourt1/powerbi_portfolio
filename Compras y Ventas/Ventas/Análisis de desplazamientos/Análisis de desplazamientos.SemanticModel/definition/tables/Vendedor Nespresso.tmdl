@@ -21,11 +21,14 @@ table 'Vendedor Nespresso'
 		mode: import
 		source =
 				let
-				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT T0.""Code"" AS ""CodVendNespresso"", T0.""Name"" AS ""VendedorNespresso""#(lf)	FROM raw.""SBO_VAMSA_@VENDEDORNESPRESSO""  T0"]),
-				    #"Consulta anexada" = Table.Combine({Origen, z_VendedorNespressoHana})
+					Rows = {1..8},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"CodVendNespresso" = "NES-" & Text.PadStart(Text.From(_), 3, "0"),
+							#"VendedorNespresso" = "Especialista Nespresso " & Text.PadStart(Text.From(_), 2, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"CodVendNespresso", type text}, {"VendedorNespresso", type text}})
 				in
-				    #"Consulta anexada"
-
+					Typed
 	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navegación

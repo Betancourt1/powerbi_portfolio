@@ -63,10 +63,15 @@ table _Combinaciones
 		mode: import
 		source =
 				let
-				    Existencia = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT #(lf)    T0.""ItemCode"", #(lf)    W.""U_WhsCode_F"" AS ""WhsCode"",#(lf)    SUM(Existencias.""OnHand"")#(lf)FROM ""VINOSA_PROD"".""OITM"" T0#(lf)INNER JOIN ""VINOSA_PROD"".""OITW"" Existencias#(lf)    ON T0.""ItemCode"" = Existencias.""ItemCode""#(lf)INNER JOIN ""VINOSA_PROD"".""@RELACION_ALMACENES"" W#(lf)    ON W.""Code"" = Existencias.""WhsCode""#(lf)INNER JOIN (SELECT#(lf)                DISTINCT#(lf)                Articulo.""ItemCode"",#(lf)                Articulo.""ItemName"",#(lf)                (SELECT SUM(Existencia.""OnHand"")#(lf)                 FROM ""VINOSA_PROD"".""OITW"" Existencia#(lf)                 WHERE Existencia.""ItemCode"" = Articulo.""ItemCode""#(lf)                    AND Existencia.""WhsCode"" LIKE_REGEXPR '^..(BD|EX|XC|TD)....$')#(lf)                AS ""Stock Bodegas"",#(lf)                Proveedor.""U_SO1_01AUTORIZARCOM""#(lf)            FROM ""VINOSA_PROD"".""OCRD"" Proveedor#(lf)            INNER JOIN ""VINOSA_PROD"".""OITM"" Articulo#(lf)                ON Proveedor.""CardCode"" = Articulo.""CardCode"") ProductosNoDeTiendas#(lf)            ON ProductosNoDeTiendas.""ItemCode"" = T0.""ItemCode""#(lf)                AND (ProductosNoDeTiendas.""U_SO1_01AUTORIZARCOM"" = 'N' OR ProductosNoDeTiendas.""Stock Bodegas"" > 0)#(lf)WHERE T0.""ItmsGrpCod"" IN ('100', '101', '102') AND T0.""InvntItem"" = 'Y' AND Existencias.""WhsCode"" NOT LIKE '%IAC%'#(lf)GROUP BY#(lf)    T0.""ItemCode"",#(lf)    W.""U_WhsCode_F""", null, [EnableFolding=true]),
-				    #"Columnas con nombre cambiado1" = Table.RenameColumns(Existencia,{{"SUM(OnHand)", "Existencia en piezas"}})
+					Rows = {1..100},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"ItemCode" = "ART-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 100) + 1), 3, "0"),
+							#"WhsCode" = "ALM-" & Text.PadStart(Text.From(Number.Mod(Number.IntegerDivide((Number.Mod(_ - 1, 100) + 1) - 1, 2), 10) + 1), 4, "0"),
+							#"Existencia en piezas" = Number.Round((if (Number.Mod(_ - 1, 100) + 1) <= 12 then 240 + (Number.Mod(_ - 1, 100) + 1) * 9 else if (Number.Mod(_ - 1, 100) + 1) <= 40 then 95 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 11, 70) else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 35 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 7, 45) else 8 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 5, 20)) * (0.85 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 7, 90) / 100), 0)
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"ItemCode", type text}, {"WhsCode", type text}, {"Existencia en piezas", type number}})
 				in
-				    #"Columnas con nombre cambiado1"
+					Typed
 
 	changedProperty = IsHidden
 

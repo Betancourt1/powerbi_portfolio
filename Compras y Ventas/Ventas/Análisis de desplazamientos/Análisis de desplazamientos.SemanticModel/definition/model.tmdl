@@ -40,7 +40,6 @@ ref table _Measures
 ref table LocalDateTable_a002a6b0-b7d9-442f-bf07-07250b3d8047
 ref table LocalDateTable_a5804274-1d68-4670-a102-e6e5a95c9e2e
 ref table 'y_Parámetro de Matriz Personalizable'
-ref table LocalDateTable_3de1df8b-d5fc-46a4-a2b2-8e1a61100909
 
 ref role 'Puerto Vallarta'
 ref role 'San Luis Potosí'

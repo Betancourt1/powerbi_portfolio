@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Artículos","ArtículosHANA","Desplazamientos","HistorialExistencias","Almacenes","Existencias Hoy","Transferencias","Transferencias Recibidas H","Compras H","Traducción","VentasHana","AlmacenesII","TransferenciasHANA","TransferenciasRecibidasHANA","ComprasHANA","StockIntralog","StockPromedioHana","StockPromedioB1TiendasGuadalajara","Stock  Promedio Bodegas Externas","Stock Promedio Tiendas Foráneas","BodegasForaneasExistencia"]
+annotation PBI_QueryOrder = ["Artículos","ArtículosHANA","Desplazamientos","HistorialExistencias","Almacenes","Existencias Hoy","Transferencias","Transferencias Recibidas H","Compras H","Traducción","VentasHana","AlmacenesII","TransferenciasHANA","TransferenciasRecibidasHANA","ComprasHANA","StockIntralog","StockPromedioHana","StockPromedioB1TiendasGuadalajara","Stock  Promedio Bodegas Externas","Stock Promedio Tiendas Foráneas","BodegasForaneasExistencia","Combinaciones"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 

@@ -21,11 +21,14 @@ table Categoría
 		mode: import
 		source =
 				let
-				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT T0.""Code"" AS ""U_CATEGORIA"", T0.""Name"" AS ""Categoria"" FROM raw.""SBO_VAMSA_@CATEGORIA""  T0	"]),
-				    #"Consulta anexada" = Table.Combine({Origen, z_CategoriaHana})
+					Rows = {1..8},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"U_CATEGORIA" = "CAT-" & Text.PadStart(Text.From(_), 2, "0"),
+							#"Categoria" = if _ = 1 then "Vinos" else if _ = 2 then "Licores" else if _ = 3 then "Destilados" else if _ = 4 then "Cervezas" else if _ = 5 then "Bebidas sin alcohol" else if _ = 6 then "Accesorios" else if _ = 7 then "Máquinas" else "Cápsulas"
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"U_CATEGORIA", type text}, {"Categoria", type text}})
 				in
-				    #"Consulta anexada"
-
+					Typed
 	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navegación

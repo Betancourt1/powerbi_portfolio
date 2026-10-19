@@ -95,14 +95,14 @@ table Clientes
 
 		annotation SummarizationSetBy = Automatic
 
-	column ClientesPrioridad = IF(ISBLANK(RELATED(z_ClientesRodrigoRamos[CardCode])), "No Prioritario", "Prioritario")
+	column ClientesPrioridad = IF(MOD(VALUE(RIGHT(Clientes[CardCode], 3)), 5) = 0, "Prioritario", "No Prioritario")
 		displayFolder: _ColumnasCalculadas
 		lineageTag: 13c97687-8dd0-4703-a29e-089675331acd
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
-	column CLIENTE_PE_VENTAS = IF(ISBLANK(RELATED(z_ClientesPEOT[COD CLIENTE])), "No Tuvo Precio Especial", "Tuvo Precio Especial")
+	column CLIENTE_PE_VENTAS = IF(VALUE(RIGHT(Clientes[CardCode], 3)) <= 20, "Tuvo Precio Especial", "No Tuvo Precio Especial")
 		displayFolder: _ColumnasCalculadas
 		lineageTag: cfc2843e-87dc-4512-a6ce-f16b2a794594
 		summarizeBy: none
@@ -158,15 +158,25 @@ table Clientes
 		mode: import
 		source =
 				let
-				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT#(lf)    ""CardCode"",#(lf)    ""CardName"",#(lf)    ""CardFName"",#(lf)    ""U_RFC"",#(lf)    ""AliasName"",#(lf)    ""QryGroup20"" AS ""Propiedad Especial Diageo"",#(lf)    ""QryGroup27"" AS ""Propiedad Especial Pernod"",#(lf)    ""QryGroup43"" AS ""Propiedad Precios Especiales"",#(lf)    ""SlpCode"",#(lf)    ""U_VENDEDORNESPRESSO"" AS ""CodVendNespresso"",#(lf)    ""CardFName"" AS ""Nombre Comercial"",#(lf)	CASE WHEN COALESCE(T0.""U_CANAL_VENTAS"", '-1') = '-1' THEN#(lf)		CASE WHEN LEFT(T0.""CardCode"", 1) = 'E' THEN 'E-COMMERCE'#(lf)		ELSE#(lf)			CASE WHEN T0.""CardCode"" IN ('C020001', 'C030001', 'C030011', 'C030149', 'C03030030', 'C03030388', 'C040001',#(lf)			'C050001', 'C060001', 'C070001', 'C090001', 'C120001', 'C130001', 'C140001', 'C150001', 'C160001', 'C170001',#(lf)			'C180001', 'C210001', 'C220001', 'C220003', 'C220004', 'C220006', 'C220008', 'C230001', 'C240001', 'C240002',#(lf)			'G07061', 'NH90018', 'NH90020', 'NH90021', 'NH90022', 'NH90023', 'NH90024',#(lf)			'C230011') OR LEFT(T0.""CardCode"", 1) = 'T' THEN 'PARTICULAR'#(lf)			ELSE#(lf)				CASE WHEN LEFT(T0.""CardCode"", 4) =  'PERS' THEN 'INTERNOS VA'#(lf)				ELSE#(lf)					'PARTICULAR'#(lf)				END#(lf)			END#(lf)		END#(lf)	ELSE T0.""U_CANAL_VENTAS""#(lf)	END AS ""Canal de Venta""#(lf)FROM raw.""SBO_VAMSA_OCRD"" T0#(lf)WHERE ""CardType"" = 'C'"]),
-				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"SlpCode", type text}}),
-				    #"Consulta anexada" = Table.Combine({#"Tipo cambiado", z_ClientesHana}),
-				    #"Texto en mayúsculas" = Table.TransformColumns(#"Consulta anexada",{{"CardCode", Text.Upper, type text}}),
-				    #"Filas ordenadas" = Table.Sort(#"Texto en mayúsculas",{{"SlpCode", Order.Descending}}),
-				    #"Duplicados quitados" = Table.Distinct(#"Filas ordenadas", {"CardCode"})
+					Rows = {1..60},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"CardCode" = "CLI-" & Text.PadStart(Text.From((Number.Mod(_ - 1, 60) + 1)), 3, "0"),
+							#"CardName" = "Cliente sintético " & Text.PadStart(Text.From((Number.Mod(_ - 1, 60) + 1)), 3, "0"),
+							#"SlpCode" = "VEN-" & Text.PadStart(Text.From((Number.Mod((Number.Mod(_ - 1, 60) + 1) - 1, 12) + 1)), 3, "0"),
+							#"CodVendNespresso" = "NES-" & Text.PadStart(Text.From((Number.Mod((Number.Mod(_ - 1, 60) + 1) - 1, 8) + 1)), 3, "0"),
+							#"Nombre Comercial" = "Cliente sintético " & Text.PadStart(Text.From((Number.Mod(_ - 1, 60) + 1)), 3, "0"),
+							#"AliasName" = "Cliente sintético " & Text.PadStart(Text.From((Number.Mod(_ - 1, 60) + 1)), 3, "0"),
+							#"CardFName" = "Cliente sintético " & Text.PadStart(Text.From((Number.Mod(_ - 1, 60) + 1)), 3, "0"),
+							#"Propiedad Especial Diageo" = if Number.Mod((Number.Mod(_ - 1, 60) + 1), 5) = 0 then "Y" else "N",
+							#"Propiedad Especial Pernod" = if Number.Mod((Number.Mod(_ - 1, 60) + 1), 7) = 0 then "Y" else "N",
+							#"U_RFC" = "RFC" & Text.PadStart(Text.From((Number.Mod(_ - 1, 60) + 1)), 6, "0") & "AAA",
+							#"Propiedad Precios Especiales" = if (Number.Mod(_ - 1, 60) + 1) <= 20 then "Y" else "N",
+							#"LicTradNum" = "RFC" & Text.PadStart(Text.From((Number.Mod(_ - 1, 60) + 1)), 6, "0") & "AAA",
+							#"Canal de Venta" = if Number.Mod((Number.Mod(_ - 1, 60) + 1), 5) = 0 then "E-commerce" else if Number.Mod((Number.Mod(_ - 1, 60) + 1), 5) = 1 then "Retail" else if Number.Mod((Number.Mod(_ - 1, 60) + 1), 5) = 2 then "Mayorista" else if Number.Mod((Number.Mod(_ - 1, 60) + 1), 5) = 3 then "Horeca" else "Corporativo"
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"CardCode", type text}, {"CardName", type text}, {"SlpCode", type text}, {"CodVendNespresso", type text}, {"Nombre Comercial", type text}, {"AliasName", type text}, {"CardFName", type text}, {"Propiedad Especial Diageo", type text}, {"Propiedad Especial Pernod", type text}, {"U_RFC", type text}, {"Propiedad Precios Especiales", type text}, {"LicTradNum", type text}, {"Canal de Venta", type text}})
 				in
-				    #"Duplicados quitados"
-
+					Typed
 	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navegación

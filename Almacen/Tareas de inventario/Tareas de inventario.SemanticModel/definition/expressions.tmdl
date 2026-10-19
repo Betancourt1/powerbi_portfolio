@@ -1,10 +1,4 @@
-expression _medidas =
-		let
-		    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [z = _t]),
-		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"z", type text}}),
-		    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"z"})
-		in
-		    #"Columnas quitadas"
+expression _medidas = #table({"synthetic_note"}, {{ "Synthetic source removed" }})
 	lineageTag: a5d37966-7e50-4ca2-be03-b7d533eddc8b
 
 	annotation PBI_ResultType = Table

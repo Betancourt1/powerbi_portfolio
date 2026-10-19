@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "1d331d7118db95112df7",
   "position": {
     "x": 496,
@@ -95,7 +95,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'CEDIS GDL'"
+                                "Value": "'ALM-0001'"
                               }
                             }
                           ]

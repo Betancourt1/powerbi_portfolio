@@ -25,8 +25,6 @@ table 'Existencias Hoy'
 
 		changedProperty = IsHidden
 
-		changedProperty = DataType
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDecimal":true}
@@ -46,8 +44,6 @@ table 'Existencias Hoy'
 		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
 
 	column WhsCodePlusItemCode_ExistenciasToday = CONCATENATE('Existencias Hoy'[WhsCode], CONCATENATE("-",'Existencias Hoy'[COD SAP]))
 		isHidden
@@ -71,23 +67,16 @@ table 'Existencias Hoy'
 		mode: import
 		source =
 				let
-				    Origen = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT
-				    ""ItemCode"" AS ""COD SAP"",
-				    ""OnHand"" AS ""Existencias"",
-				    ""WhsCode"" AS ""WhsCode"",
-				    CURRENT_DATE AS ""Fecha""
-				FROM
-				    ""VINOSA_PROD"".""OITW""
-				WHERE
-				    ""WhsCode"" LIKE '__BD____' OR
-				    ""WhsCode"" LIKE '__TD____' OR
-				    ""WhsCode"" LIKE '__XC____' OR
-				    ""WhsCode"" LIKE '__TR____' OR
-				    ""WhsCode"" LIKE '__MM00__' OR
-				    ""WhsCode"" LIKE '__EX____'", null, [EnableFolding=true]),
-				    #"Tipo cambiado1" = Table.TransformColumnTypes(Origen,{{"Fecha", type date}})
+					Rows = {1..200},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"COD SAP" = "ART-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 200) + 1), 3, "0"),
+							#"Existencias" = 10 + Number.Mod(_ * 3, 250),
+							#"Fecha" = DateTime.From(Date.AddMonths(#date(2024, 1, 1), Number.Mod(_ - 1, 36))),
+							#"WhsCode" = "ALM-" & Text.PadStart(Text.From(Number.Mod(Number.IntegerDivide((Number.Mod(_ - 1, 200) + 1) - 1, 2), 10) + 1), 4, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"COD SAP", type text}, {"Existencias", Int64.Type}, {"Fecha", type datetime}, {"WhsCode", type text}})
 				in
-				    #"Tipo cambiado1"
+					Typed
 
 	changedProperty = IsHidden
 

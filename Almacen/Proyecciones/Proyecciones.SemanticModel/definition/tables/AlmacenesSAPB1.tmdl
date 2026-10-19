@@ -28,11 +28,14 @@ table AlmacenesSAPB1
 		mode: import
 		source =
 				let
-				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT * FROM raw.""SBO_VAMSA_@RELACION_ALMACENES"""]),
-
-				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Name", "U_Almacen_Relacionado", "U_Tipo_Almacen", "U_Almacen_Ventas", "U_WhsCode_F", "U_Tipo_Conta"})
+					Rows = {1..10},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"Code" = "ALM-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 10) + 1), 4, "0"),
+							#"U_Whs_Hana" = "ALM-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 10) + 1), 4, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"Code", type text}, {"U_Whs_Hana", type text}})
 				in
-				    #"Columnas quitadas"
+					Typed
 
 	changedProperty = IsHidden
 

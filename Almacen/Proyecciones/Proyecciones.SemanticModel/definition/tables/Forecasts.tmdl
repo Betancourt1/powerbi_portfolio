@@ -27,8 +27,6 @@ table Forecasts
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation UnderlyingDateTimeDataType = Date
-
 	column y_hat
 		dataType: double
 		formatString: 0.00
@@ -114,10 +112,23 @@ table Forecasts
 		mode: import
 		source =
 				let
-				    Origen = Value.NativeQuery(PostgreSQL.Database("aws-0-us-west-1.pooler.supabase.com", "postgres"), "SELECT f.*, t.best_model, t.zeros_ratio, t.cv_interarrival, t.cv_demand, t.generated_at FROM forecasts f INNER JOIN timeseries t ON f.serie_id = t.serie_id ", null, [EnableFolding=true]),
-				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"fecha", type date}})
+					Rows = {1..900},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"id" = _,
+							#"serie_id" = "ART-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 100) + 1), 3, "0") & "-" & "ALM-" & Text.PadStart(Text.From(Number.Mod(Number.IntegerDivide((Number.Mod(_ - 1, 100) + 1) - 1, 2), 10) + 1), 4, "0"),
+							#"fecha" = DateTime.From(Date.AddMonths(#date(2026, 7, 1), Number.IntegerDivide(_ - 1, 100))),
+							#"y_hat" = Number.Round((let item = (Number.Mod(_ - 1, 100) + 1), month = (174 + Number.IntegerDivide(_ - 1, 100)), base = (if (Number.Mod(_ - 1, 100) + 1) <= 12 then 240 + (Number.Mod(_ - 1, 100) + 1) * 9 else if (Number.Mod(_ - 1, 100) + 1) <= 40 then 95 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 11, 70) else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 35 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 7, 45) else 8 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 5, 20)), season = 1 + 0.14 * Number.Sin((Number.Mod(month, 12) + 1) * 0.523599) + (if Number.Mod(month, 12) >= 10 then 0.16 else 0) - (if Number.Mod(month, 12) = 0 then 0.07 else 0), trend = 1 + month * 0.0011, noise = 1 + (Number.Mod(item * 17 + month * 7, 9) - 4) / 100, value = base * season * trend * noise in List.Max({1, value})), 2),
+							#"lower_bound" = Number.Round((let item = (Number.Mod(_ - 1, 100) + 1), month = (174 + Number.IntegerDivide(_ - 1, 100)), base = (if (Number.Mod(_ - 1, 100) + 1) <= 12 then 240 + (Number.Mod(_ - 1, 100) + 1) * 9 else if (Number.Mod(_ - 1, 100) + 1) <= 40 then 95 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 11, 70) else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 35 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 7, 45) else 8 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 5, 20)), season = 1 + 0.14 * Number.Sin((Number.Mod(month, 12) + 1) * 0.523599) + (if Number.Mod(month, 12) >= 10 then 0.16 else 0) - (if Number.Mod(month, 12) = 0 then 0.07 else 0), trend = 1 + month * 0.0011, noise = 1 + (Number.Mod(item * 17 + month * 7, 9) - 4) / 100, value = base * season * trend * noise in List.Max({1, value})) * 0.84, 2),
+							#"upper_bound" = Number.Round((let item = (Number.Mod(_ - 1, 100) + 1), month = (174 + Number.IntegerDivide(_ - 1, 100)), base = (if (Number.Mod(_ - 1, 100) + 1) <= 12 then 240 + (Number.Mod(_ - 1, 100) + 1) * 9 else if (Number.Mod(_ - 1, 100) + 1) <= 40 then 95 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 11, 70) else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 35 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 7, 45) else 8 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 5, 20)), season = 1 + 0.14 * Number.Sin((Number.Mod(month, 12) + 1) * 0.523599) + (if Number.Mod(month, 12) >= 10 then 0.16 else 0) - (if Number.Mod(month, 12) = 0 then 0.07 else 0), trend = 1 + month * 0.0011, noise = 1 + (Number.Mod(item * 17 + month * 7, 9) - 4) / 100, value = base * season * trend * noise in List.Max({1, value})) * 1.18, 2),
+							#"best_model" = if (Number.Mod(_ - 1, 100) + 1) <= 35 then "holtwinters" else if (Number.Mod(_ - 1, 100) + 1) <= 80 then "auto_arima" else "croston",
+							#"zeros_ratio" = Number.Round(if (Number.Mod(_ - 1, 100) + 1) <= 40 then 0.03 else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 0.12 else 0.28, 2),
+							#"cv_interarrival" = Number.Round(if (Number.Mod(_ - 1, 100) + 1) <= 40 then 0.35 else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 0.65 else 1.1, 2),
+							#"cv_demand" = Number.Round(if (Number.Mod(_ - 1, 100) + 1) <= 40 then 0.22 else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 0.42 else 0.78, 2),
+							#"generated_at" = DateTime.From(Date.AddMonths(#date(2026, 6, 1), 0))
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"id", Int64.Type}, {"serie_id", type text}, {"fecha", type datetime}, {"y_hat", type number}, {"lower_bound", type number}, {"upper_bound", type number}, {"best_model", type text}, {"zeros_ratio", type number}, {"cv_interarrival", type number}, {"cv_demand", type number}, {"generated_at", type datetime}})
 				in
-				    #"Tipo cambiado"
+					Typed
 
 	annotation PBI_NavigationStepName = Navegación
 

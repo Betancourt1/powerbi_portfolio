@@ -6,3 +6,7 @@ MIGRACION_DWH.md
 *.ps1
 *.csv
 MIGRACION_DWH.md
+dist/
+tmp/
+__pycache__/
+*.pyc

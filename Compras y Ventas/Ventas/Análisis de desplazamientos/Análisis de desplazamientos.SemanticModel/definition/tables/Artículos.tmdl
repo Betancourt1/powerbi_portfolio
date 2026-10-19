@@ -207,14 +207,25 @@ table Artículos
 		mode: import
 		source =
 				let
-				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT#(lf)    T0.""ItemCode"",#(lf)    T0.""CreateDate"",#(lf)    T0.""ItemName"",#(lf)    T0.""InvntItem"",#(lf)    T0.""CardCode"",#(lf)    T0.""QryGroup30"" AS ""Propiedad Precio Especial"",#(lf)    T0.""QryGroup9"" AS ""Propiedad Producto Prioritario"",#(lf)    T0.""PurPackUn"",#(lf)    T0.""BVolume"",#(lf)    T0.""U_CATEGORIA"",#(lf)    (SELECT S.""Name"" FROM raw.""SBO_VAMSA_@SUBCATEGORIA"" S WHERE T0.""U_SUBCATEGORIA"" = S.""Code"") AS ""U_SUBCATEGORIA"",#(lf)    T0.""U_PAIS"",#(lf)    T0.""CodeBars""#(lf)FROM raw.""SBO_VAMSA_OITM"" T0#(lf)WHERE T0.""ItemCode"" <> '287'"]),
-				    #"Consulta anexada" = Table.Combine({Origen, z_ArtículosHana}),
-				    #"Filas ordenadas" = Table.Sort(#"Consulta anexada",{{"U_CATEGORIA", Order.Descending}}),
-				    #"Duplicados quitados" = Table.Distinct(#"Filas ordenadas", {"ItemCode"}),
-				    #"Filas filtradas" = Table.SelectRows(#"Duplicados quitados", each [ItemCode] <> "13084")
+					Rows = {1..200},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"ItemCode" = "ART-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 200) + 1), 3, "0"),
+							#"ItemName" = if (Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1) = 8 then "CAPS SINTÉTICA " & (if Number.Mod(Number.IntegerDivide((Number.Mod(_ - 1, 200) + 1), 8), 2) = 0 then "C/10 " else "C/50 ") & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 3, "0") else if (Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1) = 7 then "MAQ SINTÉTICA " & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 3, "0") else (if (Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1) = 1 then "Vinos" else if (Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1) = 2 then "Licores" else if (Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1) = 3 then "Destilados" else if (Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1) = 4 then "Cervezas" else if (Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1) = 5 then "Bebidas sin alcohol" else if (Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1) = 6 then "Accesorios" else if (Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1) = 7 then "Máquinas" else "Cápsulas") & " " & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 3, "0"),
+							#"InvntItem" = "Y",
+							#"CardCode" = if (Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1) = 8 then (if Number.Mod(Number.IntegerDivide((Number.Mod(_ - 1, 200) + 1), 8), 2) = 0 then "PR0095" else "PM0381") else "PROV-" & Text.PadStart(Text.From(3 + Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 10)), 3, "0"),
+							#"PurPackUn" = Text.From(if Number.Mod((Number.Mod(_ - 1, 200) + 1), 4) = 0 then 24 else if Number.Mod((Number.Mod(_ - 1, 200) + 1), 3) = 0 then 12 else 6),
+							#"BVolume" = Text.From(if (Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1) = 8 then 50 else if Number.Mod((Number.Mod(_ - 1, 200) + 1), 3) = 0 then 1000 else 750),
+							#"U_CATEGORIA" = "CAT-" & Text.PadStart(Text.From((Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 8) + 1)), 2, "0"),
+							#"U_SUBCATEGORIA" = "Subcategoría " & Text.PadStart(Text.From(Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 16) + 1), 2, "0"),
+							#"U_PAIS" = if Number.Mod((Number.Mod(_ - 1, 200) + 1), 6) = 0 then "México" else if Number.Mod((Number.Mod(_ - 1, 200) + 1), 6) = 1 then "España" else if Number.Mod((Number.Mod(_ - 1, 200) + 1), 6) = 2 then "Francia" else if Number.Mod((Number.Mod(_ - 1, 200) + 1), 6) = 3 then "Chile" else if Number.Mod((Number.Mod(_ - 1, 200) + 1), 6) = 4 then "Argentina" else "Italia",
+							#"CodeBars" = "750100" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 7, "0"),
+							#"Propiedad Precio Especial" = if (Number.Mod(_ - 1, 200) + 1) <= 60 then "Y" else "N",
+							#"CreateDate" = DateTime.From(Date.AddDays(#date(2021, 1, 1), Number.Mod((Number.Mod(_ - 1, 200) + 1) * 17, 1095))),
+							#"Propiedad Producto Prioritario" = if (Number.Mod(_ - 1, 200) + 1) <= 50 then "Y" else "N"
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"ItemCode", type text}, {"ItemName", type text}, {"InvntItem", type text}, {"CardCode", type text}, {"PurPackUn", type text}, {"BVolume", type text}, {"U_CATEGORIA", type text}, {"U_SUBCATEGORIA", type text}, {"U_PAIS", type text}, {"CodeBars", type text}, {"Propiedad Precio Especial", type text}, {"CreateDate", type datetime}, {"Propiedad Producto Prioritario", type text}})
 				in
-				    #"Filas filtradas"
-
+					Typed
 	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navegación

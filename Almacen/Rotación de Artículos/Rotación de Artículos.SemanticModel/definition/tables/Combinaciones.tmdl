@@ -118,10 +118,10 @@ table Combinaciones
 		lineageTag: c8c8d40a-ae74-411f-b519-662ad2592018
 
 	column 'COD SAP'
+		dataType: string
 		lineageTag: 353d5890-6dd9-47c3-abbd-8a382ae2e2ca
 		summarizeBy: none
-		isNameInferred
-		sourceColumn: HistorialExistencias[COD SAP]
+		sourceColumn: COD SAP
 
 		annotation SummarizationSetBy = Automatic
 
@@ -327,10 +327,10 @@ table Combinaciones
 		annotation PBI_FormatHint = {"currencyCulture":"es-MX"}
 
 	column 'Traducción.Whs_Hana'
+		dataType: string
 		lineageTag: 7cda99fd-d08d-4178-8e35-230fc0db4edc
 		summarizeBy: none
-		isNameInferred
-		sourceColumn: HistorialExistencias[Traducción.Whs_Hana]
+		sourceColumn: Traducción.Whs_Hana
 
 		annotation SummarizationSetBy = Automatic
 
@@ -664,16 +664,18 @@ table Combinaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	partition Combinaciones = calculated
+	partition Combinaciones = m
 		mode: import
-		source = ```
-				SUMMARIZE(
-				    HistorialExistencias,
-				    [COD SAP],
-				    [Traducción.Whs_Hana]
-				)
-				
-				```
+		source =
+				let
+					Rows = {1..200},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"COD SAP" = "ART-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 200) + 1), 3, "0"),
+							#"Traducción.Whs_Hana" = "ALM-" & Text.PadStart(Text.From(Number.Mod(Number.IntegerDivide((Number.Mod(_ - 1, 200) + 1) - 1, 2), 10) + 1), 4, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"COD SAP", type text}, {"Traducción.Whs_Hana", type text}})
+				in
+					Typed
 
 	annotation PBI_Id = 68ac3870da1c4f5c982714173bd54541
 

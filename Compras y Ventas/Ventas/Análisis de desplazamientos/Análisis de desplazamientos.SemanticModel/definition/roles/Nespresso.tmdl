@@ -1,7 +1,7 @@
 role Nespresso
 	modelPermission: read
 
-	tablePermission Proveedor = [NombreProveedor] == "NESPRESSO MEXICO SA DE CV"
+	tablePermission Proveedor = [NombreProveedor] == "Nespresso Sintético"
 
 	tablePermission 'y_Tabla Calendario' = [Año] >= 2023
 

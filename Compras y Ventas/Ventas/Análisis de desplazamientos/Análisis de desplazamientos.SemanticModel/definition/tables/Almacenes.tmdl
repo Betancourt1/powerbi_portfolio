@@ -6116,7 +6116,7 @@ table Almacenes
 			    "CDMX", "GDEX2900",
 			    "LOS CABOS", "GDEX3000",
 			    "POP UP PERNOD ANDARES", "GDEV0008",
-			    "Dile a Betancourt que este código de almacén no está mapeado, bobo")
+			    Almacenes[Código de almacén hijo])
 		displayFolder: _ColumnasCalculadas
 		lineageTag: c7f1c55a-d0ba-424d-9d89-e35e78559a5b
 		summarizeBy: none
@@ -6146,17 +6146,18 @@ table Almacenes
 		mode: import
 		source =
 				let
-				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT T0.""Code"" AS ""WhsCode"", T0.""U_Whs_Hana"",#(lf)T0.""U_Almacen_Relacionado"" AS ""Almacen_Relacionado"",#(lf)T0.""U_Tipo_Almacen"" AS ""Tipo_Almacen""#(lf)FROM raw.""SBO_VAMSA_@RELACION_ALMACENES""  T0#(lf);"]),
-				    #"Consulta anexada" = Table.Combine({Origen, z_AlmacenesHana}),
-				    #"Consultas combinadas" = Table.NestedJoin(#"Consulta anexada", {"U_Whs_Hana"}, z_AlmacenesHana, {"WhsCode"}, "AlmacenesHana", JoinKind.LeftOuter),
-				    #"Se expandió AlmacenesHana" = Table.ExpandTableColumn(#"Consultas combinadas", "AlmacenesHana", {"Almacen_Relacionado"}, {"AlmacenesHana.Almacen_Relacionado"}),
-				    #"Columnas quitadas" = Table.RemoveColumns(#"Se expandió AlmacenesHana",{"Descripción de almacén"}),
-				    #"Consultas combinadas1" = Table.NestedJoin(#"Columnas quitadas", {"U_Whs_Hana"}, z_AlmacenesHana, {"WhsCode"}, "z_AlmacenesHana", JoinKind.LeftOuter),
-				    #"Se expandió z_AlmacenesHana" = Table.ExpandTableColumn(#"Consultas combinadas1", "z_AlmacenesHana", {"Descripción de almacén"}, {"z_AlmacenesHana.Descripción de almacén"}),
-				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Se expandió z_AlmacenesHana",{{"z_AlmacenesHana.Descripción de almacén", "Almacén hijo"}, {"WhsCode", "Código de almacén hijo"}})
+					Rows = {1..10},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"Código de almacén hijo" = "ALM-" & Text.PadStart(Text.From(_), 4, "0"),
+							#"Almacen_Relacionado" = if _ = 1 then "Matriz" else if _ = 2 then "Norte" else if _ = 3 then "Sur" else if _ = 4 then "Centro" else if _ = 5 then "Occidente" else if _ = 6 then "Oriente" else if _ = 7 then "Bajío" else if _ = 8 then "Pacífico" else if _ = 9 then "Altiplano" else "Sureste",
+							#"Tipo_Almacen" = if _ <= 6 then "Tienda" else "CEDIS",
+							#"U_Whs_Hana" = "ALM-" & Text.PadStart(Text.From(_), 4, "0"),
+							#"AlmacenesHana.Almacen_Relacionado" = if _ = 1 then "Matriz" else if _ = 2 then "Norte" else if _ = 3 then "Sur" else if _ = 4 then "Centro" else if _ = 5 then "Occidente" else if _ = 6 then "Oriente" else if _ = 7 then "Bajío" else if _ = 8 then "Pacífico" else if _ = 9 then "Altiplano" else "Sureste",
+							#"Almacén hijo" = if _ = 1 then "Matriz" else if _ = 2 then "Norte" else if _ = 3 then "Sur" else if _ = 4 then "Centro" else if _ = 5 then "Occidente" else if _ = 6 then "Oriente" else if _ = 7 then "Bajío" else if _ = 8 then "Pacífico" else if _ = 9 then "Altiplano" else "Sureste"
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"Código de almacén hijo", type text}, {"Almacen_Relacionado", type text}, {"Tipo_Almacen", type text}, {"U_Whs_Hana", type text}, {"AlmacenesHana.Almacen_Relacionado", type text}, {"Almacén hijo", type text}})
 				in
-				    #"Columnas con nombre cambiado"
-
+					Typed
 	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navegación

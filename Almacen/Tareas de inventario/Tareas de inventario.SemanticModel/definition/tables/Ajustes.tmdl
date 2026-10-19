@@ -46,10 +46,15 @@ table Ajustes
 		mode: import
 		source =
 				let
-				    Origen = Sql.Database("192.168.1.7", "WMS", [Query="SELECT#(lf)    DISTINCT#(lf)    T0.Comment1 AS 'Comentario Tarea',#(lf)    T3.Comment1 AS 'Comentario Ajuste',#(lf)    T3.ERPDocNumber AS DocNum#(lf)FROM Documents T0#(lf)         INNER JOIN RelatedDocuments T2#(lf)                    ON T0.DocumentID = T2.OriginDocumentID#(lf)         INNER JOIN Documents T3#(lf)                    ON T2.DestinationDocumentID = T3.DocumentID#(lf)WHERE T0.TypeID = '7'#(lf)  AND ISNULL(T3.ERPDocNumber, '-1') <> '-1'#(lf)  AND T3.ERPDocNumber <> 'N/A';"]),
-				    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"Comentario Ajuste", "comentario de ajuste"}, {"Comentario Tarea", "comentario de tarea"}, {"DocNum", "docnum"}})
+					Rows = {1..80},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"comentario de tarea" = "Ajuste relacionado con tarea #" & Text.From(_) & ". Validación de inventario.",
+							#"comentario de ajuste" = if Number.Mod(_, 3) = 0 then "Sobrante autorizado" else if Number.Mod(_, 3) = 1 then "Faltante documentado" else "Conteo conciliado",
+							#"docnum" = "DOC-" & Text.PadStart(Text.From(_), 5, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"comentario de tarea", type text}, {"comentario de ajuste", type text}, {"docnum", type text}})
 				in
-				    #"Columnas con nombre cambiado"
+					Typed
 
 	annotation PBI_ResultType = Table
 

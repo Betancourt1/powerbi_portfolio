@@ -30,12 +30,15 @@ table Consecutivo
 		mode: import
 		source =
 				let
-				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bVPBTsJAEP2VDWcOgopw1JqgCRgihJgQD0M7Ysmy02y7Rv16d8bS3ZZemnlv307fvE53u8FoMBwkmOWlmjvIQMMRLHguRu/D3WDsuU2OJgN1aAlrcp5p0V0H6uWpVfPpjWceKMMDqFVFalvBJcG6W0+vFyv1ih9kT9BBrJhwbzAHOPGjDfj8Lrw7vKlDsG5a977fQ1lR2UGsmHnu/pgf8zQUzI+uGPt+FsuokiNOdYPWgqEvaNVyzGEuwfyCybWmNhDBde1jnfNFtUAy0Ka0UCLmUBdU4K9aQoUyQz1oixUtB7sFrdGHCTooI050HG9COpfs60IO7pp9WdKRDFoowycMlGinkRNvt4NEwt3ApM70rRwH/OBStDlEQzWMaKQDOVPZnyA5E6IYN443vjmdnE4pWI44UXPyK3+b1NrZaGUaSlQcefIJhdMVFph2UDNZ9F+5AvtGnDQ7pRL0nukCiyza5heHXyTfC2y81B1erk0bE8/fFRTQhWejCypVAntZna5FGeRx+dbnftYTrRr/h6vGrWzf/wA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"#" = _t, #"Nombre Cuenta" = _t, Sucursales = _t]),
-				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"#", Int64.Type}, {"Nombre Cuenta", type text}}),
-				    #"Filas ordenadas" = Table.Sort(#"Tipo cambiado",{{"#", Order.Ascending}})
+					Rows = {1..100},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"#" = _,
+							#"Nombre Cuenta" = "Nombre Cuenta " & Text.PadStart(Text.From(_), 3, "0"),
+							#"Sucursales" = "Sucursales " & Text.PadStart(Text.From(_), 3, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"#", Int64.Type}, {"Nombre Cuenta", type text}, {"Sucursales", type text}})
 				in
-				    #"Filas ordenadas"
-
+					Typed
 	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navegación

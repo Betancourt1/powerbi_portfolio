@@ -1,0 +1,4 @@
+interface:
+  display_name: "Toggle PBIP Views"
+  short_description: "Alternate PBIP visual groups with bookmarks"
+  default_prompt: "Use $toggle-pbip-views to create a non-destructive bookmark navigator that switches between overlapping PBIP visual groups."

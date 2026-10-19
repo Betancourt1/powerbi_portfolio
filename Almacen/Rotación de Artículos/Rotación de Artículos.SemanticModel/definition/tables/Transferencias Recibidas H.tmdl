@@ -15,8 +15,6 @@ table 'Transferencias Recibidas H'
 		summarizeBy: sum
 		sourceColumn: Cantidad
 
-		changedProperty = DataType
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -73,14 +71,18 @@ table 'Transferencias Recibidas H'
 		mode: import
 		source =
 				let
-				    Origen = PostgreSQL.Database("192.168.1.33:5432", "medallion", [Query="SELECT#(lf)	T1.""WhsCode"",#(lf)	SUM(T1.""Quantity"") AS ""Cantidad"",#(lf)	COUNT(""DocNum"") AS ""Documentos"",#(lf)	T1.""ItemCode"",#(lf)	TO_CHAR(T0.""CreateDate"", 'YYYY-MM') || '-01' AS ""MesDesplazamiento""#(lf)FROM raw.""SBO_VAMSA_OWTR"" T0#(lf)LEFT JOIN raw.""SBO_VAMSA_WTR1"" T1#(lf)	ON T0.""DocEntry"" = T1.""DocEntry""#(lf)WHERE T0.""CreateDate"" >= '20210101' AND LEFT(T1.""WhsCode"", 1) NOT IN ('5', '9')#(lf)GROUP BY T1.""WhsCode"", T1.""ItemCode"", TO_CHAR(T0.""CreateDate"", 'YYYY-MM') || '-01';"]),
-				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"MesDesplazamiento", type date}}),
-				    #"Consulta anexada" = Table.Combine({#"Tipo cambiado", TransferenciasRecibidasHANA}),
-				    #"Consultas combinadas" = Table.NestedJoin(#"Consulta anexada", {"WhsCode"}, Traducción, {"Code"}, "Traducción", JoinKind.LeftOuter),
-				    #"Se expandió Traducción" = Table.ExpandTableColumn(#"Consultas combinadas", "Traducción", {"Whs_Hana"}, {"Traducción.Whs_Hana"}),
-				    #"Reemplazar valores nulos" = Table.ReplaceValue(#"Se expandió Traducción", each [Traducción.Whs_Hana], each if [Traducción.Whs_Hana] = null then [WhsCode] else [Traducción.Whs_Hana], Replacer.ReplaceValue, {"Traducción.Whs_Hana"})
+					Rows = {1..7200},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"WhsCode" = "ALM-" & Text.PadStart(Text.From(Number.Mod(Number.IntegerDivide((Number.Mod(_ - 1, 200) + 1) - 1, 2), 10) + 1), 4, "0"),
+							#"Cantidad" = 10 + Number.Mod(_ * 3, 250),
+							#"Documentos" = Number.From(_),
+							#"ItemCode" = "ART-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 200) + 1), 3, "0"),
+							#"MesDesplazamiento" = DateTime.From(Date.AddMonths(#date(2024, 1, 1), Number.IntegerDivide(_ - 1, 200))),
+							#"Traducción.Whs_Hana" = "ALM-" & Text.PadStart(Text.From(Number.Mod(Number.IntegerDivide((Number.Mod(_ - 1, 200) + 1) - 1, 2), 10) + 1), 4, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"WhsCode", type text}, {"Cantidad", Int64.Type}, {"Documentos", type number}, {"ItemCode", type text}, {"MesDesplazamiento", type datetime}, {"Traducción.Whs_Hana", type text}})
 				in
-				    #"Reemplazar valores nulos"
+					Typed
 
 	annotation PBI_ResultType = Table
 

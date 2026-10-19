@@ -46,10 +46,17 @@ table Catalogo
 		mode: import
 		source =
 				let
-				    Origen = Sql.Database("192.168.1.16", "ctEmpresa2", [Query="SELECT #(lf)#(tab)Id, #(lf)#(tab)Codigo, #(lf)#(tab)Tipo, #(lf)#(tab)Nombre,#(lf)#(tab)CASE #(lf)#(tab)#(tab)WHEN Codigo LIKE '401%' THEN '01 Ventas'#(lf)#(tab)#(tab)WHEN Codigo LIKE '402001%' THEN '02 Devoluciones'#(lf)#(tab)#(tab)WHEN Codigo LIKE '402002%' THEN '03 Descuentos'#(lf)#(tab)#(tab)ELSE CONCAT(Codigo,' ',Nombre ) #(lf)#(tab)#(tab)#(tab)END AS Nombre2#(lf)FROM ctEmpresa2.dbo.Cuentas#(lf)UNION ALL#(lf)SELECT DISTINCT #(lf)9000 AS Id,#(lf)'9000' as Codigo,#(lf)'H' as Tipo,#(lf)'04 E-Commerce' as Nombre,#(lf)'04 E-Commerce' AS Nombre2#(lf)FROM ctEmpresa2.dbo.Cuentas#(lf)UNION ALL#(lf)SELECT DISTINCT #(lf)9001 AS Id,#(lf)'9001' as Codigo,#(lf)'H' as Tipo,#(lf)'11 Alquimia' as Nombre,#(lf)'11 Alquimia' AS Nombre2#(lf)FROM ctEmpresa2.dbo.Cuentas#(lf)UNION ALL#(lf)SELECT DISTINCT #(lf)9002 AS Id,#(lf)'9002' as Codigo,#(lf)'H' as Tipo,#(lf)'05 Amazon' as Nombre,#(lf)'05 Amazon' AS Nombre2#(lf)FROM ctEmpresa2.dbo.Cuentas#(lf)UNION ALL#(lf)SELECT DISTINCT #(lf)9003 AS Id,#(lf)'9003' as Codigo,#(lf)'H' as Tipo,#(lf)'08 Didi' as Nombre,#(lf)'08 Didi' AS Nombre2#(lf)FROM ctEmpresa2.dbo.Cuentas#(lf)UNION ALL#(lf)SELECT DISTINCT #(lf)9004 AS Id,#(lf)'9004' as Codigo,#(lf)'H' as Tipo,#(lf)'10 De la Viña a la Copa' as Nombre,#(lf)'10 De la Viña a la Copa' AS Nombre2#(lf)FROM ctEmpresa2.dbo.Cuentas#(lf)UNION ALL#(lf)SELECT DISTINCT #(lf)9005 AS Id,#(lf)'9005' as Codigo,#(lf)'H' as Tipo,#(lf)'06 Mercado Libre' as Nombre,#(lf)'06 Mercado Libre' AS Nombre2#(lf)FROM ctEmpresa2.dbo.Cuentas#(lf)UNION ALL#(lf)SELECT DISTINCT #(lf)9006 AS Id,#(lf)'9006' as Codigo,#(lf)'H' as Tipo,#(lf)'09 Rappi' as Nombre,#(lf)'09 Rappi' AS Nombre2#(lf)FROM ctEmpresa2.dbo.Cuentas#(lf)UNION ALL#(lf)SELECT DISTINCT #(lf)9007 AS Id,#(lf)'9007' as Codigo,#(lf)'H' as Tipo,#(lf)'07 Uber Eats' as Nombre,#(lf)'07 Uber Eats' AS Nombre2#(lf)FROM ctEmpresa2.dbo.Cuentas#(lf)"])
+					Rows = {1..100},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"Id" = _,
+							#"Codigo" = "Codigo " & Text.PadStart(Text.From(_), 3, "0"),
+							#"Tipo" = "Tipo " & Text.PadStart(Text.From(_), 3, "0"),
+							#"Nombre" = "Nombre " & Text.PadStart(Text.From(_), 3, "0"),
+							#"Nombre2" = "Nombre2 " & Text.PadStart(Text.From(_), 3, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"Id", Int64.Type}, {"Codigo", type text}, {"Tipo", type text}, {"Nombre", type text}, {"Nombre2", type text}})
 				in
-				    Origen
-
+					Typed
 	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navegación

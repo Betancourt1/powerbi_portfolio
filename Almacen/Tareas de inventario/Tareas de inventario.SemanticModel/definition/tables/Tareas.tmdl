@@ -10,12 +10,11 @@ table Tareas
 		annotation SummarizationSetBy = Automatic
 
 	column tarea
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 05891e95-21c8-4ab1-926c-4a9c5516a4d3
 		summarizeBy: none
 		sourceColumn: tarea
-
-		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
 
@@ -161,8 +160,6 @@ table Tareas
 		summarizeBy: sum
 		sourceColumn: cantidad teórica
 
-		changedProperty = DataType
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -172,8 +169,6 @@ table Tareas
 		lineageTag: f78daa83-0c95-46e5-ac04-ae0e2439346d
 		summarizeBy: sum
 		sourceColumn: cantidad física
-
-		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
 
@@ -267,7 +262,7 @@ table Tareas
 			    Tareas[status] = 3 && Tareas[es inventario general] && (Tareas[cantidad física] = Tareas[cantidad teórica]), "coincide",
 			    Tareas[status] = 3 && Tareas[es inventario general] && (Tareas[cantidad física] <> Tareas[cantidad teórica]), "coincide manual",
 			    Tareas[status] = 4 && Tareas[es inventario general], "no coincide",
-			    "AYUDAAAAAAAAAAAAAAAAAA ESTO NO DEBERÍA DE PASAR WTF!!!!! ¿QUÉ CHINGADOS? ¡LLAMEN A BETANCOURT!"
+			    "estado desconocido"
 			)
 			```
 		displayFolder: _columnas_calculadas
@@ -332,7 +327,7 @@ table Tareas
 			    TRUE(),
 			    Tareas[cantidad física] = Tareas[cantidad teórica], "sin diferencias",
 			    Tareas[cantidad física] <> Tareas[cantidad teórica], "con diferencias",
-			    "WTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF ESTO NUNCA DEBERÍA DE PASAR PERO QUÉ CHINGADOS??????????"
+			    "estado inconsistente"
 			)
 		lineageTag: 92aba6cf-3292-41af-abb8-6acd7e7c1e2f
 		summarizeBy: none
@@ -351,10 +346,39 @@ table Tareas
 		mode: import
 		source =
 				let
-				    Origen = Sql.Database("192.168.1.7", "WMS", [Query="SELECT#(lf)    CASE#(lf)        WHEN GI.InventoryID IS NOT NULL THEN CONCAT(GI.InventoryID, ' - ', GI.Description)#(lf)        ELSE ''#(lf)        END AS 'ES INV. GENERAL?',#(lf)    ST.TaskID AS '# TAREA',#(lf)    STT.RepetitionID AS 'REPETICION',#(lf)    ST.CreationDate AS 'FECHA',#(lf)    STT.EndDate AS 'FIN DE TAREA',#(lf)    CAST(AU1.PropertyValuesString AS VARCHAR (30)) AS 'CREADOR',#(lf)    CAST(AU2.PropertyValuesString AS VARCHAR (30)) AS 'AUDITOR',#(lf)    ST.AuditedDate AS 'FECHA AUDITORIA',#(lf)    ST.Type AS 'TIPO',#(lf)    CASE#(lf)        WHEN ST.ProductID IS NOT NULL THEN 'POR PRODUCTO'#(lf)        WHEN ST.LocationID IS NOT NULL THEN 'POR UBICACION'#(lf)        WHEN ST.ZoneID IS NOT NULL THEN 'POR ZONA'#(lf)        WHEN ST.PxW_ProductID IS NOT NULL THEN 'PRODUCTO POR BODEGA'#(lf)        WHEN ST.PxZ_ZoneID IS NOT NULL THEN 'PRODUCTO POR ZONA'#(lf)        WHEN ST.UxP_LocationID IS NOT NULL THEN 'PRODUCTO POR UBICACION'#(lf)        END AS 'TIPO TAREA',#(lf)    CAST(AU.PropertyValuesString AS VARCHAR (30)) AS 'CONTADOR',#(lf)    CASE#(lf)        WHEN ST.Status = 1 THEN 'Proceso'#(lf)        WHEN ISNULL(ST.Audited, 0) = 1 THEN 'Auditada'#(lf)        WHEN ST.Status = 2 AND ISNULL(ST.Audited, 0) = 0 THEN 'Pendiente Auditoria'#(lf)        END AS 'ESTADO',#(lf)    ST.Comment AS 'COMENTARIO',#(lf)    LOC.Code AS 'UBICACION',#(lf)    Z.Code AS 'ZONA',#(lf)    W.Description AS 'BODEGA',#(lf)    P.ProductCode AS 'SKU',#(lf)    P.Code AS 'CODIGO DE BARRA',#(lf)    STT.Status AS 'Status',#(lf)    P.Description AS 'DESCRIPCIÓN',#(lf)    PM.ExpirationDate AS 'FECHA VENCIMIENTO',#(lf)    ISNULL(STT.QuantityATM, 0) AS 'CANTIDAD TEÓRICA',#(lf)    STT.Quantity AS 'CANTIDAD CONTADA',#(lf)    (ISNULL(STT.Quantity - STT.QuantityATM, 0)) AS 'DIFERENCIA (Teorico - Contado)',#(lf)    CASE#(lf)        WHEN ISNULL(STT.QuantityATM, 0) = 0 THEN 0#(lf)        ELSE CAST((STT.Quantity / ISNULL(STT.QuantityATM, 0)) AS DECIMAL(18, 2))#(lf)        END AS '%EXACTITUD',#(lf)    U_QUIN_Conp_Ajuste AS 'CONCEPTO DE AJUSTE',#(lf)    CASE#(lf)        WHEN LOC.Status = 1 THEN 'Activo'#(lf)        WHEN LOC.Status = 2 THEN 'Inhabilitado'#(lf)        ELSE 'Inactivo'#(lf)    END AS 'Status de ubicación'#(lf)FROM StockTakingTasks ST#(lf)         LEFT JOIN GeneralInventory GI ON ST.InventoryID = GI.InventoryID#(lf)         LEFT JOIN StockTakingRepetitions STT ON ST.TaskID = STT.TaskID#(lf)         LEFT JOIN Locations LOC ON LOC.LocationID = STT.LocationID#(lf)         INNER JOIN Zones Z ON Z.ZoneID = LOC.ZoneID#(lf)         INNER JOIN WareHouse W ON W.WhsID = Z.WhsID#(lf)         LEFT JOIN Products P ON P.ProductID = STT.ProductID#(lf)         LEFT JOIN ProductManagements PM ON PM.ProductManagementID = STT.ProductManagementID#(lf)         LEFT JOIN aspnet_Profile AU1 ON AU1.UserID = ST.CreationUserID#(lf)         LEFT JOIN aspnet_Profile AU2 ON AU2.UserID = ST.AuditedUserID#(lf)         LEFT JOIN aspnet_Profile AU ON AU.UserID = STT.UserID#(lf)ORDER BY ST.CreationDate DESC, ST.Audited, ST.TaskID, ST.ProductID;"]),
-				    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"# TAREA", "tarea"}, {"%EXACTITUD", "exactitud"}, {"AUDITOR", "auditor"}, {"BODEGA", "bodega"}, {"CANTIDAD CONTADA", "cantidad física"}, {"CANTIDAD TEÓRICA", "cantidad teórica"}, {"CODIGO DE BARRA", "código de barra"}, {"COMENTARIO", "comentarios"}, {"CONCEPTO DE AJUSTE", "concepto de ajuste"}, {"CONTADOR", "contador"}, {"CREADOR", "creador"}, {"DESCRIPCIÓN", "descripción"}, {"DIFERENCIA (Teorico - Contado)", "diferencia"}, {"ES INV. GENERAL?", "inventario general"}, {"ESTADO", "estado"}, {"FECHA", "fecha"}, {"FECHA AUDITORIA", "fecha de auditoría"}, {"FECHA VENCIMIENTO", "fecha de vencimiento"}, {"FIN DE TAREA", "fin de tarea"}, {"SKU", "sku"}, {"Status", "status"}, {"TIPO", "tipo"}, {"TIPO TAREA", "tipo de tarea"}, {"UBICACION", "ubicación"}, {"ZONA", "zona"}, {"REPETICION", "repetición"}})
+					Rows = {1..800},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"inventario general" = if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 5) = 0 then "INV-GEN-" & Text.PadStart(Text.From((Number.IntegerDivide(_ - 1, 10) + 1)), 3, "0") else "",
+							#"tarea" = (Number.IntegerDivide(_ - 1, 10) + 1),
+							#"fecha" = DateTime.From(Date.AddDays(Date.AddMonths(#date(2024, 1, 1), Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) - 1, 36)), Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) * 3, 20))),
+							#"fin de tarea" = if (if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 5) = 0 then 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 4) else 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 3)) = 1 or Number.Mod(_ - 1, 10) <> 0 then null else DateTime.From(Date.AddDays(Date.AddMonths(#date(2024, 1, 1), Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) - 1, 36)), Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) * 3, 20))) + #duration(0, 0, (20 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) * 17, 161)), 0),
+							#"creador" = "Creador " & Text.PadStart(Text.From(Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) - 1, 5) + 1), 2, "0"),
+							#"auditor" = if (if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 5) = 0 then 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 4) else 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 3)) < 3 then "Pendiente" else "Auditor " & Text.PadStart(Text.From(Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) - 1, 4) + 1), 2, "0"),
+							#"fecha de auditoría" = if (if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 5) = 0 then 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 4) else 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 3)) < 3 then null else DateTime.From(Date.AddDays(Date.AddMonths(#date(2024, 1, 1), Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) - 1, 36)), Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) * 3, 20))) + #duration(Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 3) + 1, 0, 0, 0),
+							#"tipo de tarea" = if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 5) = 0 then "Inventario general" else if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 3) = 0 then "Auditoría dirigida" else "Conteo cíclico",
+							#"contador" = if (Number.IntegerDivide(_ - 1, 10) + 1) <= 16 then "Contador 01" else if (Number.IntegerDivide(_ - 1, 10) + 1) <= 30 then "Contador 02" else if (Number.IntegerDivide(_ - 1, 10) + 1) <= 42 then "Contador 03" else if (Number.IntegerDivide(_ - 1, 10) + 1) <= 52 then "Contador 04" else if (Number.IntegerDivide(_ - 1, 10) + 1) <= 61 then "Contador 05" else if (Number.IntegerDivide(_ - 1, 10) + 1) <= 69 then "Contador 06" else if (Number.IntegerDivide(_ - 1, 10) + 1) <= 75 then "Contador 07" else "Contador 08",
+							#"estado" = if (if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 5) = 0 then 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 4) else 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 3)) = 1 then "En conteo" else if (if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 5) = 0 then 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 4) else 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 3)) = 2 then "Finalizada" else if (if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 5) = 0 then 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 4) else 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 3)) = 3 then "Ajustada" else "Pendiente de ajuste",
+							#"comentarios" = if ((if Number.Mod(_, 47) = 0 then Number.FromText("75000000" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 5, "0")) else (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)) + (if Number.Mod((Number.Mod(_ - 1, 200) + 1) + (Number.IntegerDivide(_ - 1, 10) + 1), 4) = 0 then 0 else Number.Mod((Number.Mod(_ - 1, 200) + 1) * 3 + (Number.IntegerDivide(_ - 1, 10) + 1) * 5, 15) - 7)) - (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180))) = 0 then "Conteo sin diferencias" else if ((if Number.Mod(_, 47) = 0 then Number.FromText("75000000" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 5, "0")) else (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)) + (if Number.Mod((Number.Mod(_ - 1, 200) + 1) + (Number.IntegerDivide(_ - 1, 10) + 1), 4) = 0 then 0 else Number.Mod((Number.Mod(_ - 1, 200) + 1) * 3 + (Number.IntegerDivide(_ - 1, 10) + 1) * 5, 15) - 7)) - (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180))) > 0 then "Sobrante documentado" else "Faltante documentado",
+							#"ubicación" = "UBI-" & Text.PadStart(Text.From(((Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) - 1, 10)) * 5 + Number.Mod((Number.Mod(_ - 1, 200) + 1) - 1, 5) + 1)), 3, "0"),
+							#"sku" = "ART-" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 3, "0"),
+							#"código de barra" = "75000000" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 5, "0"),
+							#"descripción" = "Artículo sintético " & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 3, "0"),
+							#"fecha de vencimiento" = DateTime.From(Date.AddMonths(Date.From(DateTime.From(Date.AddDays(Date.AddMonths(#date(2024, 1, 1), Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) - 1, 36)), Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) * 3, 20)))), 6 + Number.Mod((Number.Mod(_ - 1, 200) + 1), 18))),
+							#"cantidad teórica" = (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)),
+							#"cantidad física" = (if Number.Mod(_, 47) = 0 then Number.FromText("75000000" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 5, "0")) else (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)) + (if Number.Mod((Number.Mod(_ - 1, 200) + 1) + (Number.IntegerDivide(_ - 1, 10) + 1), 4) = 0 then 0 else Number.Mod((Number.Mod(_ - 1, 200) + 1) * 3 + (Number.IntegerDivide(_ - 1, 10) + 1) * 5, 15) - 7)),
+							#"diferencia" = Number.From(((if Number.Mod(_, 47) = 0 then Number.FromText("75000000" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 5, "0")) else (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)) + (if Number.Mod((Number.Mod(_ - 1, 200) + 1) + (Number.IntegerDivide(_ - 1, 10) + 1), 4) = 0 then 0 else Number.Mod((Number.Mod(_ - 1, 200) + 1) * 3 + (Number.IntegerDivide(_ - 1, 10) + 1) * 5, 15) - 7)) - (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)))),
+							#"exactitud" = Number.Round(List.Max({0, 1 - Number.Abs(((if Number.Mod(_, 47) = 0 then Number.FromText("75000000" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 5, "0")) else (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)) + (if Number.Mod((Number.Mod(_ - 1, 200) + 1) + (Number.IntegerDivide(_ - 1, 10) + 1), 4) = 0 then 0 else Number.Mod((Number.Mod(_ - 1, 200) + 1) * 3 + (Number.IntegerDivide(_ - 1, 10) + 1) * 5, 15) - 7)) - (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)))) / (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180))}), 4),
+							#"concepto de ajuste" = if ((if Number.Mod(_, 47) = 0 then Number.FromText("75000000" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 5, "0")) else (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)) + (if Number.Mod((Number.Mod(_ - 1, 200) + 1) + (Number.IntegerDivide(_ - 1, 10) + 1), 4) = 0 then 0 else Number.Mod((Number.Mod(_ - 1, 200) + 1) * 3 + (Number.IntegerDivide(_ - 1, 10) + 1) * 5, 15) - 7)) - (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180))) = 0 then "Sin ajuste" else if ((if Number.Mod(_, 47) = 0 then Number.FromText("75000000" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 5, "0")) else (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)) + (if Number.Mod((Number.Mod(_ - 1, 200) + 1) + (Number.IntegerDivide(_ - 1, 10) + 1), 4) = 0 then 0 else Number.Mod((Number.Mod(_ - 1, 200) + 1) * 3 + (Number.IntegerDivide(_ - 1, 10) + 1) * 5, 15) - 7)) - (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180))) > 0 then "Sobrante" else "Merma",
+							#"tipo" = if ((if Number.Mod(_, 47) = 0 then Number.FromText("75000000" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 5, "0")) else (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)) + (if Number.Mod((Number.Mod(_ - 1, 200) + 1) + (Number.IntegerDivide(_ - 1, 10) + 1), 4) = 0 then 0 else Number.Mod((Number.Mod(_ - 1, 200) + 1) * 3 + (Number.IntegerDivide(_ - 1, 10) + 1) * 5, 15) - 7)) - (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180))) = 0 then "Sin movimiento" else if ((if Number.Mod(_, 47) = 0 then Number.FromText("75000000" & Text.PadStart(Text.From((Number.Mod(_ - 1, 200) + 1)), 5, "0")) else (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180)) + (if Number.Mod((Number.Mod(_ - 1, 200) + 1) + (Number.IntegerDivide(_ - 1, 10) + 1), 4) = 0 then 0 else Number.Mod((Number.Mod(_ - 1, 200) + 1) * 3 + (Number.IntegerDivide(_ - 1, 10) + 1) * 5, 15) - 7)) - (20 + Number.Mod((Number.Mod(_ - 1, 200) + 1) * 7 + (Number.IntegerDivide(_ - 1, 10) + 1) * 3, 180))) > 0 then "Entrada" else "Salida",
+							#"zona" = if Number.Mod((Number.Mod(_ - 1, 200) + 1), 4) = 0 then "Zona D" else if Number.Mod((Number.Mod(_ - 1, 200) + 1), 4) = 1 then "Zona A" else if Number.Mod((Number.Mod(_ - 1, 200) + 1), 4) = 2 then "Zona B" else "Zona C",
+							#"bodega" = "ALM-" & Text.PadStart(Text.From((Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) - 1, 10) + 1)), 4, "0"),
+							#"status" = (if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 5) = 0 then 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 4) else 1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1), 3)),
+							#"repetición" = (1 + Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) + (Number.Mod(_ - 1, 200) + 1), 3)),
+							#"Status de ubicación" = if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) + (Number.Mod(_ - 1, 200) + 1), 11) = 0 then "Bloqueada" else if Number.Mod((Number.IntegerDivide(_ - 1, 10) + 1) + (Number.Mod(_ - 1, 200) + 1), 5) = 0 then "En conteo" else "Disponible"
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"inventario general", type text}, {"tarea", Int64.Type}, {"fecha", type datetime}, {"fin de tarea", type datetime}, {"creador", type text}, {"auditor", type text}, {"fecha de auditoría", type datetime}, {"tipo de tarea", type text}, {"contador", type text}, {"estado", type text}, {"comentarios", type text}, {"ubicación", type text}, {"sku", type text}, {"código de barra", type text}, {"descripción", type text}, {"fecha de vencimiento", type datetime}, {"cantidad teórica", Int64.Type}, {"cantidad física", Int64.Type}, {"diferencia", type number}, {"exactitud", type number}, {"concepto de ajuste", type text}, {"tipo", type text}, {"zona", type text}, {"bodega", type text}, {"status", Int64.Type}, {"repetición", Int64.Type}, {"Status de ubicación", type text}})
 				in
-				    #"Columnas con nombre cambiado"
+					Typed
 
 	annotation PBI_ResultType = Exception
 

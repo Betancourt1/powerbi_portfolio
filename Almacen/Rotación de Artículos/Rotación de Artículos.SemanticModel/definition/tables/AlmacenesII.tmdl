@@ -1953,10 +1953,15 @@ table AlmacenesII
 		mode: import
 		source =
 				let
-				    AlmacenesII = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT T0.""WhsCode"", T1.""U_WhsCode_F"", T0.""WhsName"", T0.""Street"", T0.""City"", T0.""Country""#(lf)FROM ""VINOSA_PROD"".""OWHS"" T0#(lf)INNER JOIN ""VINOSA_PROD"".""@RELACION_ALMACENES"" T1#(lf)    ON T0.""WhsCode"" = T1.""Code""", null, [EnableFolding=true]),
-				    #"Columnas quitadas" = Table.RemoveColumns(AlmacenesII,{"City", "Country", "Street"})
+					Rows = {1..10},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"WhsCode" = "ALM-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 10) + 1), 4, "0"),
+							#"U_WhsCode_F" = "ALM-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 10) + 1), 4, "0"),
+							#"WhsName" = "ALM-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 10) + 1), 4, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"WhsCode", type text}, {"U_WhsCode_F", type text}, {"WhsName", type text}})
 				in
-				    #"Columnas quitadas"
+					Typed
 
 	annotation PBI_ResultType = Table
 

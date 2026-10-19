@@ -96,8 +96,3 @@ relationship 8839250f-25b3-adf6-cd73-11463442d315
 	fromColumn: Clientes.SlpCode
 	toColumn: Vendedor.SlpCode
 
-relationship 5de0c706-93cc-4da9-92db-71fbbe9d685c
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Desplazamientos.MesDesplazamiento
-	toColumn: LocalDateTable_3de1df8b-d5fc-46a4-a2b2-8e1a61100909.Date
-

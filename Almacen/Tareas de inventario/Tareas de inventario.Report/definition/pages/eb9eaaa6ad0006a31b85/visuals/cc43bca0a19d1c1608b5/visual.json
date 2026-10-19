@@ -32,7 +32,7 @@
                 }
               },
               "queryRef": "Min(Tareas.sku)",
-              "nativeQueryRef": "Recuento de sku"
+              "nativeQueryRef": "Artículos"
             },
             {
               "field": {
@@ -66,11 +66,11 @@
                       "Property": "ubicación"
                     }
                   },
-                  "Function": 5
+                  "Function": 2
                 }
               },
               "queryRef": "Min(Tareas.ubicación)",
-              "nativeQueryRef": "Recuento de ubicación1"
+              "nativeQueryRef": "Ubicaciones"
             },
             {
               "field": {
@@ -89,7 +89,7 @@
                 }
               },
               "queryRef": "Min(Tareas.zona)",
-              "nativeQueryRef": "Recuento de zona"
+              "nativeQueryRef": "Zonas"
             }
           ]
         }

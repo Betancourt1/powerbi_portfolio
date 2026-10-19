@@ -2,8 +2,356 @@ cultureInfo es-MX
 
 	linguisticMetadata =
 			{
-			  "Version": "1.0.0",
-			  "Language": "es-ES"
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "artículos.itemcode": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Artículos",
+			          "ConceptualProperty": "ItemCode"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Código de artículo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "artículos.itemname": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Artículos",
+			          "ConceptualProperty": "ItemName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nombre de artículo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "artículos.clasificación_rotación_seleccionada_global": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Artículos",
+			          "ConceptualProperty": "Clasificación Rotación Seleccionada Global"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tipo de Rotación": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "artículos.rotación_seleccionada_global": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Artículos",
+			          "ConceptualProperty": "Rotación Seleccionada Global"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rotación": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "artículos.piezas_rotación_global": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Artículos",
+			          "ConceptualProperty": "Piezas Rotación Global"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Piezas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "artículos.sku_rotación_global": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Artículos",
+			          "ConceptualProperty": "SKU Rotación Global"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SKU": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "desplazamientos.recolecciones_año_atras_medida": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Desplazamientos",
+			          "ConceptualProperty": "Recolecciones_Año_Atras_Medida"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Recolecciones Año Atrás": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Recolecciones": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "desplazamientos.ventas_hace_2_años": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Desplazamientos",
+			          "ConceptualProperty": "Ventas Hace 2 Años"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ventas Hace 2 Años": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "desplazamientos.ventas_año_anterior": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Desplazamientos",
+			          "ConceptualProperty": "Ventas Año Anterior"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ventas Año Anterior": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "desplazamientos.ventas_año_actual": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Desplazamientos",
+			          "ConceptualProperty": "Ventas Año Actual"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ventas Año Actual": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "combinaciones.piezas_rotación_local": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Combinaciones",
+			          "ConceptualProperty": "Piezas Rotación Local"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Piezas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "combinaciones.sku_rotación_local": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Combinaciones",
+			          "ConceptualProperty": "SKU Rotación Local"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SKU": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "combinaciones.clasificación_rotación_seleccionada_local": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Combinaciones",
+			          "ConceptualProperty": "Clasificación Rotación Seleccionada Local"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tipo Rotación": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "combinaciones.clasificación_abc": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Combinaciones",
+			          "ConceptualProperty": "Clasificación_ABC"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tipo Recolección": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "combinaciones.rotación_seleccionada_local": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Combinaciones",
+			          "ConceptualProperty": "Rotación Seleccionada Local"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rotación": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "existencias_hoy.existencia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Existencias Hoy",
+			          "ConceptualProperty": "Existencia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Piezas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
 			}
 		contentType: json
 

@@ -31,11 +31,15 @@ table Segmentos
 		mode: import
 		source =
 				let
-				    Origen = Sql.Database("192.168.1.16", "ctEmpresa2", [Query="SELECT #(lf)    Id AS IDSegmento, #(lf)    Codigo AS CodigoSegmento, #(lf)    Nombre AS NombreSegmento#(lf)FROM ctEmpresa2.dbo.SegmentosNegocio#(lf)UNION ALL#(lf)SELECT #(lf)    0 AS IDSegmento, #(lf)    1 AS CodigoSegmento, #(lf)    '01Centro de Costos General' AS NombreSegmento"]),
-				    #"Filas ordenadas" = Table.Sort(Origen,{{"CodigoSegmento", Order.Ascending}, {"IDSegmento", Order.Ascending}})
+					Rows = {1..100},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"IDSegmento" = _,
+							#"CodigoSegmento" = _,
+							#"NombreSegmento" = "Nombresegmento " & Text.PadStart(Text.From(_), 3, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"IDSegmento", Int64.Type}, {"CodigoSegmento", Int64.Type}, {"NombreSegmento", type text}})
 				in
-				    #"Filas ordenadas"
-
+					Typed
 	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navegación

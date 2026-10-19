@@ -27,14 +27,14 @@ table Almacenes
 		mode: import
 		source =
 				let
-				    Almacenes = Value.NativeQuery(SapHana.Database("hana.vam.gdl:30015", [Implementation="2.0"]), "SELECT * FROM ""VINOSA_PROD"".""@RELACION_ALMACENES""", null, [EnableFolding=true]),
-				    #"Columnas quitadas" = Table.RemoveColumns(Almacenes,{"Code", "Name", "U_Tipo_Almacen", "U_Almacen_Ventas"}),
-				    #"Duplicados quitados" = Table.Distinct(#"Columnas quitadas"),
-				    #"Consulta anexada" = Table.Combine({#"Duplicados quitados", #"Almacenes sql"}),
-				    #"Filas ordenadas" = Table.Sort(#"Consulta anexada",{{"U_WhsCode_F", Order.Ascending}}),
-				    #"Filas filtradas" = Table.SelectRows(#"Filas ordenadas", each ([U_Almacen_Relacionado] <> "POP UP PERNOD ANDARES"))
+					Rows = {1..10},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"U_Almacen_Relacionado" = "ALM-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 10) + 1), 4, "0"),
+							#"U_WhsCode_F" = "ALM-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 10) + 1), 4, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"U_Almacen_Relacionado", type text}, {"U_WhsCode_F", type text}})
 				in
-				    #"Filas filtradas"
+					Typed
 
 	annotation PBI_ResultType = Table
 

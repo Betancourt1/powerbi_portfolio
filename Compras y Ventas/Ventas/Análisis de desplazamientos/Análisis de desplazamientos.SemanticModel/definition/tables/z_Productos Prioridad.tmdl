@@ -28,14 +28,14 @@ table 'z_Productos Prioridad'
 		mode: import
 		source =
 				let
-				    Origen = Excel.Workbook(File.Contents("\\192.168.1.40\business_inteligence\ArchivosVentas\LISTA DE PRODUCTOS.xlsx"), null, true),
-				    Source_Sheet = Origen{[Item="Source",Kind="Sheet"]}[Data],
-				    #"Encabezados promovidos" = Table.PromoteHeaders(Source_Sheet, [PromoteAllScalars=true]),
-				    #"Otras columnas quitadas" = Table.SelectColumns(#"Encabezados promovidos",{"CODSAP", "FAMILIA"}),
-				    #"Filas filtradas" = Table.SelectRows(#"Otras columnas quitadas", each [CODSAP] <> null and [CODSAP] <> "")
+					Rows = {1..50},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"CODSAP" = "ART-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 200) + 1), 3, "0"),
+							#"FAMILIA" = if Number.Mod((Number.Mod(_ - 1, 200) + 1), 4) = 0 then "Alta rotación" else if Number.Mod((Number.Mod(_ - 1, 200) + 1), 4) = 1 then "Estratégico" else if Number.Mod((Number.Mod(_ - 1, 200) + 1), 4) = 2 then "Temporada" else "Nespresso"
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"CODSAP", type text}, {"FAMILIA", type text}})
 				in
-				    #"Filas filtradas"
-
+					Typed
 	changedProperty = IsHidden
 
 	annotation PBI_ResultType = Table

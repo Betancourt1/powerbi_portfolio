@@ -306,14 +306,44 @@ table Desplazamientos_SQL
 		mode: import
 		source =
 				let
-				    Origen = PowerPlatform.Dataflows(null),
-				    Workspaces = Origen{[Id="Workspaces"]}[Data],
-				    #"7aad9496-21b9-4e69-bd6b-875923cd9139" = Workspaces{[workspaceId="7aad9496-21b9-4e69-bd6b-875923cd9139"]}[Data],
-				    #"14a3622e-da05-44de-9d83-47e522d93c94" = #"7aad9496-21b9-4e69-bd6b-875923cd9139"{[dataflowId="14a3622e-da05-44de-9d83-47e522d93c94"]}[Data],
-				    Desplazamientos_SQL_ = #"14a3622e-da05-44de-9d83-47e522d93c94"{[entity="Desplazamientos_SQL",version=""]}[Data],
-				    #"Consulta anexada" = Table.Combine({Desplazamientos_SQL_, #"Desplazamientos HANA"})
+					Rows = {1..17400},
+					Raw = Table.FromRecords(List.Transform(Rows, each [
+							#"Documento" = "DOC-" & Text.PadStart(Text.From(_), 5, "0"),
+							#"CardCode" = "CLI-" & Text.PadStart(Text.From(_), 3, "0"),
+							#"SlpCode" = "VEN-" & Text.PadStart(Text.From(_), 3, "0"),
+							#"DocNum" = "DOC-" & Text.PadStart(Text.From(_), 5, "0"),
+							#"Series" = "Series " & Text.PadStart(Text.From(_), 3, "0"),
+							#"FechaContable" = DateTime.From(Date.AddMonths(#date(2012, 1, 1), Number.IntegerDivide(_ - 1, 100))),
+							#"FechaDesplazamiento" = DateTime.From(Date.AddMonths(#date(2012, 1, 1), Number.IntegerDivide(_ - 1, 100))),
+							#"Cancelado" = "Cancelado " & Text.PadStart(Text.From(_), 3, "0"),
+							#"DocBase" = "DOC-" & Text.PadStart(Text.From(_), 5, "0"),
+							#"DocDestino" = "DOC-" & Text.PadStart(Text.From(_), 5, "0"),
+							#"KIT" = "Kit " & Text.PadStart(Text.From(_), 3, "0"),
+							#"UUID" = "SYNTH-" & Text.PadStart(Text.From(_), 8, "0"),
+							#"StatusDoc" = "DOC-" & Text.PadStart(Text.From(_), 5, "0"),
+							#"TransId" = "Transid " & Text.PadStart(Text.From(_), 3, "0"),
+							#"LineNum" = "Linenum " & Text.PadStart(Text.From(_), 3, "0"),
+							#"BaseRef" = "Baseref " & Text.PadStart(Text.From(_), 3, "0"),
+							#"WhsCode" = "ALM-" & Text.PadStart(Text.From(Number.Mod(Number.IntegerDivide((Number.Mod(_ - 1, 100) + 1) - 1, 2), 10) + 1), 4, "0"),
+							#"AlmacenRelacionado" = "ALM-" & Text.PadStart(Text.From(Number.Mod(Number.IntegerDivide((Number.Mod(_ - 1, 100) + 1) - 1, 2), 10) + 1), 4, "0"),
+							#"ItemCode" = "ART-" & Text.PadStart(Text.From(Number.Mod(_ - 1, 100) + 1), 3, "0"),
+							#"Cantidad" = Number.Round((let item = (Number.Mod(_ - 1, 100) + 1), month = Number.IntegerDivide(_ - 1, 100), base = (if (Number.Mod(_ - 1, 100) + 1) <= 12 then 240 + (Number.Mod(_ - 1, 100) + 1) * 9 else if (Number.Mod(_ - 1, 100) + 1) <= 40 then 95 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 11, 70) else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 35 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 7, 45) else 8 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 5, 20)), season = 1 + 0.14 * Number.Sin((Number.Mod(month, 12) + 1) * 0.523599) + (if Number.Mod(month, 12) >= 10 then 0.16 else 0) - (if Number.Mod(month, 12) = 0 then 0.07 else 0), trend = 1 + month * 0.0011, noise = 1 + (Number.Mod(item * 17 + month * 11, 17) - 8) / 100, value = base * season * trend * noise in List.Max({1, value})), 0),
+							#"Valor Unitario" = (65 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 17, 160)),
+							#"Importe" = Number.Round((let item = (Number.Mod(_ - 1, 100) + 1), month = Number.IntegerDivide(_ - 1, 100), base = (if (Number.Mod(_ - 1, 100) + 1) <= 12 then 240 + (Number.Mod(_ - 1, 100) + 1) * 9 else if (Number.Mod(_ - 1, 100) + 1) <= 40 then 95 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 11, 70) else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 35 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 7, 45) else 8 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 5, 20)), season = 1 + 0.14 * Number.Sin((Number.Mod(month, 12) + 1) * 0.523599) + (if Number.Mod(month, 12) >= 10 then 0.16 else 0) - (if Number.Mod(month, 12) = 0 then 0.07 else 0), trend = 1 + month * 0.0011, noise = 1 + (Number.Mod(item * 17 + month * 11, 17) - 8) / 100, value = base * season * trend * noise in List.Max({1, value})) * (65 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 17, 160)), 2),
+							#"Porcentaje_Descto" = List.Min({0.95, Number.Round(Number.Mod(_, 30) / 100, 2)}),
+							#"Descuento" = Number.Round((let item = (Number.Mod(_ - 1, 100) + 1), month = Number.IntegerDivide(_ - 1, 100), base = (if (Number.Mod(_ - 1, 100) + 1) <= 12 then 240 + (Number.Mod(_ - 1, 100) + 1) * 9 else if (Number.Mod(_ - 1, 100) + 1) <= 40 then 95 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 11, 70) else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 35 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 7, 45) else 8 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 5, 20)), season = 1 + 0.14 * Number.Sin((Number.Mod(month, 12) + 1) * 0.523599) + (if Number.Mod(month, 12) >= 10 then 0.16 else 0) - (if Number.Mod(month, 12) = 0 then 0.07 else 0), trend = 1 + month * 0.0011, noise = 1 + (Number.Mod(item * 17 + month * 11, 17) - 8) / 100, value = base * season * trend * noise in List.Max({1, value})) * (65 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 17, 160)) * 0.04, 2),
+							#"Subtotal" = Number.Round((let item = (Number.Mod(_ - 1, 100) + 1), month = Number.IntegerDivide(_ - 1, 100), base = (if (Number.Mod(_ - 1, 100) + 1) <= 12 then 240 + (Number.Mod(_ - 1, 100) + 1) * 9 else if (Number.Mod(_ - 1, 100) + 1) <= 40 then 95 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 11, 70) else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 35 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 7, 45) else 8 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 5, 20)), season = 1 + 0.14 * Number.Sin((Number.Mod(month, 12) + 1) * 0.523599) + (if Number.Mod(month, 12) >= 10 then 0.16 else 0) - (if Number.Mod(month, 12) = 0 then 0.07 else 0), trend = 1 + month * 0.0011, noise = 1 + (Number.Mod(item * 17 + month * 11, 17) - 8) / 100, value = base * season * trend * noise in List.Max({1, value})) * (65 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 17, 160)), 2),
+							#"IEPS" = Number.From(_),
+							#"IVA" = Number.From(_),
+							#"Total" = Number.Round((let item = (Number.Mod(_ - 1, 100) + 1), month = Number.IntegerDivide(_ - 1, 100), base = (if (Number.Mod(_ - 1, 100) + 1) <= 12 then 240 + (Number.Mod(_ - 1, 100) + 1) * 9 else if (Number.Mod(_ - 1, 100) + 1) <= 40 then 95 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 11, 70) else if (Number.Mod(_ - 1, 100) + 1) <= 80 then 35 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 7, 45) else 8 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 5, 20)), season = 1 + 0.14 * Number.Sin((Number.Mod(month, 12) + 1) * 0.523599) + (if Number.Mod(month, 12) >= 10 then 0.16 else 0) - (if Number.Mod(month, 12) = 0 then 0.07 else 0), trend = 1 + month * 0.0011, noise = 1 + (Number.Mod(item * 17 + month * 11, 17) - 8) / 100, value = base * season * trend * noise in List.Max({1, value})) * (65 + Number.Mod((Number.Mod(_ - 1, 100) + 1) * 17, 160)), 2),
+							#"Comentarios" = "Comentarios " & Text.PadStart(Text.From(_), 3, "0"),
+							#"U_CONCEPTOENT" = "U Conceptoent " & Text.PadStart(Text.From(_), 3, "0"),
+							#"Motivo de Cierre" = "Motivo De Cierre " & Text.PadStart(Text.From(_), 3, "0"),
+							#"ShipToCode" = "Shiptocode " & Text.PadStart(Text.From(_), 3, "0")
+					])),
+					Typed = Table.TransformColumnTypes(Raw, {{"Documento", type text}, {"CardCode", type text}, {"SlpCode", type text}, {"DocNum", type text}, {"Series", type text}, {"FechaContable", type datetime}, {"FechaDesplazamiento", type datetime}, {"Cancelado", type text}, {"DocBase", type text}, {"DocDestino", type text}, {"KIT", type text}, {"UUID", type text}, {"StatusDoc", type text}, {"TransId", type text}, {"LineNum", type text}, {"BaseRef", type text}, {"WhsCode", type text}, {"AlmacenRelacionado", type text}, {"ItemCode", type text}, {"Cantidad", Int64.Type}, {"Valor Unitario", type number}, {"Importe", type number}, {"Porcentaje_Descto", type number}, {"Descuento", type number}, {"Subtotal", type number}, {"IEPS", type number}, {"IVA", type number}, {"Total", type number}, {"Comentarios", type text}, {"U_CONCEPTOENT", type text}, {"Motivo de Cierre", type text}, {"ShipToCode", type text}})
 				in
-				    #"Consulta anexada"
+					Typed
 
 	annotation PBI_ResultType = Table
 

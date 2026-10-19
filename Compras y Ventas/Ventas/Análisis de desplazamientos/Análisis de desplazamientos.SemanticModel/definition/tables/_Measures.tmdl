@@ -1609,9 +1609,13 @@ table _Measures
 			            SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cantidad de Piezas",
 			            "Cantidad de Piezas",
 			            IF(
-			                SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Descuento",
-			                "Descuento",
-			                "Total sin Impuestos"
+			                SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Cajas nueve litros",
+			                "Cajas nueve litros",
+			                IF(
+			                    SELECTEDVALUE('y_Tipo de Total'[Segmentación TdT]) = "Descuento",
+			                    "Descuento",
+			                    "Total sin Impuestos"
+			                )
 			            )
 			        )
 			    )

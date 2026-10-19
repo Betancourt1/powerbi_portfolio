@@ -1,6 +1,6 @@
 ---
 name: pbip-dashboard-context
-description: Use when exploring, explaining, reviewing, or answering questions about Power BI PBIP/PBIR/TMDL dashboards, especially when dashboards have many pages, visuals, JSON files, measures, SQL queries, or semantic-model objects.
+description: Use when exploring, explaining, reviewing, editing, or verifying Power BI PBIP/PBIR/TMDL dashboards, especially when dashboards have many pages, visuals, JSON files, measures, SQL queries, semantic-model objects, or need Power BI Desktop Bridge reload/manifest checks after file edits.
 ---
 
 # PBIP Dashboard Context
@@ -16,7 +16,18 @@ Use this skill to build LLM-sized context for Power BI dashboards saved as PBIP 
    - `scripts/powerbi_dashboard_context.py`
 4. Generate the map before reading detailed nodes.
 5. Pick node IDs from the map and inspect focused nodes.
-6. Use `--full` only for debugging small dashboards or validating extraction behavior.
+6. After editing PBIP/PBIR/TMDL files, use the Power BI Desktop Bridge when the user wants the open dashboard view updated or Desktop validation.
+7. Use `--full` only for debugging small dashboards or validating extraction behavior.
+
+## Dependency
+
+Install PyYAML before running `powerbi_dashboard_context.py`:
+
+```powershell
+python -m pip install -r "<skill_dir>\requirements.txt"
+```
+
+The Power BI Desktop Bridge does not require PyYAML.
 
 ## Commands
 
@@ -38,6 +49,26 @@ Use the bundled script if the repo does not contain `tools\powerbi_dashboard_con
 ```powershell
 python "<skill_dir>\scripts\powerbi_dashboard_context.py" "<dashboard.pbip>" --root . --map
 ```
+
+Inspect the active Power BI Desktop Bridge and reload/refresh the open report after file edits:
+
+```powershell
+python "<skill_dir>\scripts\reload_powerbi_desktop.py" --manifest
+python "<skill_dir>\scripts\reload_powerbi_desktop.py"
+```
+
+## Power BI Desktop Bridge
+
+Use the Bridge only after saving PBIP/PBIR/TMDL edits and only when Power BI Desktop already has the affected project open.
+
+- Power BI Desktop hosts a local named-pipe bridge named `pbi-desktop-bridge-<processId>` inside the `PBIDesktop` process. Do not require a separate `pbi-desktop` executable on `PATH`.
+- Always call `bridge.manifest` first, or run `scripts\reload_powerbi_desktop.py --manifest`, because bridge methods can change between Desktop versions.
+- Run `scripts\reload_powerbi_desktop.py` to connect to the first running `PBIDesktop` process, inspect `bridge.manifest`, auto-select a reload/refresh-like method, and call it. For `file.reload/v1`, the helper defaults `reloadModelDefinition` to `false` so visual/report edits reload even when the local model has unrelated issues.
+- For TMDL/model edits, rerun explicitly with `--method file.reload/v1 --args-json "{\"reloadModelDefinition\":true}"`. If Power BI returns a content/model error, report that exact error and try `reloadModelDefinition:false` only as a report-layer refresh.
+- If auto-selection fails, inspect `--manifest` and rerun with `--method "<methodName>" --args-json "{...}"`.
+- If the script reports that Power BI Desktop is not running, open the report in Desktop first. If it reports `Access denied`/`Acceso denegado` or cannot connect to the bridge pipe, enable Power BI Desktop: File > Options and Settings > Options > Preview Features > Enable external tool access to Power BI Desktop through secure local APIs, then restart Desktop and reopen the report.
+- Treat Bridge reload as a view refresh for the open PBIP/PBIR report. Do not treat it as proof that model queries, data refresh, or report behavior are correct unless Power BI Desktop shows the result successfully.
+- If the user says code/file changes are enough, skip Desktop reload and report file-level validation only.
 
 ## Node Types
 
@@ -87,4 +118,5 @@ The output is a directory and usability summary. It should reference DAX, M, SQL
 - Do not load every `visual.json` manually before generating the map.
 - Do not start with `--full` on large dashboards.
 - Do not treat unresolved references as bugs automatically; Power BI field parameters, hidden helper measures, or unsupported/custom visuals may require follow-up inspection.
+- Do not claim Power BI Desktop validation unless the Bridge call completed and the open report was actually observed or the Bridge result is sufficient for the user's request.
 - On Windows, prefer `$env:PYTHONDONTWRITEBYTECODE='1'` before test runs to avoid creating `__pycache__` in repos.
